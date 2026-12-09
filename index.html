@@ -333,7 +333,7 @@ function renderPers(){
 }
 async function decode(f){
   let bmp;try{bmp=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){bmp=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=URL.createObjectURL(f)})}
-  const iw=bmp.width,ih=bmp.height,s=Math.min(1,1300/Math.max(iw,ih)),c=document.createElement('canvas');c.width=Math.round(iw*s);c.height=Math.round(ih*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  const iw=bmp.width,ih=bmp.height,cap=nP()*LIM()>30?1300:1700,s=Math.min(1,cap/Math.max(iw,ih)),c=document.createElement('canvas');c.width=Math.round(iw*s);c.height=Math.round(ih*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
   const t=document.createElement('canvas'),ts=160/Math.min(c.width,c.height);t.width=Math.round(c.width*ts);t.height=Math.round(c.height*ts);t.getContext('2d').drawImage(c,0,0,t.width,t.height);
   if(bmp.close)bmp.close();return{c,w:c.width,h:c.height,thumb:t.toDataURL('image/jpeg',.7)};
 }
@@ -376,7 +376,7 @@ $('makeBtn').onclick=async()=>{
   const hasMusic=!!audio.src;if(hasMusic){audioGraph();if(actx&&actx.state==='suspended')await actx.resume()}
   const stream=cv.captureStream(30);if(hasMusic&&dest)dest.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr));
   const mime=pickMime();ext=mime.includes('mp4')?'mp4':'webm';
-  let rec;try{rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:8e6}:{})}catch(e){$('status').textContent='Não foi possível iniciar a gravação neste navegador.';return}
+  let rec;try{rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:12e6}:{})}catch(e){$('status').textContent='Não foi possível iniciar a gravação neste navegador.';return}
   const chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
   const done=new Promise(r=>rec.onstop=r);
   lock(true);$('saveBtn').style.display='none';$('outVid').style.display='none';
