@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLARI Studio · Retrospectiva</title>
+<meta name="claude:search" content="Gerador de vídeo de retrospectiva do ano no formato 9:16 com três modelos: grade, álbum e filme, em que no fim as fotos orbitam o ano. A pessoa escolhe o modelo, a paleta (minimalista, old money ou viva), o fundo, a tipografia (inclusive caligráfica), a moldura (inclusive arredondada e em arco) e a frase final, divide o ano por bimestres ou por meses, adiciona fotos e grava um vídeo 1080×1920 no próprio navegador, com música opcional. Visual editorial creme, espresso e terracota, parecido com um year recap maker.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE: editorial, sóbria, a curadoria antes do acúmulo
+   IDEA: um caderno de ano montado à mão, seis capítulos que viram uma página
+   PICTURE: os três modelos em miniatura e a prévia 9:16 grande logo abaixo
+   COLOUR and TYPE: creme, espresso, terracota e cobre; Cormorant Garamond + Jost
+   LAYOUT: uma coluna estreita, controles em linhas finas, botões espresso cheios */
+:root{color-scheme:light dark;--bg:light-dark(#FAF3EA,#1E130A);--ink:light-dark(#2A1A0E,#F3E8DA);--mut:light-dark(#7A6656,#B9A592);--rule:light-dark(#E3D5C3,#3D2C1E);--btn:light-dark(#2A1A0E,#F3E8DA);--btnInk:light-dark(#FAF3EA,#2A1A0E);--terra:#C4714A;--copper:#B07840}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:30px}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px 80px}
+button,.btn{font:400 16px Jost,sans-serif;min-height:48px;border:0;border-radius:2px;background:var(--btn);color:var(--btnInk);width:100%;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+button:disabled{opacity:.45;cursor:default}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.link{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px;width:auto;min-height:44px;padding:0 4px;font-size:15px}
+input[type=text],input[type=number]{font:400 17px Jost,sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--rule);width:100%;padding:8px 0;border-radius:0}
+input:focus-visible,button:focus-visible,.btn:focus-within{outline:2px solid var(--terra);outline-offset:2px}
+.lbl{font-size:13px;color:var(--mut);display:block}
+.note{font-size:13px;color:var(--mut)}
+hr{border:0;border-top:1px solid var(--rule);margin:28px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#intro{position:fixed;inset:0;background:var(--bg);z-index:10;overflow:auto}
+#intro .wrap{padding-top:56px}
+#intro h1{font-size:44px;margin:10px 0 28px}
+.handle{display:flex;align-items:baseline;gap:2px;font-size:20px;border-bottom:1px solid var(--ink)}
+.handle input{border:0;font-size:20px}
+</style>
+<section id="intro" aria-label="Início">
+  <div class="wrap">
+    <span class="lbl">clari studio · retrospectiva</span>
+    <h1>Antes de começar, qual é o seu instagram?</h1>
+    <label class="handle" for="hIn"><span>@</span><input id="hIn" type="text" placeholder="seuperfil" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <div style="height:28px"></div>
+    <button id="startBtn">começar</button>
+    <div style="text-align:center;margin-top:8px"><button class="link" id="skipBtn">pular</button></div>
+    <p class="note" style="margin-top:28px">Nada sai do seu aparelho. As fotos ficam no seu celular e o vídeo é montado aqui mesmo, no navegador. O seu @ aparece no canto do vídeo.</p>
+  </div>
+</section>
+
+<style>
+header.top{display:flex;justify-content:space-between;padding:14px 0;font-size:13px;color:var(--mut)}
+.hero h1{font-size:clamp(36px,9vw,48px);margin:18px 0 14px}
+.hero h1 em{font-style:italic}
+.hero p{margin:0 0 22px}
+.tpls{align-items:start;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 26px}
+.tpls button{display:block;background:transparent;color:var(--ink);padding:0;text-align:left;min-height:0;border-radius:0}
+.tpls canvas{display:block;width:100%;aspect-ratio:9/16;border:2px solid transparent;outline:1px solid var(--rule)}
+.tpls button[aria-pressed=true] canvas{border-color:var(--terra);outline-color:var(--terra)}
+.tpls b{display:block;font:400 20px "Cormorant Garamond",serif;margin-top:8px}
+.tpls small{display:block;font-size:13px;color:var(--mut);line-height:1.35}
+.stage{background:#2A1A0E;padding:14px;border-radius:2px}
+.stage canvas{display:block;width:100%;max-width:340px;aspect-ratio:9/16;margin:0 auto;background:#2A1A0E}
+.scrub{display:flex;align-items:center;gap:12px;margin:14px 0}
+.scrub input{flex:1;accent-color:var(--terra)}
+.scrub span{font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 18px}
+#status{margin:10px 0 0}
+#outVid{width:100%;max-width:340px;display:none;margin:14px auto 0;background:#000}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button{width:auto;min-height:44px;padding:0 14px;background:transparent;color:var(--ink);border:1px solid var(--rule);font-size:15px}
+.chips button[aria-pressed=true]{border-color:var(--ink);background:var(--btn);color:var(--btnInk)}
+.dot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(128,128,128,.4)}
+.fset{display:grid;gap:22px;margin-top:18px}
+</style>
+<div class="wrap">
+  <header class="top"><span>clari studio · retrospectiva</span><span>feito por <span id="byH">@clari</span></span></header>
+  <section class="hero">
+    <h1>Este ano foi inteiro. <em>Vamos fazer de novo?</em></h1>
+    <p>Escolha um modelo, divida o ano por bimestres ou por meses, adicione as fotos e grave. A última foto de cada período é a que fica.</p>
+  </section>
+  <h2>Modelo</h2>
+  <div class="tpls" id="tpls"></div>
+  <div class="stage"><canvas id="cv" width="1080" height="1920" aria-label="Prévia do vídeo"></canvas></div>
+  <div class="scrub"><button class="link" id="playBtn">play</button><input id="scr" type="range" min="0" max="10" step="0.01" value="0" aria-label="Posição na prévia"><span id="tLbl">0,0 / 10,0 s</span></div>
+  <button id="makeBtn">gerar vídeo</button>
+  <p class="note" id="status">Grava um vídeo 1080×1920 em tempo real, então mantenha esta tela aberta enquanto ele toca até o fim.</p>
+  <video id="outVid" controls playsinline></video>
+  <div style="height:10px"></div>
+  <button class="ghost" id="saveBtn" style="display:none">salvar vídeo</button>
+  <hr>
+  <h2>Estilo</h2>
+  <div class="fset">
+    <div><span class="lbl">paleta</span><div class="chips" id="pals"></div></div>
+    <div><span class="lbl">fundo</span><div class="chips" id="bgs"></div></div>
+    <div><span class="lbl">tipografia</span><div class="chips" id="fonts"></div></div>
+    <div><span class="lbl">moldura das fotos</span><div class="chips" id="frames"></div></div>
+  </div>
+</div>
+
+<style>
+.sechead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.per{padding:22px 0;border-bottom:1px solid var(--rule)}
+.perTop{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:start}
+.sw{width:96px;height:96px;background-size:cover;background-position:center}
+.per h3{font:400 24px "Cormorant Garamond",serif;margin:0}
+.lblRow{display:flex;align-items:baseline;gap:8px}
+.lblRow input{font-size:16px;padding:4px 0}
+.add{margin-top:14px;position:relative;overflow:hidden}
+.add input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:16px}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scroll-snap-type:x proximity}
+.strip button{flex:none;width:64px;height:64px;min-height:0;padding:0;background:var(--rule) center/cover;border:2px solid transparent;border-radius:0;scroll-snap-align:start}
+.strip button.sel{border-color:var(--terra)}
+.strip button.stay{outline:1px dashed var(--copper);outline-offset:2px}
+.acts{display:flex;flex-wrap:wrap;gap:4px 14px}
+</style>
+<div class="wrap" style="padding-bottom:0">
+  <hr>
+  <div class="sechead"><h2 id="perHead">O ano em seis capítulos</h2><span class="note" id="perStat"></span></div>
+  <div class="chips" id="divs" style="margin:12px 0 6px" aria-label="Dividir o ano"></div>
+  <p class="note" id="sampleNote">Os quadrados coloridos são amostras. Adicione fotos a um capítulo para substituí-las.</p>
+  <div id="pers"></div>
+</div>
+
+<style>
+.mus{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mus .btn{width:auto;padding:0 18px;position:relative;overflow:hidden}
+.mus .btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+</style>
+<div class="wrap">
+  <hr>
+  <h2>Texto no vídeo</h2>
+  <div class="fset">
+    <div class="row2">
+      <label><span class="lbl">canto superior esquerdo</span><input id="tl" type="text"></label>
+      <label><span class="lbl">canto superior direito</span><input id="tr" type="text"></label>
+    </div>
+    <div class="row2">
+      <label><span class="lbl">ano</span><input id="yr" type="text" inputmode="numeric"></label>
+      <div></div>
+    </div>
+    <div><label><span class="lbl">a frase do seu ano: escolha uma ou escreva a sua (aparece no fim do vídeo)</span><input id="cl" type="text" maxlength="80" placeholder="uma frase que represente o seu ano"></label><div class="chips" id="clp"></div></div>
+  </div>
+  <hr>
+  <h2>Música e tempo</h2>
+  <div class="fset">
+    <div class="row2">
+      <label><span class="lbl">duração do vídeo (s)</span><input id="len" type="number" min="3" max="60" step="0.5" inputmode="decimal"></label>
+      <label><span class="lbl">pausa no fim (s)</span><input id="hold" type="number" min="0" max="10" step="0.5" inputmode="decimal"></label>
+    </div>
+    <div class="row2">
+      <label><span class="lbl">a música começa em (s)</span><input id="mst" type="number" min="0" step="0.5" inputmode="decimal"></label>
+      <div></div>
+    </div>
+    <div class="mus">
+      <label class="btn ghost">adicionar música<input id="musIn" type="file" accept="audio/*"></label>
+      <span class="note" id="musLbl">Ainda sem música. Sem ela o vídeo fica mudo; você também pode colocar a trilha depois, no Instagram.</span>
+      <button class="link" id="musRm" style="display:none">remover</button>
+    </div>
+  </div>
+  <hr>
+  <p class="note">Nada é enviado para servidor algum: as fotos são lidas no seu aparelho e o vídeo é gravado aqui. Os textos, o estilo e o seu @ ficam lembrados neste navegador; as fotos não.</p>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toFixed(1).replace('.',',');
+const KEY='clari-recap-v1';
+const COLORS=['#C4714A','#B07840','#8A9A7B','#C9A27A','#6E2C2C','#D9B8A0'];
+const MON=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const DIV={
+ bim:{n:6,word:'seis capítulos',unit:'capítulo',items:[['janeiro – fevereiro','jan – fev'],['março – abril','mar – abr'],['maio – junho','mai – jun'],['julho – agosto','jul – ago'],['setembro – outubro','set – out'],['novembro – dezembro','nov – dez']].map(([name,label],i)=>({name,label,color:COLORS[i]}))},
+ mes:{n:12,word:'doze meses',unit:'mês',items:MON.map((m,i)=>({name:m,label:m.slice(0,3),color:COLORS[i%6]}))}};
+const PALS={
+ minimal:{n:'Minimalista',bgs:[{k:'preto',bg:'#141414',ink:'#F5F5F2',mut:'#9A9A96',acc:'#F5F5F2'},{k:'branco',bg:'#FAFAF8',ink:'#141414',mut:'#8A8A86',acc:'#141414'},{k:'areia',bg:'#E9E5DE',ink:'#141414',mut:'#7D786F',acc:'#141414'},{k:'grafite',bg:'#4A4A48',ink:'#F5F5F2',mut:'#BDBDB8',acc:'#F5F5F2'}],samples:['#D9D6D0','#9E9A93','#55534F','#BFBBB4','#2E2D2B','#E8E6E1','#7A7770','#C8C4BC']},
+ clari:{n:'Old money CLARI',bgs:[{k:'espresso',bg:'#2A1A0E',ink:'#F3E8DA',mut:'#B9A592',acc:'#B07840'},{k:'creme',bg:'#FAF3EA',ink:'#2A1A0E',mut:'#7A6656',acc:'#C4714A'},{k:'terracota',bg:'#C4714A',ink:'#FAF3EA',mut:'#F3D9C6',acc:'#FAF3EA'},{k:'sálvia',bg:'#6F7D62',ink:'#FAF3EA',mut:'#DDE3D3',acc:'#FAF3EA'}],samples:['#C4714A','#B07840','#8A9A7B','#C9A27A','#6E2C2C','#D9B8A0','#E4D3BC','#9C5A3C']},
+ viva:{n:'Viva',bgs:[{k:'cobalto',bg:'#2340B8',ink:'#FFF8EC',mut:'#B9C4F2',acc:'#F7C948'},{k:'marfim',bg:'#FFF8EC',ink:'#1C1A17',mut:'#6F6A60',acc:'#E8467C'},{k:'rosa',bg:'#E8467C',ink:'#FFF8EC',mut:'#FBD0DF',acc:'#F7C948'},{k:'verde',bg:'#1F7A4D',ink:'#FFF8EC',mut:'#BFE3CF',acc:'#F7C948'}],samples:['#E8467C','#2340B8','#F7C948','#2FA66A','#F2683A','#8A4FD3','#1FB5C9','#E83B3B']}};
+const PALK=Object.keys(PALS);
+const pal=()=>PALS[S.pal]||PALS.clari, BGL=()=>pal().bgs, SMP=()=>pal().samples;
+const roleBg=r=>BGL()[r==='light'?1:0].k;
+const FONTS=[
+ {k:'editorial',n:'Editorial',css:'italic 400 17px "Cormorant Garamond",serif',d:s=>`italic 400 ${s}px "Cormorant Garamond"`,b:s=>`300 ${s}px Jost`},
+ {k:'limpa',n:'Limpa',css:'400 15px Jost,sans-serif',d:s=>`400 ${Math.round(s*.8)}px Jost`,b:s=>`300 ${s}px Jost`},
+ {k:'maquina',n:'Máquina',css:'400 14px "IBM Plex Mono",monospace',d:s=>`400 ${Math.round(s*.68)}px "IBM Plex Mono"`,b:s=>`400 ${Math.round(s*.82)}px "IBM Plex Mono"`},
+ {k:'caligrafica',n:'Caligráfica',css:'400 22px "Pinyon Script",cursive',d:s=>`400 ${Math.round(s*1.05)}px "Pinyon Script"`,b:s=>`300 ${s}px Jost`}];
+const FRAMES=[{k:'nenhuma',n:'sem moldura'},{k:'fio',n:'fio'},{k:'polaroid',n:'polaroid'},{k:'suave',n:'arredondada'},{k:'arco',n:'arco'}];
+const TPL=[
+ {k:'grade',n:'Grade',desc:'cada período assenta no seu quadro',bg:'dark',frame:'nenhuma'},
+ {k:'album',n:'Álbum',desc:'fotos que caem no papel e viram colagem',bg:'light',frame:'polaroid'},
+ {k:'filme',n:'Filme',desc:'tela cheia, e no fim as fotos orbitam o ano',bg:'dark',frame:'nenhuma'}];
+const PHRASES=['Multifacetada não é dividida. É inteira.','Um ano escolhido com critério.','Recusei o excesso. Guardei o essencial.','Cada foto, uma versão de mim.','Foi vivido, não apenas cumprido.','O que ficou, ficou inteiro.'];
+const S={handle:'',tl:'',tr:'clari studio',yr:String(new Date().getFullYear()),tpl:'grade',div:'bim',pal:'clari',bg:'espresso',font:'editorial',frame:'nenhuma',cl:PHRASES[0],len:9,hold:1.5,mst:0,labelsB:DIV.bim.items.map(p=>p.label),labelsM:DIV.mes.items.map(p=>p.label)};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');if(o.labels&&!o.labelsB)o.labelsB=o.labels;delete o.labels;Object.assign(S,o)}catch(e){}
+if(!DIV[S.div])S.div='bim';if(!PALS[S.pal])S.pal='clari';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const per=()=>DIV[S.div].items, nP=()=>DIV[S.div].n;
+const labels=()=>S.div==='mes'?S.labelsM:S.labelsB;
+const lab=p=>labels()[p]||'';
+const store={bim:{ph:DIV.bim.items.map(()=>[]),sel:DIV.bim.items.map(()=>-1),ld:DIV.bim.items.map(()=>'')},mes:{ph:DIV.mes.items.map(()=>[]),sel:DIV.mes.items.map(()=>-1),ld:DIV.mes.items.map(()=>'')}};
+const PH=()=>store[S.div].ph,SEL=()=>store[S.div].sel,LD=()=>store[S.div].ld;
+
+/* intro */
+const setHandle=h=>{S.handle=h.replace(/^@+/,'').trim();if(!S.tl||S.tl.startsWith('@'))S.tl=S.handle?'@'+S.handle:'';$('byH').textContent=S.handle?'@'+S.handle:'@clari';$('tl').value=S.tl;save();render()};
+$('hIn').value=S.handle;
+if(S.handle)$('intro').style.display='none';
+$('startBtn').onclick=()=>{setHandle($('hIn').value);$('intro').style.display='none'};
+$('skipBtn').onclick=()=>{$('intro').style.display='none'};
+$('hIn').onkeydown=e=>{if(e.key==='Enter')$('startBtn').click()};
+$('byH').textContent=S.handle?'@'+S.handle:'@clari';
+
+/* geometry per template */
+const W=1080,H=1920;
+const ALB6=[[90,340,-.06],[570,310,.05],[110,820,.045],[555,860,-.05],[80,1310,-.035],[570,1340,.06]].map(([x,y,r])=>({x,y,w:420,h:440,r}));
+const ROT12=[-.05,.04,-.03,.06,-.04,.03,.05,-.06,.02,-.03,.05,-.04];
+const ALB12=ROT12.map((r,p)=>{const c=p%3,w=p%2?14:-10;return{x:62+c*330+r*160,y:330+Math.floor(p/3)*352+w,w:290,h:310,r}});
+const gridCell=p=>{if(nP()===6){const CW=(W-160-60)/2,c=p%2,r=Math.floor(p/2);return{x:80+c*(CW+60),y:340+r*(38+400+56)+38,w:CW,h:400,r:0}}
+  const CW=(W-140-72)/3,c=p%3,r=Math.floor(p/3);return{x:70+c*(CW+36),y:330+r*(32+280+30)+32,w:CW,h:280,r:0}};
+const orbit=(p,t)=>{const n=nP(),a=2*Math.PI*p/n+t*.5,z=Math.cos(a),s=.55+.45*(z+1)/2,bw=n===6?250:185,bh=bw*1.25,rx=n===6?360:385,ry=n===6?300:320,cx=540+rx*Math.sin(a),cy=985+ry*z,w=bw*s,h=bh*s;return{x:cx-w/2,y:cy-h/2,w,h,r:0,z,s}};
+const cellOf=(tk,p,t)=>tk==='album'?(nP()===6?ALB6[p]:ALB12[p]):tk==='filme'?orbit(p,t):gridCell(p);
+const bigOf=(tk,img,k)=>{if(tk==='filme')return{x:0,y:0,w:W,h:H,r:0};const a=Math.min(1.35,Math.max(.75,img.h/img.w)),bw=tk==='album'?720:780,bh=bw*a;return{x:(W-bw)/2,y:1010-bh/2,w:bw,h:bh,r:tk==='album'?(k%2?.035:-.03):0}};
+const samples=p=>Array.from({length:nP()===6?4:2},(_,j)=>({sample:SMP()[(p+j*3)%SMP().length],w:4,h:5}));
+let items=[],lastIdx=[];
+const build=()=>{items=[];lastIdx=[];per().forEach((_,p)=>{const l=PH()[p].length?PH()[p]:samples(p);l.forEach((img,j)=>items.push({p,img,last:j===l.length-1}));lastIdx[p]=items.length-1})};
+const ease=u=>1-Math.pow(1-u,3);
+const lerp=(a,b,u)=>({x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u,w:a.w+(b.w-a.w)*u,h:a.h+(b.h-a.h)*u,r:a.r+(b.r-a.r)*u,z:b.z,s:b.s});
+const cover=(x,img,r)=>{if(img.sample){x.fillStyle=img.sample;x.fillRect(r.x,r.y,r.w,r.h);return}const s=Math.max(r.w/img.w,r.h/img.h),sw=r.w/s,sh=r.h/s;x.drawImage(img.c,(img.w-sw)/2,(img.h-sh)/2,sw,sh,r.x,r.y,r.w,r.h)};
+function photo(x,img,r,o){
+  x.save();x.translate(r.x+r.w/2,r.y+r.h/2);x.rotate(r.r||0);
+  const R={x:-r.w/2,y:-r.h/2,w:r.w,h:r.h};let I=R;
+  if(o.shadow){x.shadowColor='rgba(20,10,4,.34)';x.shadowBlur=40;x.shadowOffsetY=14}
+  if(o.frame==='polaroid'){x.fillStyle='#FBF8F2';x.fillRect(R.x,R.y,R.w,R.h);x.shadowColor='transparent';const pd=R.w*.055;I={x:R.x+pd,y:R.y+pd,w:R.w-2*pd,h:R.h-pd-R.w*.17}}
+  if(o.frame==='suave'||o.frame==='arco'){const path=()=>{x.beginPath();if(o.frame==='suave'){x.roundRect(I.x,I.y,I.w,I.h,Math.min(I.w,I.h)*.1)}else{const rr=I.w/2;x.moveTo(I.x,I.y+I.h);x.lineTo(I.x,I.y+rr);x.arc(I.x+rr,I.y+rr,rr,Math.PI,0);x.lineTo(I.x+I.w,I.y+I.h);x.closePath()}};
+    if(o.shadow){path();x.fillStyle=o.B.bg;x.fill()}x.shadowColor='transparent';x.save();path();x.clip();cover(x,img,I);if(o.dim>0){x.globalAlpha=o.dim;x.fillStyle=o.B.bg;x.fillRect(I.x,I.y,I.w,I.h)}x.restore();
+    if(o.label&&o.under){x.fillStyle=o.B.mut;x.textAlign='center';x.font=o.F.b(nP()===6?26:22);x.fillText(o.label,0,R.y+R.h+(nP()===6?46:36))}x.restore();return}
+  cover(x,img,I);x.shadowColor='transparent';
+  if(o.frame==='fio'){const g=Math.min(14,R.w*.05);x.strokeStyle=o.B.acc;x.lineWidth=3;x.strokeRect(I.x-g,I.y-g,I.w+2*g,I.h+2*g)}
+  if(o.label&&o.frame==='polaroid'){x.fillStyle='#2A1A0E';x.textAlign='center';x.font=o.F.d(Math.round(R.w*.075));x.fillText(o.label,0,R.y+R.h-R.w*.055,R.w*.9)}
+  else if(o.label&&o.under){x.fillStyle=o.B.mut;x.textAlign='center';x.font=o.F.b(nP()===6?26:22);x.fillText(o.label,0,R.y+R.h+(nP()===6?46:36))}
+  if(o.dim>0){x.globalAlpha=o.dim;x.fillStyle=o.B.bg;x.fillRect(R.x,R.y,R.w,R.h);x.globalAlpha=1}
+  x.restore();
+}
+function draw(x,t,tk){
+  const L=S.len,N=items.length,d=L/N,n=nP(),B=BGL().find(b=>b.k===S.bg)||BGL()[0],F=FONTS.find(f=>f.k===S.font)||FONTS[0];
+  x.save();x.textBaseline='alphabetic';x.fillStyle=B.bg;x.fillRect(0,0,W,H);
+  const corners=c=>{x.fillStyle=c;x.font=F.b(30);x.textAlign='left';x.fillText(S.tl||'',80,120);x.textAlign='right';x.fillText(S.tr||'',W-80,120)};
+  corners(B.ink);x.fillStyle=B.ink;x.textAlign='center';
+  if(tk==='grade'){x.font=F.d(104);x.fillText(S.yr||'',W/2,262);
+    per().forEach((_,p)=>{const r=gridCell(p);x.textAlign='left';x.fillStyle=B.mut;x.font=F.b(n===6?26:22);x.fillText(lab(p),r.x,r.y-(n===6?14:10));x.strokeStyle=B.mut;x.globalAlpha=.28;x.lineWidth=1.5;x.strokeRect(r.x+.75,r.y+.75,r.w-1.5,r.h-1.5);x.globalAlpha=1})}
+  else if(tk==='album'){x.font=F.d(110);x.fillText(S.yr||'',W/2,255)}
+  const fr=tk==='filme'?'nenhuma':S.frame,sh=tk!=='filme',done=[],settling=[];
+  per().forEach((_,p)=>{const k=lastIdx[p],s=k*d;if(t<s)return;const it=items[k],u=Math.min(1,(t-s)/.45),r=lerp(bigOf(tk,it.img,k),cellOf(tk,p,t),ease(u));
+    const o={frame:u>=1?S.frame:fr,shadow:tk==='album'||(u>=1?S.frame==='polaroid'||tk==='filme':sh),label:tk==='album'?lab(p):'',under:tk==='album',B,F,dim:tk==='filme'&&u>=1?(1-r.s)*1.25:0};
+    (u>=1?done:settling).push([it,r,o])});
+  if(tk==='filme'){
+    const back=done.filter(a=>a[1].z<0).sort((a,b)=>a[1].z-b[1].z),front=done.filter(a=>a[1].z>=0).sort((a,b)=>a[1].z-b[1].z);
+    back.forEach(([it,r,o])=>photo(x,it.img,r,o));
+    x.fillStyle=B.ink;x.textAlign='center';x.font=F.d(210);x.fillText(S.yr||'',W/2,1040);x.font=F.b(30);x.fillStyle=B.mut;x.fillText('em '+DIV[S.div].word,W/2,1100);
+    front.forEach(([it,r,o])=>photo(x,it.img,r,o));
+    
+  } else done.forEach(([it,r,o])=>photo(x,it.img,r,o));
+  settling.forEach(([it,r,o])=>photo(x,it.img,r,o));
+  if(t<L){const k=Math.min(N-1,Math.floor(t/d)),it=items[k];
+    if(!it.last){const r=bigOf(tk,it.img,k),lb=lab(it.p);photo(x,it.img,r,{frame:fr,shadow:sh,label:lb,B,F});
+      if(tk==='filme'){const g=x.createLinearGradient(0,1150,0,1700);g.addColorStop(0,'rgba(20,10,4,0)');g.addColorStop(1,'rgba(20,10,4,.7)');x.fillStyle=g;x.fillRect(0,1150,W,H-1150);
+        x.fillStyle='rgba(20,10,4,.28)';x.fillRect(0,0,W,180);corners('#FAF3EA');
+        x.fillStyle='#FAF3EA';x.textAlign='left';x.font=F.b(30);x.fillText(DIV[S.div].unit+' '+(it.p+1)+' de '+n,80,1390);x.font=F.d(150);x.fillText(lb,80,1530,W-160)}
+      else if(fr!=='polaroid'){x.save();x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=18;x.fillStyle='#FAF3EA';x.textAlign='center';x.font=F.b(66);x.fillText(lb,W/2,r.y+r.h/2+22);x.restore()}}}
+  if(t>L&&S.cl){x.globalAlpha=Math.min(1,(t-L)/.6);x.fillStyle=B.ink;x.textAlign='center';x.font=F.d(46);const y=tk==='filme'?1520:1862;let ls=[S.cl];
+    if(x.measureText(S.cl).width>W-180){const w=S.cl.split(' ');let best=1,bd=1e9;for(let i=1;i<w.length;i++){const a=x.measureText(w.slice(0,i).join(' ')).width,b=x.measureText(w.slice(i).join(' ')).width,d=Math.max(a,b);if(d<bd){bd=d;best=i}}ls=[w.slice(0,best).join(' '),w.slice(best).join(' ')]}
+    ls.forEach((l,i)=>x.fillText(l,W/2,y-(ls.length-1-i)*58,W-160));x.globalAlpha=1}
+  x.restore();
+}
+const cv=$('cv'),ctx=cv.getContext('2d');
+
+/* template cards */
+$('tpls').innerHTML=TPL.map(t=>`<button data-t="${t.k}" aria-pressed="${t.k===S.tpl}"><canvas width="270" height="480"></canvas><b>${t.n}</b><small>${t.desc}</small></button>`).join('');
+let thPend=false;
+const thumbs=()=>{if(thPend)return;thPend=true;requestAnimationFrame(()=>{thPend=false;document.querySelectorAll('#tpls button').forEach(b=>{const x=b.querySelector('canvas').getContext('2d'),tk=b.dataset.t,keep=[S.bg,S.frame];if(tk!==S.tpl){const t=TPL.find(o=>o.k===tk);S.bg=roleBg(t.bg);S.frame=t.frame}x.setTransform(.25,0,0,.25,0,0);draw(x,S.len+Math.min(S.hold,.7),tk);[S.bg,S.frame]=keep})})};
+const chips=(id,list,key,inner,after)=>{const el=$(id);el.innerHTML=list.map(o=>`<button data-k="${o.k}" aria-pressed="${o.k===S[key]}">${inner(o)}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S[key]=b.dataset.k;sync();save();if(after)after();else{draw(ctx,cur,S.tpl);thumbs()}}};
+const sync=()=>{[['bgs','bg'],['fonts','font'],['frames','frame'],['divs','div'],['pals','pal']].forEach(([id,k])=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S[k])));document.querySelectorAll('#tpls button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.tpl))};
+const bgChips=()=>chips('bgs',BGL(),'bg',b=>`<span class="dot" style="background:${b.bg}"></span>${b.k}`);bgChips();
+chips('pals',PALK.map(k=>({k,...PALS[k]})),'pal',o=>`<span style="display:flex;gap:3px">${o.samples.slice(0,3).map(c=>`<span class="dot" style="background:${c}"></span>`).join('')}</span>${o.n}`,()=>{S.bg=roleBg(TPL.find(o=>o.k===S.tpl).bg);bgChips();sync();save();render()});
+chips('fonts',FONTS,'font',f=>`<span style="font:${f.css}">${f.n}</span>`);
+chips('frames',FRAMES,'frame',f=>f.n);
+chips('divs',[{k:'bim',n:'por bimestre'},{k:'mes',n:'por mês'}],'div',o=>o.n,()=>{stopPlay();render()});
+$('tpls').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const t=TPL.find(x=>x.k===b.dataset.t);S.tpl=t.k;S.bg=roleBg(t.bg);S.frame=t.frame;sync();save();thumbs();stopPlay();setT(0);$('playBtn').click()};
+
+/* closing phrase */
+const clp=$('clp');clp.innerHTML=PHRASES.map((p,i)=>`<button data-i="${i}">${p}</button>`).join('')+'<button data-i="-2">escrever a minha</button><button data-i="-1">sem frase</button>';
+const syncCl=()=>clp.querySelectorAll('button').forEach(b=>{const i=+b.dataset.i;b.setAttribute('aria-pressed',i===-1?!S.cl:i===-2?!!S.cl&&!PHRASES.includes(S.cl):S.cl===PHRASES[i])});
+clp.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const i=+b.dataset.i;if(i===-2){if(PHRASES.includes(S.cl))S.cl='';$('cl').value=S.cl;$('cl').focus();syncCl();save();return}S.cl=i<0?'':PHRASES[i];$('cl').value=S.cl;syncCl();save();setT(total());thumbs()};
+
+/* playback */
+const total=()=>S.len+S.hold;let playing=false,raf=0,cur=0;
+const setT=t=>{cur=t;$('scr').value=t;$('tLbl').textContent=fmt(t)+' / '+fmt(total())+' s';draw(ctx,t,S.tpl)};
+const stopPlay=()=>{playing=false;cancelAnimationFrame(raf);$('playBtn').textContent='play';if(audio.src)audio.pause()};
+$('playBtn').onclick=()=>{if(playing)return stopPlay();if(cur>=total()-.01)cur=0;playing=true;$('playBtn').textContent='pausar';const t0=performance.now()-cur*1000;if(audio.src){audio.currentTime=S.mst+cur;audio.play().catch(()=>{})}
+  const loop=()=>{const t=(performance.now()-t0)/1000;if(t>=total()){setT(total());stopPlay();return}setT(t);raf=requestAnimationFrame(loop)};loop()};
+$('scr').oninput=e=>{stopPlay();setT(+e.target.value)};
+
+/* periods UI */
+const thumbOf=p=>PH()[p].length?`background-image:url(${PH()[p][PH()[p].length-1].thumb})`:`background:${SMP()[p%6]}`;
+function renderPers(){
+  build();const d=S.len/items.length,ph=PH(),sel=SEL(),ld=LD(),nS=nP()===6?4:2;
+  $('perHead').textContent='O ano em '+DIV[S.div].word;
+  $('perStat').textContent=`${fmt(S.len)} s · ${d.toFixed(3).replace('.',',')} s por foto`;
+  $('sampleNote').style.display=ph.every(a=>a.length)?'none':'';
+  $('pers').innerHTML=per().map((P,p)=>{const n=ph[p].length,end=(lastIdx[p]+1)*d;
+    return `<div class="per"><div class="perTop"><div class="sw" style="${thumbOf(p)}"></div><div><h3>${P.name}</h3><div class="note">${ld[p]||(n?n+(n>1?' fotos':' foto'):'amostra · '+nS+' quadros')+' · até '+fmt(end)+' s'}</div>
+    <label class="lblRow"><span class="note">rótulo</span><input type="text" data-l="${p}" aria-label="Rótulo de ${P.name}"></label></div></div>
+    <label class="btn add">+ adicionar fotos<input type="file" accept="image/*" multiple data-f="${p}" aria-label="Adicionar fotos a ${P.name}"></label>
+    ${n?`<div class="strip">${ph[p].map((x,j)=>`<button class="${j===sel[p]?'sel':''} ${j===n-1?'stay':''}" data-p="${p}" data-j="${j}" style="background-image:url(${x.thumb})" aria-label="Foto ${j+1}${j===n-1?', fica no grid':''}"></button>`).join('')}</div>
+    ${sel[p]>=0?`<div class="acts">${[['antes',-1],['depois',1],['fica no grid','stay'],['remover','rm']].map(([t,a])=>`<button class="link" data-a="${a}" data-p="${p}">${t}</button>`).join('')}</div>`:'<p class="note" style="margin:4px 0 0">Toque numa miniatura para mudar a ordem. A de borda tracejada é a que fica no grid.</p>'}`:''}</div>`}).join('');
+  document.querySelectorAll('[data-l]').forEach(i=>{i.value=labels()[+i.dataset.l];i.oninput=()=>{labels()[+i.dataset.l]=i.value;save();draw(ctx,cur,S.tpl);thumbs()}});
+  document.querySelectorAll('[data-f]').forEach(i=>i.onchange=()=>addPhotos(S.div,+i.dataset.f,[...i.files]));
+  document.querySelectorAll('.strip button').forEach(b=>b.onclick=()=>{const p=+b.dataset.p,j=+b.dataset.j;sel[p]=sel[p]===j?-1:j;renderPers()});
+  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const p=+b.dataset.p,a=b.dataset.a,arr=ph[p],j=sel[p];
+    if(a==='rm'){arr.splice(j,1);sel[p]=-1}else if(a==='stay'){arr.push(arr.splice(j,1)[0]);sel[p]=arr.length-1}else{const k=j+(+a);if(k<0||k>=arr.length)return;[arr[j],arr[k]]=[arr[k],arr[j]];sel[p]=k}
+    render()});
+}
+async function decode(f){
+  let bmp;try{bmp=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){bmp=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=URL.createObjectURL(f)})}
+  const iw=bmp.width,ih=bmp.height,s=Math.min(1,1300/Math.max(iw,ih)),c=document.createElement('canvas');c.width=Math.round(iw*s);c.height=Math.round(ih*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  const t=document.createElement('canvas'),ts=160/Math.min(c.width,c.height);t.width=Math.round(c.width*ts);t.height=Math.round(c.height*ts);t.getContext('2d').drawImage(c,0,0,t.width,t.height);
+  if(bmp.close)bmp.close();return{c,w:c.width,h:c.height,thumb:t.toDataURL('image/jpeg',.7)};
+}
+async function addPhotos(dv,p,files){
+  const st=store[dv];let i=0;for(const f of files){i++;st.ld[p]=`adicionando ${i} de ${files.length}`;if(dv===S.div)renderPers();try{st.ph[p].push(await decode(f))}catch(e){}}
+  st.ld[p]='';if(dv===S.div)render();
+}
+function render(){renderPers();$('scr').max=total();setT(Math.min(cur,total()));thumbs()}
+
+/* settings */
+[['tl','tl'],['tr','tr'],['yr','yr'],['cl','cl']].forEach(([id,k])=>{$(id).value=S[k];$(id).oninput=()=>{S[k]=$(id).value;save();if(k==='cl'){syncCl();if(cur<S.len)setT(total())}draw(ctx,cur,S.tpl);thumbs()}});
+syncCl();
+[['len',3,60],['hold',0,10],['mst',0,600]].forEach(([k,lo,hi])=>{$(k).value=S[k];$(k).onchange=()=>{let v=parseFloat(String($(k).value).replace(',','.'));if(isNaN(v))v=S[k];S[k]=Math.min(hi,Math.max(lo,v));$(k).value=S[k];save();render()}});
+
+/* music */
+const audio=new Audio();audio.preload='auto';let actx=null,gain=null,dest=null;
+const NOMUS='Ainda sem música. Sem ela o vídeo fica mudo; você também pode colocar a trilha depois, no Instagram.';
+$('musIn').onchange=e=>{const f=e.target.files[0];if(!f)return;if(audio.src)URL.revokeObjectURL(audio.src);audio.src=URL.createObjectURL(f);$('musLbl').textContent=f.name;$('musRm').style.display=''};
+$('musRm').onclick=()=>{stopPlay();URL.revokeObjectURL(audio.src);audio.removeAttribute('src');audio.load();$('musIn').value='';$('musLbl').textContent=NOMUS;$('musRm').style.display='none'};
+const audioGraph=()=>{if(actx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;actx=new AC();const src=actx.createMediaElementSource(audio);gain=actx.createGain();dest=actx.createMediaStreamDestination();src.connect(gain);gain.connect(actx.destination);gain.connect(dest)};
+
+/* record */
+let blob=null,ext='mp4',downloads=null;
+if(window.claude&&claude.use)claude.use('downloads').then(d=>{downloads=d}).catch(()=>{});else downloads={save:async({filename,data})=>{const f=new File([data],filename,{type:data.type});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return{status:'saved'}}catch(e){if(e&&e.name==='AbortError')throw{code:'declined'}}}const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.appendChild(a);a.click();a.remove();return{status:'saved'}}};
+const pickMime=()=>['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||'';
+const lock=on=>{['makeBtn','playBtn','scr','saveBtn'].forEach(id=>$(id).disabled=on);document.querySelectorAll('.wrap input,.chips button,.tpls button,.acts button,.strip button').forEach(el=>el.disabled=on)};
+$('makeBtn').onclick=async()=>{
+  stopPlay();if(!window.MediaRecorder||!cv.captureStream){$('status').textContent='Este navegador não grava vídeo a partir da página. Abra no Safari ou no Chrome atualizado.';return}
+  await document.fonts.ready;
+  const hasMusic=!!audio.src;if(hasMusic){audioGraph();if(actx&&actx.state==='suspended')await actx.resume()}
+  const stream=cv.captureStream(30);if(hasMusic&&dest)dest.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr));
+  const mime=pickMime();ext=mime.includes('mp4')?'mp4':'webm';
+  let rec;try{rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:8e6}:{})}catch(e){$('status').textContent='Não foi possível iniciar a gravação neste navegador.';return}
+  const chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  const done=new Promise(r=>rec.onstop=r);
+  lock(true);$('saveBtn').style.display='none';$('outVid').style.display='none';
+  draw(ctx,0,S.tpl);
+  if(hasMusic){gain&&gain.gain.setValueAtTime(1,actx.currentTime);audio.currentTime=S.mst;try{await audio.play()}catch(e){}}
+  rec.start(250);const t0=performance.now(),T=total();
+  await new Promise(res=>{const loop=()=>{const t=(performance.now()-t0)/1000;
+    if(hasMusic&&gain&&t>T-.9)gain.gain.setTargetAtTime(0,actx.currentTime,.25);
+    if(t>=T){draw(ctx,T,S.tpl);res();return}setT(t);$('status').textContent=`gravando ${fmt(t)} de ${fmt(T)} s. Mantenha esta tela aberta.`;raf=requestAnimationFrame(loop)};loop()});
+  await new Promise(r=>setTimeout(r,200));rec.stop();await done;audio.pause();stream.getTracks().forEach(t=>t.stop());
+  blob=new Blob(chunks,{type:mime||'video/webm'});lock(false);setT(T);
+  const v=$('outVid');if(v.src)URL.revokeObjectURL(v.src);v.src=URL.createObjectURL(blob);v.style.display='block';
+  $('status').textContent=`Pronto: clari-retrospectiva-${S.yr}.${ext} (${(blob.size/1048576).toFixed(1).replace('.',',')} MB).`+(downloads?' Toque em salvar vídeo para guardar.':' Para guardar, abra este vídeo em tela cheia e use o compartilhar do seu aparelho.');
+  $('saveBtn').style.display=downloads?'flex':'none';
+};
+$('saveBtn').onclick=async()=>{if(!blob||!downloads)return;try{await downloads.save({filename:`clari-retrospectiva-${S.yr}.${ext}`,data:blob});$('status').textContent='Vídeo salvo.'}catch(e){const c=e&&e.code;$('status').textContent=c==='declined'?'Salvamento cancelado.':c==='host_unavailable'?'Este app não salva arquivos. Abra a página num navegador ou computador para salvar.':c==='rejected_extension'?'Este formato não pode ser salvo aqui.':'Não foi possível salvar agora. Tente de novo em instantes.'}};
+
+render();
+if(document.fonts){Promise.all(['italic 400 40px "Cormorant Garamond"','300 40px Jost','400 40px Jost','400 40px "IBM Plex Mono"','400 40px "Pinyon Script"'].map(f=>document.fonts.load(f).catch(()=>{}))).then(()=>{draw(ctx,cur,S.tpl);thumbs()})}
+}
+</script>
+</body>
+</html>
