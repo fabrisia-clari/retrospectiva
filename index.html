@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CLARI Studio · Retrospectiva</title>
-<meta name="claude:search" content="Gerador de vídeo de retrospectiva do ano no formato 9:16 com três modelos: grade, álbum e filme, em que no fim as fotos orbitam o ano. A pessoa escolhe o modelo, a paleta (minimalista, old money ou viva), o fundo, a tipografia (inclusive caligráfica), a moldura (inclusive arredondada e em arco) e a frase final, divide o ano por bimestres ou por meses, adiciona fotos e grava um vídeo 1080×1920 no próprio navegador, com trilhas originais por paleta ou música própria, e 4 ou 6 fotos por período. Visual editorial creme, espresso e terracota, parecido com um year recap maker.">
+<meta name="description" content="Seu ano em dez segundos: escolha as fotos, elas se organizam pela data, e o vídeo 9:16 é gravado no seu celular. Nada sai do seu aparelho.">
+<meta property="og:title" content="CLARI Studio · Retrospectiva">
+<meta property="og:description" content="Seu ano em dez segundos. Escolha as fotos, o modelo e a frase que fica. Nada sai do seu celular.">
+<meta property="og:image" content="https://fabrisia-clari.github.io/retrospectiva/og.jpg">
+<meta property="og:url" content="https://fabrisia-clari.github.io/retrospectiva/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Gerador de vídeo de retrospectiva do ano no formato 9:16 com três modelos: grade, álbum e filme, em que no fim as fotos orbitam o ano. A pessoa escolhe as fotos de uma vez, que se organizam pela data, escolhe o modelo, a paleta (minimalista, old money ou viva), o fundo, a tipografia (inclusive caligráfica), a moldura (inclusive arredondada e em arco) e a frase final, divide o ano por bimestres ou por meses, adiciona fotos e grava um vídeo 1080×1920 no próprio navegador, com trilhas originais por paleta ou música própria, e 4 ou 6 fotos por período. Visual editorial creme, espresso e terracota, parecido com um year recap maker.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
@@ -29,30 +36,11 @@ input:focus-visible,button:focus-visible,.btn:focus-within{outline:2px solid var
 .lbl{font-size:13px;color:var(--mut);display:block}
 .note{font-size:13px;color:var(--mut)}
 hr{border:0;border-top:1px solid var(--rule);margin:28px 0}
+[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-
-<style>
-#intro{position:fixed;inset:0;background:var(--bg);z-index:10;overflow:auto}
-#intro .wrap{padding-top:56px}
-#intro h1{font-size:44px;margin:10px 0 28px}
-.handle{display:flex;align-items:baseline;gap:2px;font-size:20px;border-bottom:1px solid var(--ink)}
-.handle input{border:0;font-size:20px}
-</style>
-<section id="intro" aria-label="Início">
-  <div class="wrap">
-    <span class="lbl">clari studio · retrospectiva</span>
-    <h1>Antes de começar, qual é o seu instagram?</h1>
-    <label class="handle" for="hIn"><span>@</span><input id="hIn" type="text" placeholder="seuperfil" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-    <div style="height:28px"></div>
-    <button id="startBtn">começar</button>
-    <div style="text-align:center;margin-top:8px"><button class="link" id="skipBtn">pular</button></div>
-    <p class="note" style="margin-top:28px">Nada sai do seu aparelho. As fotos ficam no seu celular e o vídeo é montado aqui mesmo, no navegador. O seu @ aparece no canto do vídeo.</p>
-  </div>
-</section>
-
 <style>
 header.top{display:flex;justify-content:space-between;padding:14px 0;font-size:13px;color:var(--mut)}
 .hero h1{font-size:clamp(36px,9vw,48px);margin:18px 0 14px}
@@ -77,41 +65,17 @@ header.top{display:flex;justify-content:space-between;padding:14px 0;font-size:1
 .chips button[aria-pressed=true]{border-color:var(--ink);background:var(--btn);color:var(--btnInk)}
 .dot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(128,128,128,.4)}
 .fset{display:grid;gap:22px;margin-top:18px}
-</style>
-<div class="wrap">
-  <header class="top"><span>clari studio · retrospectiva</span><span>feito por <span id="byH">@clari</span></span></header>
-  <section class="hero">
-    <h1>Este ano foi inteiro. <em>Vamos fazer de novo?</em></h1>
-    <p>Escolha um modelo, divida o ano por bimestres ou por meses, adicione as fotos e grave. A última foto de cada período é a que fica.</p>
-  </section>
-  <h2>Modelo</h2>
-  <div class="tpls" id="tpls"></div>
-  <div class="stage"><canvas id="cv" width="1080" height="1920" aria-label="Prévia do vídeo"></canvas></div>
-  <div class="scrub"><button class="link" id="playBtn">play</button><input id="scr" type="range" min="0" max="10" step="0.01" value="0" aria-label="Posição na prévia"><span id="tLbl">0,0 / 10,0 s</span></div>
-  <button id="makeBtn">gerar vídeo</button>
-  <p class="note" id="status">Grava um vídeo 1080×1920 em tempo real, então mantenha esta tela aberta enquanto ele toca até o fim.</p>
-  <video id="outVid" controls playsinline></video>
-  <div style="height:10px"></div>
-  <button class="ghost" id="saveBtn" style="display:none">salvar vídeo</button>
-  <hr>
-  <h2>Estilo</h2>
-  <div class="fset">
-    <div><span class="lbl">paleta</span><div class="chips" id="pals"></div></div>
-    <div><span class="lbl">fundo</span><div class="chips" id="bgs"></div></div>
-    <div><span class="lbl">tipografia</span><div class="chips" id="fonts"></div></div>
-    <div><span class="lbl">moldura das fotos</span><div class="chips" id="frames"></div></div>
-  </div>
-</div>
 
-<style>
+
 .sechead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .per{padding:22px 0;border-bottom:1px solid var(--rule)}
-.perTop{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:start}
-.sw{width:96px;height:96px;background-size:cover;background-position:center;border-radius:18px}
+.perTop{display:grid;grid-template-columns:80px minmax(0,1fr);gap:16px;align-items:start}
+.sw{width:80px;height:80px;background-size:cover;background-position:center;border-radius:18px}
 .per h3{font:400 24px "Cormorant Garamond",serif;margin:0}
 .lblRow{display:flex;align-items:baseline;gap:8px}
 .lblRow input{font-size:16px;padding:4px 0}
-.add{margin-top:14px;position:relative;overflow:hidden}
+.add{margin-top:14px;position:relative;overflow:hidden;background:transparent;color:var(--ink);border:1px solid var(--ink);min-height:44px;font-size:15px}
+.add.big{background:var(--btn);color:var(--btnInk);border:0;min-height:56px;font-size:17px;margin-top:16px}
 .add input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:16px}
 .strip{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scroll-snap-type:x proximity}
 .strip button{flex:none;width:64px;height:64px;min-height:0;padding:0;background:var(--rule) center/cover;border:2px solid transparent;border-radius:12px;scroll-snap-align:start}
@@ -120,55 +84,91 @@ header.top{display:flex;justify-content:space-between;padding:14px 0;font-size:1
 .add.full{background:transparent;color:var(--mut);border:1px dashed var(--rule)}
 .limrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 6px}
 .acts{display:flex;flex-wrap:wrap;gap:4px 14px}
-</style>
-<div class="wrap" style="padding-bottom:0">
-  <hr>
-  <div class="sechead"><h2 id="perHead">O ano em seis capítulos</h2><span class="note" id="perStat"></span></div>
-  <div class="chips" id="divs" style="margin:12px 0 6px" aria-label="Dividir o ano"></div>
-  <div class="limrow"><span class="lbl">fotos por período</span><div class="chips" id="lims" style="margin:0" aria-label="Fotos por período"></div></div>
-  <p class="note" id="sampleNote">Os quadrados coloridos são amostras. Adicione fotos a um período para substituí-las.</p>
-  <div id="pers"></div>
-</div>
 
-<style>
+
 .mus{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .mus .btn{width:auto;padding:0 18px;position:relative;overflow:hidden}
 .mus .btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+
+header.top a{color:var(--mut);text-decoration:none}
+.step{font-size:30px}.step small{font:300 14px Jost,sans-serif;color:var(--mut);display:block;margin-top:6px}
+.inapp{background:#2A1A0E;color:#FAF3EA;padding:16px max(5vw,16px);font-size:15px;line-height:1.45}
+.inapp b{font-weight:500}.inapp .row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.inapp button,.inapp a{width:auto;min-height:44px;padding:0 16px;border-radius:999px;background:#FAF3EA;color:#2A1A0E;font-size:15px;display:inline-flex;align-items:center;text-decoration:none}
+details.fine{border:1px solid var(--rule);border-radius:18px;padding:0 18px;margin-top:8px}
+details.fine summary{cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;font:400 22px "Cormorant Garamond",serif;list-style:none}
+details.fine summary::-webkit-details-marker{display:none}
+details.fine summary::after{content:"+";font:300 26px Jost,sans-serif;color:var(--mut)}
+details.fine[open] summary::after{content:"–"}
+details.fine .fset{margin:0 0 22px}
+#cta{display:none;margin-top:18px;border:1px solid var(--rule);border-radius:18px;padding:18px}
+#cta a{color:var(--ink)}
 </style>
+<div id="inapp" class="inapp" hidden>
+  <b>Você está no navegador do Instagram.</b> Aqui a gravação e o salvar costumam falhar. <span id="inappHow">Toque em ⋯ no canto da tela e escolha <b>Abrir no navegador externo</b>.</span>
+  <div class="row"><button id="copyLink">copiar link</button><a id="openChrome" href="#" hidden>abrir no Chrome</a></div>
+</div>
 <div class="wrap">
+  <header class="top"><span>clari studio · retrospectiva</span><a href="https://www.instagram.com/fabrisia.garcia/">por @fabrisia.garcia</a></header>
+  <section class="hero">
+    <h1>Seu ano em <em>dez segundos.</em></h1>
+    <p>Escolha as fotos do ano e elas se organizam sozinhas pela data. Você decide o modelo e a frase que fica. Nada sai do seu celular.</p>
+  </section>
+  <h2 class="step">1 · Modelo e paleta</h2>
+  <div class="tpls" id="tpls"></div>
+  <div class="chips" id="pals" aria-label="Paleta" style="margin:-8px 0 24px"></div>
+  <div class="stage"><canvas id="cv" width="1080" height="1920" aria-label="Prévia do vídeo"></canvas></div>
+  <div class="scrub"><button class="link" id="playBtn">play</button><input id="scr" type="range" min="0" max="10" step="0.01" value="0" aria-label="Posição na prévia"><span id="tLbl">0,0 / 10,0 s</span></div>
   <hr>
-  <h2>Texto no vídeo</h2>
-  <div class="fset">
-    <div class="row2">
-      <label><span class="lbl">canto superior esquerdo</span><input id="tl" type="text"></label>
-      <label><span class="lbl">canto superior direito</span><input id="tr" type="text"></label>
-    </div>
-    <div class="row2">
-      <label><span class="lbl">ano</span><input id="yr" type="text" inputmode="numeric"></label>
-      <div></div>
-    </div>
-    <div><label><span class="lbl">a frase do seu ano: escolha uma ou escreva a sua (aparece no fim do vídeo)</span><input id="cl" type="text" maxlength="80" placeholder="uma frase que represente o seu ano"></label><div class="chips" id="clp"></div></div>
+  <div class="sechead"><h2 class="step" id="photosHead">2 · Suas fotos</h2><span class="note" id="perStat"></span></div>
+  <label class="btn add big">escolher as fotos do ano<input type="file" accept="image/*" multiple id="bulkIn" aria-label="Escolher as fotos do ano"></label>
+  <p class="note" id="bulkMsg">Selecione várias de uma vez. Cada foto vai para o mês em que foi tirada; depois dá para ajustar cada período abaixo.</p>
+  <div class="chips" id="divs" style="margin:12px 0 6px" aria-label="Dividir o ano"></div>
+  <div class="limrow"><span class="lbl">fotos por período</span><div class="chips" id="lims" style="margin:0" aria-label="Fotos por período"></div></div>
+  <p class="note" id="sampleNote">Os quadrados coloridos são amostras. Adicione fotos a um período para substituí-las.</p>
+  <h3 id="perHead" class="note" style="font-weight:400;margin:18px 0 0">O ano em seis capítulos</h3>
+  <div id="pers"></div>
+  <hr>
+  <h2 class="step">3 · A frase do seu ano</h2>
+  <div class="fset"><div><label><span class="lbl">escolha uma ou escreva a sua; ela aparece no fim do vídeo</span><input id="cl" type="text" maxlength="80" placeholder="uma frase que represente o seu ano"></label><div class="chips" id="clp"></div></div></div>
+  <hr>
+  <h2 class="step">4 · Trilha</h2>
+  <div class="mus" style="margin-top:12px">
+    <div style="flex-basis:100%"><div class="chips" id="trks"></div></div>
+    <label class="btn ghost">usar minha música<input id="musIn" type="file" accept="audio/*"></label>
+    <span class="note" id="musLbl"></span>
+    <button class="link" id="musRm" style="display:none">remover</button>
   </div>
   <hr>
-  <h2>Música e tempo</h2>
-  <div class="fset">
-    <div class="row2">
-      <label><span class="lbl">duração do vídeo (s)</span><input id="len" type="number" min="3" max="60" step="0.5" inputmode="decimal"></label>
-      <label><span class="lbl">pausa no fim (s)</span><input id="hold" type="number" min="0" max="10" step="0.5" inputmode="decimal"></label>
-    </div>
-    <div class="row2">
-      <label><span class="lbl">a música começa em (s)</span><input id="mst" type="number" min="0" step="0.5" inputmode="decimal"></label>
-      <div></div>
-    </div>
-    <div class="mus">
-      <div style="flex-basis:100%"><span class="lbl">trilha</span><div class="chips" id="trks"></div></div>
-      <label class="btn ghost">usar minha música<input id="musIn" type="file" accept="audio/*"></label>
-      <span class="note" id="musLbl">Ainda sem música. Sem ela o vídeo fica mudo; você também pode colocar a trilha depois, no Instagram.</span>
-      <button class="link" id="musRm" style="display:none">remover</button>
-    </div>
-  </div>
+  <h2 class="step">5 · Gerar o vídeo</h2>
+  <div style="height:14px"></div>
+  <button id="makeBtn">gerar vídeo</button>
+  <p class="note" id="status">Grava um vídeo 1080×1920 em tempo real. Mantenha esta tela aberta até ele terminar.</p>
+  <video id="outVid" controls playsinline></video>
+  <div style="height:10px"></div>
+  <button class="ghost" id="saveBtn" style="display:none">salvar vídeo</button>
+  <div id="cta"></div>
   <hr>
-  <p class="note">Nada é enviado para servidor algum: as fotos são lidas no seu aparelho e o vídeo é gravado aqui. Os textos, o estilo e o seu @ ficam lembrados neste navegador; as fotos não.</p>
+  <details class="fine"><summary>Ajustes finos</summary>
+    <div class="fset">
+      <div><span class="lbl">fundo</span><div class="chips" id="bgs"></div></div>
+      <div><span class="lbl">tipografia</span><div class="chips" id="fonts"></div></div>
+      <div><span class="lbl">moldura das fotos</span><div class="chips" id="frames"></div></div>
+      <div class="row2">
+        <label><span class="lbl">seu @ (canto esquerdo)</span><input id="tl" type="text" placeholder="@seuperfil" autocapitalize="off" spellcheck="false"></label>
+        <label><span class="lbl">canto direito</span><input id="tr" type="text"></label>
+      </div>
+      <div class="row2">
+        <label><span class="lbl">ano</span><input id="yr" type="text" inputmode="numeric"></label>
+        <label><span class="lbl">a música começa em (s)</span><input id="mst" type="number" min="0" step="0.5" inputmode="decimal"></label>
+      </div>
+      <div class="row2">
+        <label><span class="lbl">duração das fotos (s)</span><input id="len" type="number" min="3" max="60" step="0.5" inputmode="decimal"></label>
+        <label><span class="lbl">pausa no fim (s)</span><input id="hold" type="number" min="0" max="10" step="0.5" inputmode="decimal"></label>
+      </div>
+    </div>
+  </details>
+  <p class="note" style="margin-top:24px">Nada é enviado para servidor algum: as fotos são lidas no seu aparelho e o vídeo é gravado aqui. Os textos e o estilo ficam lembrados neste navegador; as fotos não.</p>
 </div>
 
 <script>
@@ -210,14 +210,12 @@ const lab=p=>labels()[p]||'';
 const store={bim:{ph:DIV.bim.items.map(()=>[]),sel:DIV.bim.items.map(()=>-1),ld:DIV.bim.items.map(()=>'')},mes:{ph:DIV.mes.items.map(()=>[]),sel:DIV.mes.items.map(()=>-1),ld:DIV.mes.items.map(()=>'')}};
 const PH=()=>store[S.div].ph,SEL=()=>store[S.div].sel,LD=()=>store[S.div].ld;
 
-/* intro */
-const setHandle=h=>{S.handle=h.replace(/^@+/,'').trim();if(!S.tl||S.tl.startsWith('@'))S.tl=S.handle?'@'+S.handle:'';$('byH').textContent=S.handle?'@'+S.handle:'@clari';$('tl').value=S.tl;save();render()};
-$('hIn').value=S.handle;
-if(S.handle)$('intro').style.display='none';
-$('startBtn').onclick=()=>{setHandle($('hIn').value);$('intro').style.display='none'};
-$('skipBtn').onclick=()=>{$('intro').style.display='none'};
-$('hIn').onkeydown=e=>{if(e.key==='Enter')$('startBtn').click()};
-$('byH').textContent=S.handle?'@'+S.handle:'@clari';
+/* in-app browsers (Instagram, Facebook, TikTok...) */
+{const ua=navigator.userAgent||'';if(/Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|Bytedance|LinkedInApp|Pinterest|Snapchat/i.test(ua)){$('inapp').hidden=false;
+  if(/Android/i.test(ua)){const oc=$('openChrome');oc.hidden=false;oc.href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end';$('inappHow').textContent='Toque em abrir no Chrome, ou no menu ⋮ e em Abrir no navegador.'}
+  $('copyLink').onclick=()=>{navigator.clipboard.writeText(location.href.split('#')[0]).then(()=>{$('copyLink').textContent='link copiado'}).catch(()=>{$('copyLink').textContent=location.host+location.pathname})}}}
+/* hooks for later: your domain label on the last frame, and a list/newsletter invite after saving */
+const SITE_LABEL='';const CTA={url:'',text:'Quer saber do próximo lançamento da CLARI?',btn:'entrar na lista'};
 
 /* geometry per template */
 const W=1080,H=1920;
@@ -276,6 +274,7 @@ function draw(x,t,tk){
         x.fillStyle='rgba(20,10,4,.28)';x.fillRect(0,0,W,180);corners('#FAF3EA');
         x.fillStyle='#FAF3EA';x.textAlign='left';x.font=F.b(30);x.fillText(DIV[S.div].unit+' '+(it.p+1)+' de '+n,80,1390);x.font=F.d(150);x.fillText(lb,80,1530,W-160)}
       else if(fr!=='polaroid'){x.save();x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=18;x.fillStyle='#FAF3EA';x.textAlign='center';x.font=F.b(66);x.fillText(lb,W/2,r.y+r.h/2+22);x.restore()}}}
+  if(t>L&&SITE_LABEL){x.globalAlpha=Math.min(1,(t-L)/.6)*.8;x.fillStyle=B.mut;x.textAlign='center';x.font=F.b(26);x.fillText(SITE_LABEL,W/2,tk==='filme'?1600:1905-16);x.globalAlpha=1}
   if(t>L&&S.cl){x.globalAlpha=Math.min(1,(t-L)/.6);x.fillStyle=B.ink;x.textAlign='center';x.font=F.d(46);const y=tk==='filme'?1520:1862;let ls=[S.cl];
     if(x.measureText(S.cl).width>W-180){const w=S.cl.split(' ');let best=1,bd=1e9;for(let i=1;i<w.length;i++){const a=x.measureText(w.slice(0,i).join(' ')).width,b=x.measureText(w.slice(i).join(' ')).width,d=Math.max(a,b);if(d<bd){bd=d;best=i}}ls=[w.slice(0,best).join(' '),w.slice(best).join(' ')]}
     ls.forEach((l,i)=>x.fillText(l,W/2,y-(ls.length-1-i)*58,W-160));x.globalAlpha=1}
@@ -315,7 +314,7 @@ $('scr').oninput=e=>{stopPlay();setT(+e.target.value)};
 const thumbOf=p=>PH()[p].length?`background-image:url(${PH()[p][PH()[p].length-1].thumb})`:`background:${SMP()[p%6]}`;
 function renderPers(){
   build();const d=S.len/items.length,ph=PH(),sel=SEL(),ld=LD(),nS=LIM();
-  $('perHead').textContent='O ano em '+DIV[S.div].word;
+  $('perHead').textContent='O ano em '+DIV[S.div].word+' · ajuste cada período';
   $('perStat').textContent=`${fmt(S.len)} s · ${d.toFixed(3).replace('.',',')} s por foto`;
   $('sampleNote').style.display=ph.every(a=>a.length)?'none':'';
   $('pers').innerHTML=per().map((P,p)=>{const n=ph[p].length,end=(lastIdx[p]+1)*d;
@@ -342,6 +341,27 @@ async function addPhotos(dv,p,files){
   st.ld[p]='';if(dv===S.div)render();
   if(files.length>room)$('status').textContent=`Usei ${room} de ${files.length} fotos: o limite é ${LIM()} por período. Troque para até 6 fotos se quiser mais.`;
 }
+async function photoDate(f){try{const b=new DataView(await f.slice(0,262144).arrayBuffer());if(b.getUint16(0)!==0xFFD8)return null;let o=2;
+  while(o<b.byteLength-10){const mk=b.getUint16(o),len=b.getUint16(o+2);
+    if(mk===0xFFE1&&b.getUint32(o+4)===0x45786966){const t=o+10,le=b.getUint16(t)===0x4949,g16=x=>b.getUint16(x,le),g32=x=>b.getUint32(x,le);
+      const find=(off,tag)=>{const n=g16(t+off);for(let i=0;i<n;i++){const e=t+off+2+i*12;if(g16(e)===tag)return e}return -1};
+      const str=e=>{const c=g32(e+4),v=g32(e+8);let r='';for(let i=0;i<Math.min(c,20);i++)r+=String.fromCharCode(b.getUint8(t+v+i));return r};
+      const i0=g32(t+4);let dt='';const ex=find(i0,0x8769);if(ex>=0){const d=find(g32(ex+8),0x9003);if(d>=0)dt=str(d)}if(!dt){const d=find(i0,0x0132);if(d>=0)dt=str(d)}
+      const m=dt.match(/(\d{4}):(\d{2}):(\d{2})/);return m?new Date(+m[1],+m[2]-1,+m[3]):null}
+    if((mk&0xFF00)!==0xFF00)break;o+=2+len}}catch(e){}return null}
+async function bulkAdd(files){
+  const dv=S.div,st=store[dv],n=nP(),lim=LIM();$('bulkMsg').textContent='lendo as datas das fotos…';
+  const its=[];for(const f of files){let d=await photoDate(f);if(!d&&f.lastModified&&Date.now()-f.lastModified>6e5)d=new Date(f.lastModified);its.push({f,d})}
+  const bk=Array.from({length:n},()=>[]),nod=[];its.forEach(it=>{if(!it.d)return nod.push(it);const mo=it.d.getMonth();bk[n===12?mo:Math.floor(mo/2)].push(it)});
+  let out=0;const plan=bk.map((b,p)=>{b.sort((a,c)=>a.d-c.d);const room=Math.max(0,lim-st.ph[p].length);if(b.length<=room)return b;out+=b.length-room;return room?Array.from({length:room},(_,i)=>b[Math.round(i*(b.length-1)/Math.max(1,room-1))]):[]});
+  nod.forEach(it=>{let best=-1,br=0;plan.forEach((pk,p)=>{const r=lim-st.ph[p].length-pk.length;if(r>br){br=r;best=p}});if(best>=0)plan[best].push(it);else out++});
+  const tot=plan.reduce((a,b)=>a+b.length,0);let k=0;
+  for(let p=0;p<n;p++)for(const it of plan[p]){k++;$('bulkMsg').textContent=`organizando ${k} de ${tot}…`;try{st.ph[p].push(await decode(it.f))}catch(e){}}
+  if(dv===S.div)render();
+  const empty=st.ph.filter(a=>!a.length).length;
+  $('bulkMsg').textContent=`${tot} ${tot===1?'foto organizada':'fotos organizadas'} pela data.`+(nod.length?` ${nod.length} sem data foram para os períodos com espaço.`:'')+(out?` ${out} ${out===1?'ficou':'ficaram'} de fora: o limite é ${lim} por período.`:'')+(empty?` ${empty} ${empty===1?'período ainda está':'períodos ainda estão'} com amostras.`:'');
+}
+$('bulkIn').onchange=e=>{const f=[...e.target.files];e.target.value='';if(f.length)bulkAdd(f)};
 function render(){renderPers();$('scr').max=total();setT(Math.min(cur,total()));thumbs()}
 
 /* settings */
@@ -371,7 +391,7 @@ if(window.claude&&claude.use)claude.use('downloads').then(d=>{downloads=d}).catc
 const pickMime=()=>['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||'';
 const lock=on=>{['makeBtn','playBtn','scr','saveBtn'].forEach(id=>$(id).disabled=on);document.querySelectorAll('.wrap input,.chips button,.tpls button,.acts button,.strip button').forEach(el=>el.disabled=on)};
 $('makeBtn').onclick=async()=>{
-  stopPlay();if(!window.MediaRecorder||!cv.captureStream){$('status').textContent='Este navegador não grava vídeo a partir da página. Abra no Safari ou no Chrome atualizado.';return}
+  stopPlay();if(!PH().some(a=>a.length)){$('status').textContent='Escolha as suas fotos primeiro, no passo 2.';$('photosHead').scrollIntoView({behavior:'smooth'});return}if(!window.MediaRecorder||!cv.captureStream){$('status').textContent='Este navegador não grava vídeo a partir da página. Abra no Safari ou no Chrome atualizado.';return}
   await document.fonts.ready;
   const hasMusic=!!audio.src;if(hasMusic){audioGraph();if(actx&&actx.state==='suspended')await actx.resume()}
   const stream=cv.captureStream(30);if(hasMusic&&dest)dest.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr));
@@ -391,6 +411,7 @@ $('makeBtn').onclick=async()=>{
   const v=$('outVid');if(v.src)URL.revokeObjectURL(v.src);v.src=URL.createObjectURL(blob);v.style.display='block';
   $('status').textContent=`Pronto: clari-retrospectiva-${S.yr}.${ext} (${(blob.size/1048576).toFixed(1).replace('.',',')} MB).`+(downloads?' Toque em salvar vídeo para guardar.':' Para guardar, abra este vídeo em tela cheia e use o compartilhar do seu aparelho.');
   $('saveBtn').style.display=downloads?'flex':'none';
+  if(CTA.url){const c=$('cta');c.innerHTML='';const pp=document.createElement('p');pp.style.margin='0 0 12px';pp.textContent=CTA.text;const aa=document.createElement('a');aa.href=CTA.url;aa.className='btn';aa.style.color='var(--btnInk)';aa.style.textDecoration='none';aa.textContent=CTA.btn;c.append(pp,aa);c.style.display='block'}
 };
 $('saveBtn').onclick=async()=>{if(!blob||!downloads)return;try{await downloads.save({filename:`clari-retrospectiva-${S.yr}.${ext}`,data:blob});$('status').textContent='Vídeo salvo.'}catch(e){const c=e&&e.code;$('status').textContent=c==='declined'?'Salvamento cancelado.':c==='host_unavailable'?'Este app não salva arquivos. Abra a página num navegador ou computador para salvar.':c==='rejected_extension'?'Este formato não pode ser salvo aqui.':'Não foi possível salvar agora. Tente de novo em instantes.'}};
 
