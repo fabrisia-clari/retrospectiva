@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CLARI Studio · Retrospectiva</title>
-<meta name="claude:search" content="Gerador de vídeo de retrospectiva do ano no formato 9:16 com três modelos: grade, álbum e filme, em que no fim as fotos orbitam o ano. A pessoa escolhe o modelo, a paleta (minimalista, old money ou viva), o fundo, a tipografia (inclusive caligráfica), a moldura (inclusive arredondada e em arco) e a frase final, divide o ano por bimestres ou por meses, adiciona fotos e grava um vídeo 1080×1920 no próprio navegador, com música opcional. Visual editorial creme, espresso e terracota, parecido com um year recap maker.">
+<meta name="claude:search" content="Gerador de vídeo de retrospectiva do ano no formato 9:16 com três modelos: grade, álbum e filme, em que no fim as fotos orbitam o ano. A pessoa escolhe o modelo, a paleta (minimalista, old money ou viva), o fundo, a tipografia (inclusive caligráfica), a moldura (inclusive arredondada e em arco) e a frase final, divide o ano por bimestres ou por meses, adiciona fotos e grava um vídeo 1080×1920 no próprio navegador, com trilhas originais por paleta ou música própria, e 4 ou 6 fotos por período. Visual editorial creme, espresso e terracota, parecido com um year recap maker.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
@@ -20,7 +20,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.55 Jost,syst
 h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
 h2{font-size:30px}
 .wrap{max-width:560px;margin:0 auto;padding:0 20px 80px}
-button,.btn{font:400 16px Jost,sans-serif;min-height:48px;border:0;border-radius:2px;background:var(--btn);color:var(--btnInk);width:100%;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+button,.btn{font:400 16px Jost,sans-serif;min-height:48px;border:0;border-radius:14px;background:var(--btn);color:var(--btnInk);width:100%;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 button:disabled{opacity:.45;cursor:default}
 .ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
 .link{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px;width:auto;min-height:44px;padding:0 4px;font-size:15px}
@@ -60,20 +60,20 @@ header.top{display:flex;justify-content:space-between;padding:14px 0;font-size:1
 .hero p{margin:0 0 22px}
 .tpls{align-items:start;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 26px}
 .tpls button{display:block;background:transparent;color:var(--ink);padding:0;text-align:left;min-height:0;border-radius:0}
-.tpls canvas{display:block;width:100%;aspect-ratio:9/16;border:2px solid transparent;outline:1px solid var(--rule)}
+.tpls canvas{display:block;width:100%;aspect-ratio:9/16;border:2px solid transparent;outline:1px solid var(--rule);border-radius:16px}
 .tpls button[aria-pressed=true] canvas{border-color:var(--terra);outline-color:var(--terra)}
 .tpls b{display:block;font:400 20px "Cormorant Garamond",serif;margin-top:8px}
 .tpls small{display:block;font-size:13px;color:var(--mut);line-height:1.35}
-.stage{background:#2A1A0E;padding:14px;border-radius:2px}
-.stage canvas{display:block;width:100%;max-width:340px;aspect-ratio:9/16;margin:0 auto;background:#2A1A0E}
+.stage{background:#2A1A0E;padding:18px;border-radius:28px}
+.stage canvas{display:block;width:100%;max-width:340px;aspect-ratio:9/16;margin:0 auto;background:#2A1A0E;border-radius:16px}
 .scrub{display:flex;align-items:center;gap:12px;margin:14px 0}
 .scrub input{flex:1;accent-color:var(--terra)}
 .scrub span{font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 18px}
 #status{margin:10px 0 0}
-#outVid{width:100%;max-width:340px;display:none;margin:14px auto 0;background:#000}
+#outVid{width:100%;max-width:340px;display:none;margin:14px auto 0;background:#000;border-radius:16px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.chips button{width:auto;min-height:44px;padding:0 14px;background:transparent;color:var(--ink);border:1px solid var(--rule);font-size:15px}
+.chips button{width:auto;min-height:44px;padding:0 16px;border-radius:999px;background:transparent;color:var(--ink);border:1px solid var(--rule);font-size:15px}
 .chips button[aria-pressed=true]{border-color:var(--ink);background:var(--btn);color:var(--btnInk)}
 .dot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(128,128,128,.4)}
 .fset{display:grid;gap:22px;margin-top:18px}
@@ -107,22 +107,25 @@ header.top{display:flex;justify-content:space-between;padding:14px 0;font-size:1
 .sechead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .per{padding:22px 0;border-bottom:1px solid var(--rule)}
 .perTop{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:start}
-.sw{width:96px;height:96px;background-size:cover;background-position:center}
+.sw{width:96px;height:96px;background-size:cover;background-position:center;border-radius:18px}
 .per h3{font:400 24px "Cormorant Garamond",serif;margin:0}
 .lblRow{display:flex;align-items:baseline;gap:8px}
 .lblRow input{font-size:16px;padding:4px 0}
 .add{margin-top:14px;position:relative;overflow:hidden}
 .add input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:16px}
 .strip{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scroll-snap-type:x proximity}
-.strip button{flex:none;width:64px;height:64px;min-height:0;padding:0;background:var(--rule) center/cover;border:2px solid transparent;border-radius:0;scroll-snap-align:start}
+.strip button{flex:none;width:64px;height:64px;min-height:0;padding:0;background:var(--rule) center/cover;border:2px solid transparent;border-radius:12px;scroll-snap-align:start}
 .strip button.sel{border-color:var(--terra)}
-.strip button.stay{outline:1px dashed var(--copper);outline-offset:2px}
+.strip button.stay{outline:1.5px dashed var(--copper);outline-offset:3px}
+.add.full{background:transparent;color:var(--mut);border:1px dashed var(--rule)}
+.limrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 6px}
 .acts{display:flex;flex-wrap:wrap;gap:4px 14px}
 </style>
 <div class="wrap" style="padding-bottom:0">
   <hr>
   <div class="sechead"><h2 id="perHead">O ano em seis capítulos</h2><span class="note" id="perStat"></span></div>
   <div class="chips" id="divs" style="margin:12px 0 6px" aria-label="Dividir o ano"></div>
+  <div class="limrow"><span class="lbl">fotos por período</span><div class="chips" id="lims" style="margin:0" aria-label="Fotos por período"></div></div>
   <p class="note" id="sampleNote">Os quadrados coloridos são amostras. Adicione fotos a um período para substituí-las.</p>
   <div id="pers"></div>
 </div>
@@ -158,7 +161,8 @@ header.top{display:flex;justify-content:space-between;padding:14px 0;font-size:1
       <div></div>
     </div>
     <div class="mus">
-      <label class="btn ghost">adicionar música<input id="musIn" type="file" accept="audio/*"></label>
+      <div style="flex-basis:100%"><span class="lbl">trilha</span><div class="chips" id="trks"></div></div>
+      <label class="btn ghost">usar minha música<input id="musIn" type="file" accept="audio/*"></label>
       <span class="note" id="musLbl">Ainda sem música. Sem ela o vídeo fica mudo; você também pode colocar a trilha depois, no Instagram.</span>
       <button class="link" id="musRm" style="display:none">remover</button>
     </div>
@@ -195,9 +199,10 @@ const TPL=[
  {k:'album',n:'Álbum',desc:'fotos que caem no papel e viram colagem',bg:'light',frame:'polaroid'},
  {k:'filme',n:'Filme',desc:'tela cheia, e no fim as fotos orbitam o ano',bg:'dark',frame:'nenhuma'}];
 const PHRASES=['Multifacetada não é dividida. É inteira.','Um ano escolhido com critério.','Recusei o excesso. Guardei o essencial.','Cada foto, uma versão de mim.','Foi vivido, não apenas cumprido.','O que ficou, ficou inteiro.'];
-const S={handle:'',tl:'',tr:'clari studio',yr:String(new Date().getFullYear()),tpl:'grade',div:'bim',pal:'clari',bg:'espresso',font:'editorial',frame:'nenhuma',cl:PHRASES[0],len:9,hold:1.5,mst:0,labelsB:DIV.bim.items.map(p=>p.label),labelsM:DIV.mes.items.map(p=>p.label)};
+const S={handle:'',tl:'',tr:'clari studio',yr:String(new Date().getFullYear()),tpl:'grade',div:'bim',lim:'4',trk:'clari',pal:'clari',bg:'espresso',font:'editorial',frame:'nenhuma',cl:PHRASES[0],len:9,hold:1.5,mst:0,labelsB:DIV.bim.items.map(p=>p.label),labelsM:DIV.mes.items.map(p=>p.label)};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');if(o.labels&&!o.labelsB)o.labelsB=o.labels;delete o.labels;Object.assign(S,o)}catch(e){}
-if(!DIV[S.div])S.div='bim';if(!PALS[S.pal])S.pal='clari';
+if(!DIV[S.div])S.div='bim';if(!PALS[S.pal])S.pal='clari';if(!['4','6'].includes(String(S.lim)))S.lim='4';S.lim=String(S.lim);if(S.trk==='own')S.trk=S.pal;
+const LIM=()=>+S.lim;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const per=()=>DIV[S.div].items, nP=()=>DIV[S.div].n;
 const labels=()=>S.div==='mes'?S.labelsM:S.labelsB;
@@ -224,7 +229,7 @@ const gridCell=p=>{if(nP()===6){const CW=(W-160-60)/2,c=p%2,r=Math.floor(p/2);re
 const orbit=(p,t)=>{const n=nP(),a=2*Math.PI*p/n+t*.5,z=Math.cos(a),s=.55+.45*(z+1)/2,bw=n===6?250:185,bh=bw*1.25,rx=n===6?360:385,ry=n===6?300:320,cx=540+rx*Math.sin(a),cy=985+ry*z,w=bw*s,h=bh*s;return{x:cx-w/2,y:cy-h/2,w,h,r:0,z,s}};
 const cellOf=(tk,p,t)=>tk==='album'?(nP()===6?ALB6[p]:ALB12[p]):tk==='filme'?orbit(p,t):gridCell(p);
 const bigOf=(tk,img,k)=>{if(tk==='filme')return{x:0,y:0,w:W,h:H,r:0};const a=Math.min(1.35,Math.max(.75,img.h/img.w)),bw=tk==='album'?720:780,bh=bw*a;return{x:(W-bw)/2,y:1010-bh/2,w:bw,h:bh,r:tk==='album'?(k%2?.035:-.03):0}};
-const samples=p=>Array.from({length:nP()===6?4:2},(_,j)=>({sample:SMP()[(p+j*3)%SMP().length],w:4,h:5}));
+const samples=p=>Array.from({length:LIM()},(_,j)=>({sample:SMP()[(p+j*3)%SMP().length],w:4,h:5}));
 let items=[],lastIdx=[];
 const build=()=>{items=[];lastIdx=[];per().forEach((_,p)=>{const l=PH()[p].length?PH()[p]:samples(p);l.forEach((img,j)=>items.push({p,img,last:j===l.length-1}));lastIdx[p]=items.length-1})};
 const ease=u=>1-Math.pow(1-u,3);
@@ -284,12 +289,13 @@ let thPend=false;
 const thumbs=()=>{if(thPend)return;thPend=true;requestAnimationFrame(()=>{thPend=false;document.querySelectorAll('#tpls button').forEach(b=>{const x=b.querySelector('canvas').getContext('2d'),tk=b.dataset.t,keep=[S.bg,S.frame];if(tk!==S.tpl){const t=TPL.find(o=>o.k===tk);S.bg=roleBg(t.bg);S.frame=t.frame}x.setTransform(.25,0,0,.25,0,0);draw(x,S.len+Math.min(S.hold,.7),tk);[S.bg,S.frame]=keep})})};
 const chips=(id,list,key,inner,after)=>{const el=$(id);el.innerHTML=list.map(o=>`<button data-k="${o.k}" aria-pressed="${o.k===S[key]}">${inner(o)}</button>`).join('');
   el.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S[key]=b.dataset.k;sync();save();if(after)after();else{draw(ctx,cur,S.tpl);thumbs()}}};
-const sync=()=>{[['bgs','bg'],['fonts','font'],['frames','frame'],['divs','div'],['pals','pal']].forEach(([id,k])=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S[k])));document.querySelectorAll('#tpls button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.tpl))};
+const sync=()=>{[['bgs','bg'],['fonts','font'],['frames','frame'],['divs','div'],['pals','pal'],['lims','lim'],['trks','trk']].forEach(([id,k])=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S[k])));document.querySelectorAll('#tpls button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.tpl))};
 const bgChips=()=>chips('bgs',BGL(),'bg',b=>`<span class="dot" style="background:${b.bg}"></span>${b.k}`);bgChips();
-chips('pals',PALK.map(k=>({k,...PALS[k]})),'pal',o=>`<span style="display:flex;gap:3px">${o.samples.slice(0,3).map(c=>`<span class="dot" style="background:${c}"></span>`).join('')}</span>${o.n}`,()=>{S.bg=roleBg(TPL.find(o=>o.k===S.tpl).bg);bgChips();sync();save();render()});
+chips('pals',PALK.map(k=>({k,...PALS[k]})),'pal',o=>`<span style="display:flex;gap:3px">${o.samples.slice(0,3).map(c=>`<span class="dot" style="background:${c}"></span>`).join('')}</span>${o.n}`,()=>{S.bg=roleBg(TPL.find(o=>o.k===S.tpl).bg);if(TRACKS[S.trk]){S.trk=S.pal;applyTrack()}bgChips();sync();save();render()});
 chips('fonts',FONTS,'font',f=>`<span style="font:${f.css}">${f.n}</span>`);
 chips('frames',FRAMES,'frame',f=>f.n);
 chips('divs',[{k:'bim',n:'por bimestre'},{k:'mes',n:'por mês'}],'div',o=>o.n,()=>{stopPlay();render()});
+chips('lims',[{k:'4',n:'até 4 fotos'},{k:'6',n:'até 6 fotos'}],'lim',o=>o.n,()=>{stopPlay();Object.values(store).forEach(st=>st.ph.forEach((a,i)=>{if(a.length>LIM()){st.ph[i]=a.slice(0,LIM()-1).concat(a[a.length-1]);st.sel[i]=-1}}));render()});
 $('tpls').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const t=TPL.find(x=>x.k===b.dataset.t);S.tpl=t.k;S.bg=roleBg(t.bg);S.frame=t.frame;sync();save();thumbs();stopPlay();setT(0);$('playBtn').click()};
 
 /* closing phrase */
@@ -308,14 +314,14 @@ $('scr').oninput=e=>{stopPlay();setT(+e.target.value)};
 /* periods UI */
 const thumbOf=p=>PH()[p].length?`background-image:url(${PH()[p][PH()[p].length-1].thumb})`:`background:${SMP()[p%6]}`;
 function renderPers(){
-  build();const d=S.len/items.length,ph=PH(),sel=SEL(),ld=LD(),nS=nP()===6?4:2;
+  build();const d=S.len/items.length,ph=PH(),sel=SEL(),ld=LD(),nS=LIM();
   $('perHead').textContent='O ano em '+DIV[S.div].word;
   $('perStat').textContent=`${fmt(S.len)} s · ${d.toFixed(3).replace('.',',')} s por foto`;
   $('sampleNote').style.display=ph.every(a=>a.length)?'none':'';
   $('pers').innerHTML=per().map((P,p)=>{const n=ph[p].length,end=(lastIdx[p]+1)*d;
-    return `<div class="per"><div class="perTop"><div class="sw" style="${thumbOf(p)}"></div><div><h3>${P.name}</h3><div class="note">${ld[p]||(n?n+(n>1?' fotos':' foto'):'amostra · '+nS+' quadros')+' · até '+fmt(end)+' s'}</div>
+    return `<div class="per"><div class="perTop"><div class="sw" style="${thumbOf(p)}"></div><div><h3>${P.name}</h3><div class="note">${ld[p]||(n?n+' de '+nS+' fotos':'amostra · até '+nS+' fotos')+' · até '+fmt(end)+' s'}</div>
     <label class="lblRow"><span class="note">rótulo</span><input type="text" data-l="${p}" aria-label="Rótulo de ${P.name}"></label></div></div>
-    <label class="btn add">+ adicionar fotos<input type="file" accept="image/*" multiple data-f="${p}" aria-label="Adicionar fotos a ${P.name}"></label>
+    <label class="btn add${n>=nS?' full':''}">${n>=nS?'período completo · '+nS+' de '+nS:'+ adicionar fotos · faltam '+(nS-n)}<input type="file" accept="image/*" multiple data-f="${p}" ${n>=nS?'disabled':''} aria-label="Adicionar fotos a ${P.name}"></label>
     ${n?`<div class="strip">${ph[p].map((x,j)=>`<button class="${j===sel[p]?'sel':''} ${j===n-1?'stay':''}" data-p="${p}" data-j="${j}" style="background-image:url(${x.thumb})" aria-label="Foto ${j+1}${j===n-1?', fica no grid':''}"></button>`).join('')}</div>
     ${sel[p]>=0?`<div class="acts">${[['antes',-1],['depois',1],['fica no grid','stay'],['remover','rm']].map(([t,a])=>`<button class="link" data-a="${a}" data-p="${p}">${t}</button>`).join('')}</div>`:'<p class="note" style="margin:4px 0 0">Toque numa miniatura para mudar a ordem. A de borda tracejada é a que fica no grid.</p>'}`:''}</div>`}).join('');
   document.querySelectorAll('[data-l]').forEach(i=>{i.value=labels()[+i.dataset.l];i.oninput=()=>{labels()[+i.dataset.l]=i.value;save();draw(ctx,cur,S.tpl);thumbs()}});
@@ -332,8 +338,9 @@ async function decode(f){
   if(bmp.close)bmp.close();return{c,w:c.width,h:c.height,thumb:t.toDataURL('image/jpeg',.7)};
 }
 async function addPhotos(dv,p,files){
-  const st=store[dv];let i=0;for(const f of files){i++;st.ld[p]=`adicionando ${i} de ${files.length}`;if(dv===S.div)renderPers();try{st.ph[p].push(await decode(f))}catch(e){}}
+  const st=store[dv],room=Math.max(0,LIM()-st.ph[p].length),take=files.slice(0,room);let i=0;for(const f of take){i++;st.ld[p]=`adicionando ${i} de ${take.length}`;if(dv===S.div)renderPers();try{st.ph[p].push(await decode(f))}catch(e){}}
   st.ld[p]='';if(dv===S.div)render();
+  if(files.length>room)$('status').textContent=`Usei ${room} de ${files.length} fotos: o limite é ${LIM()} por período. Troque para até 6 fotos se quiser mais.`;
 }
 function render(){renderPers();$('scr').max=total();setT(Math.min(cur,total()));thumbs()}
 
@@ -345,8 +352,17 @@ syncCl();
 /* music */
 const audio=new Audio();audio.preload='auto';let actx=null,gain=null,dest=null;
 const NOMUS='Ainda sem música. Sem ela o vídeo fica mudo; você também pode colocar a trilha depois, no Instagram.';
-$('musIn').onchange=e=>{const f=e.target.files[0];if(!f)return;if(audio.src)URL.revokeObjectURL(audio.src);audio.src=URL.createObjectURL(f);$('musLbl').textContent=f.name;$('musRm').style.display=''};
-$('musRm').onclick=()=>{stopPlay();URL.revokeObjectURL(audio.src);audio.removeAttribute('src');audio.load();$('musIn').value='';$('musLbl').textContent=NOMUS;$('musRm').style.display='none'};
+const TRACKS={minimal:{n:'Minimalista',f:'musica/minimal.mp3'},clari:{n:'Old money',f:'musica/oldmoney.mp3'},viva:{n:'Viva',f:'musica/viva.mp3'}};
+let ownURL='',ownName='';
+function applyTrack(){stopPlay();const k=S.trk;$('musRm').style.display=k==='own'?'':'none';
+  if(TRACKS[k]){audio.loop=true;audio.src=TRACKS[k].f;$('musLbl').textContent='Trilha original CLARI, livre para usar no seu post.'}
+  else if(k==='own'&&ownURL){audio.loop=true;audio.src=ownURL;$('musLbl').textContent=ownName}
+  else{audio.removeAttribute('src');audio.load();$('musLbl').textContent=NOMUS}
+  sync();save()}
+chips('trks',[...Object.entries(TRACKS).map(([k,o])=>({k,n:o.n})),{k:'none',n:'sem música'}],'trk',o=>o.n,applyTrack);
+$('musIn').onchange=e=>{const f=e.target.files[0];if(!f)return;if(ownURL)URL.revokeObjectURL(ownURL);ownURL=URL.createObjectURL(f);ownName=f.name;S.trk='own';applyTrack()};
+$('musRm').onclick=()=>{if(ownURL)URL.revokeObjectURL(ownURL);ownURL='';$('musIn').value='';S.trk=S.pal;applyTrack()};
+applyTrack();
 const audioGraph=()=>{if(actx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;actx=new AC();const src=actx.createMediaElementSource(audio);gain=actx.createGain();dest=actx.createMediaStreamDestination();src.connect(gain);gain.connect(actx.destination);gain.connect(dest)};
 
 /* record */
