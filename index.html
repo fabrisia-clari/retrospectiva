@@ -6,7 +6,7 @@
 <title>CLARI Studio · Retrospectiva</title>
 <meta name="description" content="Seu ano em dez segundos: escolha as fotos, elas se organizam pela data, e o vídeo 9:16 é gravado no seu celular. Nada sai do seu aparelho.">
 <meta property="og:title" content="CLARI Studio · Retrospectiva">
-<meta property="og:description" content="Seu ano em dez segundos. Escolha as fotos, o modelo e a frase que fica. Nada sai do seu celular.">
+<meta property="og:description" content="Seu ano em dez segundos. Escolha as fotos, o modelo e a frase que fica, com uma capa no fim. Nada sai do seu celular.">
 <meta property="og:image" content="https://fabrisia-clari.github.io/retrospectiva/og.jpg">
 <meta property="og:url" content="https://fabrisia-clari.github.io/retrospectiva/">
 <meta property="og:type" content="website">
@@ -141,12 +141,19 @@ details.fine .fset{margin:0 0 22px}
   </div>
   <hr>
   <h2 class="step">5 · Gerar o vídeo</h2>
-  <div style="height:14px"></div>
+  <div class="fset" style="margin-top:14px">
+    <div><span class="lbl">capa no fim do vídeo</span><div class="chips" id="covs"></div></div>
+    <div id="capaPick"><span class="lbl">fotos da capa: até 3 períodos, o do meio fica em destaque</span><div class="chips" id="capas"></div></div>
+  </div>
+  <div style="height:18px"></div>
   <button id="makeBtn">gerar vídeo</button>
   <p class="note" id="status">Grava um vídeo 1080×1920 em tempo real. Mantenha esta tela aberta até ele terminar.</p>
   <video id="outVid" controls playsinline></video>
   <div style="height:10px"></div>
   <button class="ghost" id="saveBtn" style="display:none">salvar vídeo</button>
+  <div style="height:10px"></div>
+  <button class="ghost" id="coverBtn">salvar a capa como imagem</button>
+  <p class="note" id="coverMsg" style="margin-top:6px">Use a capa como capa do Reel ou poste sozinha nos Stories.</p>
   <div id="cta"></div>
   <hr>
   <details class="fine"><summary>Ajustes finos</summary>
@@ -160,6 +167,9 @@ details.fine .fset{margin:0 0 22px}
       </div>
       <div class="row2">
         <label><span class="lbl">ano</span><input id="yr" type="text" inputmode="numeric"></label>
+        <label><span class="lbl">título da capa</span><input id="ct" type="text" maxlength="24"></label>
+      </div>
+      <div class="row2">
         <label><span class="lbl">a música começa em (s)</span><input id="mst" type="number" min="0" step="0.5" inputmode="decimal"></label>
       </div>
       <div class="row2">
@@ -198,8 +208,8 @@ const TPL=[
  {k:'grade',n:'Grade',desc:'cada período assenta no seu quadro',bg:'dark',frame:'nenhuma'},
  {k:'album',n:'Álbum',desc:'fotos que caem no papel e viram colagem',bg:'light',frame:'polaroid'},
  {k:'filme',n:'Filme',desc:'tela cheia, e no fim as fotos orbitam o ano',bg:'dark',frame:'nenhuma'}];
-const PHRASES=['Multifacetada não é dividida. É inteira.','Um ano escolhido com critério.','Recusei o excesso. Guardei o essencial.','Cada foto, uma versão de mim.','Foi vivido, não apenas cumprido.','O que ficou, ficou inteiro.'];
-const S={handle:'',tl:'',tr:'clari studio',yr:String(new Date().getFullYear()),tpl:'grade',div:'bim',lim:'4',trk:'clari',pal:'clari',bg:'espresso',font:'editorial',frame:'nenhuma',cl:PHRASES[0],len:9,hold:1.5,mst:0,labelsB:DIV.bim.items.map(p=>p.label),labelsM:DIV.mes.items.map(p=>p.label)};
+const PHRASES=['Multifacetada não é dividida. É inteira.','Pra sempre grata por tudo que pude viver esse ano.','Um ano escolhido com critério.','Recusei o excesso. Guardei o essencial.','Cada foto, uma versão de mim.','Foi vivido, não apenas cumprido.','O que ficou, ficou inteiro.'];
+const S={handle:'',tl:'',tr:'clari studio',yr:String(new Date().getFullYear()),tpl:'grade',div:'bim',cover:'sim',ct:'Retrospectiva',capaB:null,capaM:null,lim:'4',trk:'clari',pal:'clari',bg:'espresso',font:'editorial',frame:'nenhuma',cl:PHRASES[0],len:9,hold:1.5,mst:0,labelsB:DIV.bim.items.map(p=>p.label),labelsM:DIV.mes.items.map(p=>p.label)};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');if(o.labels&&!o.labelsB)o.labelsB=o.labels;delete o.labels;Object.assign(S,o)}catch(e){}
 if(!DIV[S.div])S.div='bim';if(!PALS[S.pal])S.pal='clari';if(!['4','6'].includes(String(S.lim)))S.lim='4';S.lim=String(S.lim);if(S.trk==='own')S.trk=S.pal;
 const LIM=()=>+S.lim;
@@ -243,12 +253,12 @@ function photo(x,img,r,o){
     if(o.label&&o.under){x.fillStyle=o.B.mut;x.textAlign='center';x.font=o.F.b(nP()===6?26:22);x.fillText(o.label,0,R.y+R.h+(nP()===6?46:36))}x.restore();return}
   cover(x,img,I);x.shadowColor='transparent';
   if(o.frame==='fio'){const g=Math.min(14,R.w*.05);x.strokeStyle=o.B.acc;x.lineWidth=3;x.strokeRect(I.x-g,I.y-g,I.w+2*g,I.h+2*g)}
-  if(o.label&&o.frame==='polaroid'){x.fillStyle='#2A1A0E';x.textAlign='center';x.font=o.F.d(Math.round(R.w*.075));x.fillText(o.label,0,R.y+R.h-R.w*.055,R.w*.9)}
+  if(o.label&&o.frame==='polaroid'){x.fillStyle='#2A1A0E';x.textAlign='center';x.font=o.F.d(Math.round(R.w*(o.ls||.075)));x.fillText(o.label,0,R.y+R.h-R.w*.055,R.w*.9)}
   else if(o.label&&o.under){x.fillStyle=o.B.mut;x.textAlign='center';x.font=o.F.b(nP()===6?26:22);x.fillText(o.label,0,R.y+R.h+(nP()===6?46:36))}
   if(o.dim>0){x.globalAlpha=o.dim;x.fillStyle=o.B.bg;x.fillRect(R.x,R.y,R.w,R.h);x.globalAlpha=1}
   x.restore();
 }
-function draw(x,t,tk){
+function drawScene(x,t,tk){
   const L=S.len,N=items.length,d=L/N,n=nP(),B=BGL().find(b=>b.k===S.bg)||BGL()[0],F=FONTS.find(f=>f.k===S.font)||FONTS[0];
   x.save();x.textBaseline='alphabetic';x.fillStyle=B.bg;x.fillRect(0,0,W,H);
   const corners=c=>{x.fillStyle=c;x.font=F.b(30);x.textAlign='left';x.fillText(S.tl||'',80,120);x.textAlign='right';x.fillText(S.tr||'',W-80,120)};
@@ -275,11 +285,41 @@ function draw(x,t,tk){
         x.fillStyle='#FAF3EA';x.textAlign='left';x.font=F.b(30);x.fillText(DIV[S.div].unit+' '+(it.p+1)+' de '+n,80,1390);x.font=F.d(150);x.fillText(lb,80,1530,W-160)}
       else if(fr!=='polaroid'){x.save();x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=18;x.fillStyle='#FAF3EA';x.textAlign='center';x.font=F.b(66);x.fillText(lb,W/2,r.y+r.h/2+22);x.restore()}}}
   if(t>L&&SITE_LABEL){x.globalAlpha=Math.min(1,(t-L)/.6)*.8;x.fillStyle=B.mut;x.textAlign='center';x.font=F.b(26);x.fillText(SITE_LABEL,W/2,tk==='filme'?1600:1905-16);x.globalAlpha=1}
-  if(t>L&&S.cl){x.globalAlpha=Math.min(1,(t-L)/.6);x.fillStyle=B.ink;x.textAlign='center';x.font=F.d(46);const y=tk==='filme'?1520:1862;let ls=[S.cl];
+  if(t>L&&S.cl&&!coverOn()){x.globalAlpha=Math.min(1,(t-L)/.6);x.fillStyle=B.ink;x.textAlign='center';x.font=F.d(46);const y=tk==='filme'?1520:1862;let ls=[S.cl];
     if(x.measureText(S.cl).width>W-180){const w=S.cl.split(' ');let best=1,bd=1e9;for(let i=1;i<w.length;i++){const a=x.measureText(w.slice(0,i).join(' ')).width,b=x.measureText(w.slice(i).join(' ')).width,d=Math.max(a,b);if(d<bd){bd=d;best=i}}ls=[w.slice(0,best).join(' '),w.slice(best).join(' ')]}
     ls.forEach((l,i)=>x.fillText(l,W/2,y-(ls.length-1-i)*58,W-160));x.globalAlpha=1}
   x.restore();
 }
+/* end cover */
+const COVER=2.6,coverOn=()=>S.cover!=='nao';
+const capaKey=()=>S.div==='mes'?'capaM':'capaB';
+function capaSel(){const all=per().map((_,p)=>p),av=all.filter(p=>PH()[p].length),pool=av.length?av:all;
+  let c=(S[capaKey()]||[]).filter(p=>pool.includes(p));
+  if(!c.length)c=pool.length<=3?pool.slice():[pool[0],pool[Math.floor(pool.length*2/3)],pool[pool.length-1]];
+  return [...new Set(c)].sort((a,b)=>a-b).slice(0,3)}
+const ccv=document.createElement('canvas');ccv.width=W;ccv.height=H;const cctx=ccv.getContext('2d');
+function drawCover(c,u){
+  const P=pal().bgs[1],F=FONTS.find(f=>f.k===S.font)||FONTS[0],fade=v=>Math.max(0,Math.min(1,v));
+  c.save();c.setTransform(1,0,0,1,0,0);c.textBaseline='alphabetic';c.fillStyle=P.bg;c.fillRect(0,0,W,H);
+  c.fillStyle=P.mut;c.font=F.b(30);c.textAlign='left';c.fillText(S.tl||'',80,120);c.textAlign='right';c.fillText(S.tr||'',W-80,120);
+  c.textAlign='center';c.fillStyle=P.ink;c.globalAlpha=fade(u/.5);c.font=F.d(100);c.fillText(S.ct||'',W/2,350,W-160);
+  c.font=S.font==='editorial'?'500 290px "Cormorant Garamond"':F.d(290);c.fillText(S.yr||'',W/2,600,W-120);c.globalAlpha=1;
+  const sel=capaSel(),pos=sel.length===3?[{cx:285,cy:1015,w:330,h:470,r:-.07},{cx:540,cy:975,w:450,h:630,r:0},{cx:797,cy:1017,w:330,h:470,r:.06}]:sel.length===2?[{cx:370,cy:1000,w:360,h:500,r:-.05},{cx:712,cy:990,w:360,h:500,r:.05}]:[{cx:540,cy:980,w:440,h:610,r:0}];
+  const order=sel.length===3?[0,2,1]:sel.map((_,i)=>i);
+  order.forEach(i=>{const p=sel[i],q=pos[i],l=PH()[p].length?PH()[p]:samples(p),img=l[l.length-1],a=fade((u-.15-i*.12)/.45),sc=1.06-.06*ease(a);
+    const w=q.w*sc,h=q.h*sc;c.globalAlpha=a;photo(c,img,{x:q.cx-w/2,y:q.cy-h/2,w,h,r:q.r},{frame:'polaroid',shadow:true,label:lab(p),B:P,F,ls:.1});c.globalAlpha=1});
+  const la=fade((u-.6)/.5);c.globalAlpha=la;c.strokeStyle=P.acc===P.ink?P.mut:P.acc;c.lineWidth=2;c.beginPath();c.moveTo(W/2-60,1385);c.lineTo(W/2+60,1385);c.stroke();
+  if(S.cl){c.fillStyle=P.ink;c.font=F.d(64);let ls=[S.cl];if(c.measureText(S.cl).width>W-200){const w=S.cl.split(' ');let best=1,bd=1e9;for(let i=1;i<w.length;i++){const a=c.measureText(w.slice(0,i).join(' ')).width,b=c.measureText(w.slice(i).join(' ')).width;if(Math.max(a,b)<bd){bd=Math.max(a,b);best=i}}ls=[w.slice(0,best).join(' '),w.slice(best).join(' ')]}
+    ls.forEach((l,i)=>c.fillText(l,W/2,1465+i*74,W-160))}
+  c.globalAlpha=1;c.restore();
+}
+function draw(x,t,tk){const T0=S.len+S.hold;if(!coverOn()||t<T0||x!==ctx){drawScene(x,Math.min(t,T0),tk);return}
+  const u=t-T0;drawCover(cctx,u);if(u<.5)drawScene(x,T0,tk);x.save();x.globalAlpha=u<.5?ease(u/.5):1;x.drawImage(ccv,0,0);x.restore()}
+function renderCapas(){const el=$('capas'),sel=capaSel();$('capaPick').style.display=coverOn()?'':'none';
+  el.innerHTML=per().map((P,p)=>`<button data-p="${p}" aria-pressed="${sel.includes(p)}"${PH()[p].length?'':' disabled'}>${lab(p)||P.name}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const p=+b.dataset.p;let c=capaSel();
+    if(c.includes(p)){if(c.length>1)c=c.filter(q=>q!==p)}else{if(c.length>=3){$('coverMsg').textContent='A capa leva até 3 fotos. Desmarque um período antes.';return}c.push(p)}
+    S[capaKey()]=c;save();renderCapas();setT(total())}}
 const cv=$('cv'),ctx=cv.getContext('2d');
 
 /* template cards */
@@ -288,12 +328,13 @@ let thPend=false;
 const thumbs=()=>{if(thPend)return;thPend=true;requestAnimationFrame(()=>{thPend=false;document.querySelectorAll('#tpls button').forEach(b=>{const x=b.querySelector('canvas').getContext('2d'),tk=b.dataset.t,keep=[S.bg,S.frame];if(tk!==S.tpl){const t=TPL.find(o=>o.k===tk);S.bg=roleBg(t.bg);S.frame=t.frame}x.setTransform(.25,0,0,.25,0,0);draw(x,S.len+Math.min(S.hold,.7),tk);[S.bg,S.frame]=keep})})};
 const chips=(id,list,key,inner,after)=>{const el=$(id);el.innerHTML=list.map(o=>`<button data-k="${o.k}" aria-pressed="${o.k===S[key]}">${inner(o)}</button>`).join('');
   el.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S[key]=b.dataset.k;sync();save();if(after)after();else{draw(ctx,cur,S.tpl);thumbs()}}};
-const sync=()=>{[['bgs','bg'],['fonts','font'],['frames','frame'],['divs','div'],['pals','pal'],['lims','lim'],['trks','trk']].forEach(([id,k])=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S[k])));document.querySelectorAll('#tpls button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.tpl))};
+const sync=()=>{[['bgs','bg'],['fonts','font'],['frames','frame'],['divs','div'],['pals','pal'],['lims','lim'],['trks','trk'],['covs','cover']].forEach(([id,k])=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S[k])));document.querySelectorAll('#tpls button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.tpl))};
 const bgChips=()=>chips('bgs',BGL(),'bg',b=>`<span class="dot" style="background:${b.bg}"></span>${b.k}`);bgChips();
 chips('pals',PALK.map(k=>({k,...PALS[k]})),'pal',o=>`<span style="display:flex;gap:3px">${o.samples.slice(0,3).map(c=>`<span class="dot" style="background:${c}"></span>`).join('')}</span>${o.n}`,()=>{S.bg=roleBg(TPL.find(o=>o.k===S.tpl).bg);if(TRACKS[S.trk]){S.trk=S.pal;applyTrack()}bgChips();sync();save();render()});
 chips('fonts',FONTS,'font',f=>`<span style="font:${f.css}">${f.n}</span>`);
 chips('frames',FRAMES,'frame',f=>f.n);
 chips('divs',[{k:'bim',n:'por bimestre'},{k:'mes',n:'por mês'}],'div',o=>o.n,()=>{stopPlay();render()});
+chips('covs',[{k:'sim',n:'com capa'},{k:'nao',n:'sem capa'}],'cover',o=>o.n,()=>{stopPlay();render();setT(total())});
 chips('lims',[{k:'4',n:'até 4 fotos'},{k:'6',n:'até 6 fotos'}],'lim',o=>o.n,()=>{stopPlay();Object.values(store).forEach(st=>st.ph.forEach((a,i)=>{if(a.length>LIM()){st.ph[i]=a.slice(0,LIM()-1).concat(a[a.length-1]);st.sel[i]=-1}}));render()});
 $('tpls').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const t=TPL.find(x=>x.k===b.dataset.t);S.tpl=t.k;S.bg=roleBg(t.bg);S.frame=t.frame;sync();save();thumbs();stopPlay();setT(0);$('playBtn').click()};
 
@@ -303,7 +344,7 @@ const syncCl=()=>clp.querySelectorAll('button').forEach(b=>{const i=+b.dataset.i
 clp.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const i=+b.dataset.i;if(i===-2){if(PHRASES.includes(S.cl))S.cl='';$('cl').value=S.cl;$('cl').focus();syncCl();save();return}S.cl=i<0?'':PHRASES[i];$('cl').value=S.cl;syncCl();save();setT(total());thumbs()};
 
 /* playback */
-const total=()=>S.len+S.hold;let playing=false,raf=0,cur=0;
+const total=()=>S.len+S.hold+(coverOn()?COVER:0);let playing=false,raf=0,cur=0;
 const setT=t=>{cur=t;$('scr').value=t;$('tLbl').textContent=fmt(t)+' / '+fmt(total())+' s';draw(ctx,t,S.tpl)};
 const stopPlay=()=>{playing=false;cancelAnimationFrame(raf);$('playBtn').textContent='play';if(audio.src)audio.pause()};
 $('playBtn').onclick=()=>{if(playing)return stopPlay();if(cur>=total()-.01)cur=0;playing=true;$('playBtn').textContent='pausar';const t0=performance.now()-cur*1000;if(audio.src){audio.currentTime=S.mst+cur;audio.play().catch(()=>{})}
@@ -362,10 +403,10 @@ async function bulkAdd(files){
   $('bulkMsg').textContent=`${tot} ${tot===1?'foto organizada':'fotos organizadas'} pela data.`+(nod.length?` ${nod.length} sem data foram para os períodos com espaço.`:'')+(out?` ${out} ${out===1?'ficou':'ficaram'} de fora: o limite é ${lim} por período.`:'')+(empty?` ${empty} ${empty===1?'período ainda está':'períodos ainda estão'} com amostras.`:'');
 }
 $('bulkIn').onchange=e=>{const f=[...e.target.files];e.target.value='';if(f.length)bulkAdd(f)};
-function render(){renderPers();$('scr').max=total();setT(Math.min(cur,total()));thumbs()}
+function render(){renderPers();renderCapas();$('scr').max=total();setT(Math.min(cur,total()));thumbs()}
 
 /* settings */
-[['tl','tl'],['tr','tr'],['yr','yr'],['cl','cl']].forEach(([id,k])=>{$(id).value=S[k];$(id).oninput=()=>{S[k]=$(id).value;save();if(k==='cl'){syncCl();if(cur<S.len)setT(total())}draw(ctx,cur,S.tpl);thumbs()}});
+[['tl','tl'],['tr','tr'],['yr','yr'],['cl','cl'],['ct','ct']].forEach(([id,k])=>{$(id).value=S[k];$(id).oninput=()=>{S[k]=$(id).value;save();if(k==='cl'){syncCl();if(cur<S.len)setT(total())}draw(ctx,cur,S.tpl);thumbs()}});
 syncCl();
 [['len',3,60],['hold',0,10],['mst',0,600]].forEach(([k,lo,hi])=>{$(k).value=S[k];$(k).onchange=()=>{let v=parseFloat(String($(k).value).replace(',','.'));if(isNaN(v))v=S[k];S[k]=Math.min(hi,Math.max(lo,v));$(k).value=S[k];save();render()}});
 
@@ -413,6 +454,8 @@ $('makeBtn').onclick=async()=>{
   $('saveBtn').style.display=downloads?'flex':'none';
   if(CTA.url){const c=$('cta');c.innerHTML='';const pp=document.createElement('p');pp.style.margin='0 0 12px';pp.textContent=CTA.text;const aa=document.createElement('a');aa.href=CTA.url;aa.className='btn';aa.style.color='var(--btnInk)';aa.style.textDecoration='none';aa.textContent=CTA.btn;c.append(pp,aa);c.style.display='block'}
 };
+$('coverBtn').onclick=async()=>{drawCover(cctx,3);if(!downloads){$('coverMsg').textContent='Abra a capa no fim da prévia e tire um print para guardar.';return}
+  const bl=await new Promise(r=>ccv.toBlob(r,'image/png'));try{await downloads.save({filename:`clari-capa-${S.yr}.png`,data:bl});$('coverMsg').textContent='Capa salva.'}catch(e){$('coverMsg').textContent=e&&e.code==='declined'?'Salvamento cancelado.':'Não foi possível salvar agora. Tente de novo.'}};
 $('saveBtn').onclick=async()=>{if(!blob||!downloads)return;try{await downloads.save({filename:`clari-retrospectiva-${S.yr}.${ext}`,data:blob});$('status').textContent='Vídeo salvo.'}catch(e){const c=e&&e.code;$('status').textContent=c==='declined'?'Salvamento cancelado.':c==='host_unavailable'?'Este app não salva arquivos. Abra a página num navegador ou computador para salvar.':c==='rejected_extension'?'Este formato não pode ser salvo aqui.':'Não foi possível salvar agora. Tente de novo em instantes.'}};
 
 render();
