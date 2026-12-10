@@ -261,14 +261,14 @@ function photo(x,img,r,o){
   x.restore();
 }
 /* Janela: each photo becomes a framed window inside the next one, and the camera pulls back */
-const JS=.3,JPOS=[[.7,.66],[.3,.7],[.68,.3],[.32,.34],[.5,.72],[.5,.3]];
+const JS=.26,JPOS=[[.2,.665],[.785,.255],[.2,.255],[.72,.665]];
 const jRect=k=>{const [cx,cy]=JPOS[k%JPOS.length],w=W*JS,h=H*JS;return{x:cx*W-w/2,y:cy*H-h/2,w,h}};
 const ease3=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
 function drawJanela(x,t){
   const L=S.len,imgs=items.map(i=>i.img),N=imgs.length,B=BGL().find(b=>b.k===S.bg)||BGL()[0],F=FONTS.find(f=>f.k===S.font)||FONTS[0];
   x.save();x.fillStyle=B.bg;x.fillRect(0,0,W,H);
   const full={x:0,y:0,w:W,h:H};
-  const chain=(j,dp)=>{cover(x,imgs[j],full);if(j>0&&dp<6){const r=jRect(j-1),b=12;x.save();x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=30;x.shadowOffsetY=8;x.fillStyle='#FBF8F2';x.fillRect(r.x-b,r.y-b,r.w+2*b,r.h+2*b);x.restore();x.save();x.translate(r.x,r.y);x.scale(JS,JS);chain(j-1,dp+1);x.restore()}};
+  const chain=(j,dp)=>{cover(x,imgs[j],full);if(j>0&&dp<6){const r=jRect(j-1),b=10;x.save();x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=30;x.shadowOffsetY=8;x.fillStyle='#FBF8F2';x.fillRect(r.x-b,r.y-b,r.w+2*b,r.h+2*b);x.restore();x.save();x.translate(r.x,r.y);x.scale(JS,JS);chain(j-1,dp+1);x.restore()}};
   if(N<2)cover(x,imgs[0],full);
   else{const st=L/(N-1);let k,g;if(t>=L){k=N-2;g=1}else{const z=t/st;k=Math.min(N-2,Math.floor(z));const f=z-k;g=f<.3?0:ease3((f-.3)/.7)}
     const r=jRect(k),q={x:r.x/(1-JS),y:r.y/(1-JS)},A=Math.pow(1/JS,1-g);
