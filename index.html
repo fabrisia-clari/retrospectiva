@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://fabrisia-clari.github.io/retrospectiva/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="Gerador de vídeo de retrospectiva do ano no formato 9:16 com três modelos: grade, álbum e filme, em que no fim as fotos orbitam o ano. A pessoa escolhe as fotos de uma vez, que se organizam pela data, escolhe o modelo, a paleta (minimalista, old money ou viva), o fundo, a tipografia (inclusive caligráfica), a moldura (inclusive arredondada e em arco) e a frase final, divide o ano por bimestres ou por meses, adiciona fotos e grava um vídeo 1080×1920 no próprio navegador, com trilhas originais por paleta ou música própria, e 4 ou 6 fotos por período. Visual editorial creme, espresso e terracota, parecido com um year recap maker.">
+<meta name="claude:search" content="Gerador de vídeo de retrospectiva do ano no formato 9:16 com quatro modelos: grade, álbum, filme, em que no fim as fotos orbitam o ano, e janela, em que cada foto se abre dentro da seguinte. A pessoa escolhe as fotos de uma vez, que se organizam pela data, escolhe o modelo, a paleta (minimalista, old money ou viva), o fundo, a tipografia (inclusive caligráfica), a moldura (inclusive arredondada e em arco) e a frase final, divide o ano por bimestres ou por meses, adiciona fotos e grava um vídeo 1080×1920 no próprio navegador, com trilhas originais por paleta ou música própria, e 4 ou 6 fotos por período. Visual editorial creme, espresso e terracota, parecido com um year recap maker.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
@@ -46,7 +46,8 @@ header.top{display:flex;justify-content:space-between;padding:14px 0;font-size:1
 .hero h1{font-size:clamp(36px,9vw,48px);margin:18px 0 14px}
 .hero h1 em{font-style:italic}
 .hero p{margin:0 0 22px}
-.tpls{align-items:start;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 26px}
+.tpls{align-items:start;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 26px}
+@media(max-width:480px){.tpls small{display:none}.tpls b{font-size:18px}}
 .tpls button{display:block;background:transparent;color:var(--ink);padding:0;text-align:left;min-height:0;border-radius:0}
 .tpls canvas{display:block;width:100%;aspect-ratio:9/16;border:2px solid transparent;outline:1px solid var(--rule);border-radius:16px}
 .tpls button[aria-pressed=true] canvas{border-color:var(--terra);outline-color:var(--terra)}
@@ -207,7 +208,8 @@ const FRAMES=[{k:'nenhuma',n:'sem moldura'},{k:'fio',n:'fio'},{k:'polaroid',n:'p
 const TPL=[
  {k:'grade',n:'Grade',desc:'cada período assenta no seu quadro',bg:'dark',frame:'nenhuma'},
  {k:'album',n:'Álbum',desc:'fotos que caem no papel e viram colagem',bg:'light',frame:'polaroid'},
- {k:'filme',n:'Filme',desc:'tela cheia, e no fim as fotos orbitam o ano',bg:'dark',frame:'nenhuma'}];
+ {k:'filme',n:'Filme',desc:'tela cheia, e no fim as fotos orbitam o ano',bg:'dark',frame:'nenhuma'},
+ {k:'janela',n:'Janela',desc:'cada foto se abre dentro da seguinte',bg:'dark',frame:'nenhuma'}];
 const PHRASES=['Multifacetada não é dividida. É inteira.','Pra sempre grata por tudo que pude viver esse ano.','Um ano escolhido com critério.','Recusei o excesso. Guardei o essencial.','Cada foto, uma versão de mim.','Foi vivido, não apenas cumprido.','O que ficou, ficou inteiro.'];
 const S={handle:'',tl:'',tr:'clari studio',yr:String(new Date().getFullYear()),tpl:'grade',div:'bim',cover:'sim',ct:'Retrospectiva',capaB:null,capaM:null,lim:'4',trk:'clari',pal:'clari',bg:'espresso',font:'editorial',frame:'nenhuma',cl:PHRASES[0],len:9,hold:1.5,mst:0,labelsB:DIV.bim.items.map(p=>p.label),labelsM:DIV.mes.items.map(p=>p.label)};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');if(o.labels&&!o.labelsB)o.labelsB=o.labels;delete o.labels;Object.assign(S,o)}catch(e){}
@@ -258,7 +260,27 @@ function photo(x,img,r,o){
   if(o.dim>0){x.globalAlpha=o.dim;x.fillStyle=o.B.bg;x.fillRect(R.x,R.y,R.w,R.h);x.globalAlpha=1}
   x.restore();
 }
+/* Janela: each photo becomes a framed window inside the next one, and the camera pulls back */
+const JS=.3,JPOS=[[.7,.66],[.3,.7],[.68,.3],[.32,.34],[.5,.72],[.5,.3]];
+const jRect=k=>{const [cx,cy]=JPOS[k%JPOS.length],w=W*JS,h=H*JS;return{x:cx*W-w/2,y:cy*H-h/2,w,h}};
+const ease3=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+function drawJanela(x,t){
+  const L=S.len,imgs=items.map(i=>i.img),N=imgs.length,B=BGL().find(b=>b.k===S.bg)||BGL()[0],F=FONTS.find(f=>f.k===S.font)||FONTS[0];
+  x.save();x.fillStyle=B.bg;x.fillRect(0,0,W,H);
+  const full={x:0,y:0,w:W,h:H};
+  const chain=(j,dp)=>{cover(x,imgs[j],full);if(j>0&&dp<6){const r=jRect(j-1),b=12;x.save();x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=30;x.shadowOffsetY=8;x.fillStyle='#FBF8F2';x.fillRect(r.x-b,r.y-b,r.w+2*b,r.h+2*b);x.restore();x.save();x.translate(r.x,r.y);x.scale(JS,JS);chain(j-1,dp+1);x.restore()}};
+  if(N<2)cover(x,imgs[0],full);
+  else{const st=L/(N-1);let k,g;if(t>=L){k=N-2;g=1}else{const z=t/st;k=Math.min(N-2,Math.floor(z));const f=z-k;g=f<.3?0:ease3((f-.3)/.7)}
+    const r=jRect(k),q={x:r.x/(1-JS),y:r.y/(1-JS)},A=Math.pow(1/JS,1-g);
+    x.save();x.translate(q.x,q.y);x.scale(A,A);x.translate(-q.x,-q.y);chain(k+1,0);x.restore()}
+  x.save();x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=16;x.fillStyle='#FFFFFF';x.font=F.b(44);x.textBaseline='middle';
+  x.textAlign='left';x.fillText('meu '+(S.yr||''),80,H*.5);x.textAlign='right';x.fillText('em fotos',W-80,H*.5);
+  x.font=F.b(30);x.textBaseline='alphabetic';x.textAlign='left';x.fillText(S.tl||'',80,120);x.textAlign='right';x.fillText(S.tr||'',W-80,120);x.restore();
+  if(t>L&&S.cl&&!coverOn()){x.save();x.globalAlpha=Math.min(1,(t-L)/.6);x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=16;x.fillStyle='#FFFFFF';x.textAlign='center';x.font=F.d(52);x.fillText(S.cl,W/2,1460,W-160);x.restore()}
+  x.restore();
+}
 function drawScene(x,t,tk){
+  if(tk==='janela')return drawJanela(x,t);
   const L=S.len,N=items.length,d=L/N,n=nP(),B=BGL().find(b=>b.k===S.bg)||BGL()[0],F=FONTS.find(f=>f.k===S.font)||FONTS[0];
   x.save();x.textBaseline='alphabetic';x.fillStyle=B.bg;x.fillRect(0,0,W,H);
   const corners=c=>{x.fillStyle=c;x.font=F.b(30);x.textAlign='left';x.fillText(S.tl||'',80,120);x.textAlign='right';x.fillText(S.tr||'',W-80,120)};
