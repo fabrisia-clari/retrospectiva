@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://fabrisia-clari.github.io/retrospectiva/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="Gerador de vídeo de retrospectiva do ano no formato 9:16 com quatro modelos: grade, álbum, filme, em que no fim as fotos orbitam o ano, e janela, em que cada foto se abre dentro da seguinte. A pessoa escolhe as fotos de uma vez, que se organizam pela data, escolhe o modelo, a paleta (minimalista, old money ou viva), o fundo, a tipografia (inclusive caligráfica), a moldura (inclusive arredondada e em arco) e a frase final, divide o ano por bimestres ou por meses, adiciona fotos e grava um vídeo 1080×1920 no próprio navegador, com trilhas originais por paleta ou música própria, e 4 ou 6 fotos por período. Visual editorial creme, espresso e terracota, parecido com um year recap maker.">
+<meta name="claude:search" content="Gerador de vídeo de retrospectiva do ano no formato 9:16 com quatro modelos: grade, álbum, filme, em que no fim as fotos orbitam o ano, e janela, em que cada foto se abre dentro da seguinte, com formato 9:16, 4:5 ou 3:4, posição escolhida por foto, acabamento de filme e loop. A pessoa escolhe as fotos de uma vez, que se organizam pela data, escolhe o modelo, a paleta (minimalista, old money ou viva), o fundo, a tipografia (inclusive caligráfica), a moldura (inclusive arredondada e em arco) e a frase final, divide o ano por bimestres ou por meses, adiciona fotos e grava um vídeo 1080×1920 no próprio navegador, com trilhas originais por paleta ou música própria, e 4 ou 6 fotos por período. Visual editorial creme, espresso e terracota, parecido com um year recap maker.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
@@ -82,6 +82,13 @@ header.top{display:flex;justify-content:space-between;padding:14px 0;font-size:1
 .strip button{flex:none;width:64px;height:64px;min-height:0;padding:0;background:var(--rule) center/cover;border:2px solid transparent;border-radius:12px;scroll-snap-align:start}
 .strip button.sel{border-color:var(--terra)}
 .strip button.stay{outline:1.5px dashed var(--copper);outline-offset:3px}
+.jrow{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.jrow img{width:54px;height:96px;object-fit:cover;border-radius:10px;flex:none}
+.jrow b{font-weight:500}
+.jgrid{display:grid;grid-template-columns:repeat(3,36px);gap:6px;margin-left:auto}
+.jgrid button{width:36px;height:36px;min-height:0;padding:0;border-radius:9px;background:transparent;border:1px solid var(--rule)}
+.jgrid button.on{background:var(--terra);border-color:var(--terra)}
+.jgrid button.auto{border:1.5px dashed var(--terra)}
 .add.full{background:transparent;color:var(--mut);border:1px dashed var(--rule)}
 .limrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 6px}
 .acts{display:flex;flex-wrap:wrap;gap:4px 14px}
@@ -117,7 +124,14 @@ details.fine .fset{margin:0 0 22px}
   </section>
   <h2 class="step">1 · Modelo e paleta</h2>
   <div class="tpls" id="tpls"></div>
-  <div class="chips" id="pals" aria-label="Paleta" style="margin:-8px 0 24px"></div>
+  <div class="chips" id="pals" aria-label="Paleta" style="margin:-8px 0 12px"></div>
+  <div class="limrow" style="margin:0 0 22px"><span class="lbl">acabamento</span><div class="chips" id="fins" style="margin:0"></div></div>
+  <div id="jopts" class="fset" style="margin:-6px 0 26px" hidden>
+    <div><span class="lbl">formato do vídeo</span><div class="chips" id="rats"></div></div>
+    <div><span class="lbl">tamanho da janela</span><div class="chips" id="jszs"></div></div>
+    <div class="row2"><label><span class="lbl">texto à esquerda</span><input id="jl" type="text" maxlength="24" placeholder="vazio, sem texto"></label><label><span class="lbl">texto à direita</span><input id="jr" type="text" maxlength="24" placeholder="vazio, sem texto"></label></div>
+    <div><span class="lbl">no fim do vídeo</span><div class="chips" id="jloops"></div></div>
+  </div>
   <div class="stage"><canvas id="cv" width="1080" height="1920" aria-label="Prévia do vídeo"></canvas></div>
   <div class="scrub"><button class="link" id="playBtn">play</button><input id="scr" type="range" min="0" max="10" step="0.01" value="0" aria-label="Posição na prévia"><span id="tLbl">0,0 / 10,0 s</span></div>
   <hr>
@@ -126,6 +140,7 @@ details.fine .fset{margin:0 0 22px}
   <p class="note" id="bulkMsg">Selecione várias de uma vez. Cada foto vai para o mês em que foi tirada; depois dá para ajustar cada período abaixo.</p>
   <div class="chips" id="divs" style="margin:12px 0 6px" aria-label="Dividir o ano"></div>
   <div class="limrow"><span class="lbl">fotos por período</span><div class="chips" id="lims" style="margin:0" aria-label="Fotos por período"></div></div>
+  <div id="jposWrap" hidden><h3 class="note" style="font-weight:400;margin:18px 0 2px">Onde cada foto se abre</h3><p class="note" style="margin:0 0 6px">Em cada foto, toque no quadradinho onde a foto anterior vai aparecer. O tracejado é o automático; toque de novo para voltar a ele.</p><div id="jpos"></div></div>
   <p class="note" id="sampleNote">Os quadrados coloridos são amostras. Adicione fotos a um período para substituí-las.</p>
   <h3 id="perHead" class="note" style="font-weight:400;margin:18px 0 0">O ano em seis capítulos</h3>
   <div id="pers"></div>
@@ -211,7 +226,7 @@ const TPL=[
  {k:'filme',n:'Filme',desc:'tela cheia, e no fim as fotos orbitam o ano',bg:'dark',frame:'nenhuma'},
  {k:'janela',n:'Janela',desc:'cada foto se abre dentro da seguinte',bg:'dark',frame:'nenhuma'}];
 const PHRASES=['Multifacetada não é dividida. É inteira.','Pra sempre grata por tudo que pude viver esse ano.','Um ano escolhido com critério.','Recusei o excesso. Guardei o essencial.','Cada foto, uma versão de mim.','Foi vivido, não apenas cumprido.','O que ficou, ficou inteiro.'];
-const S={handle:'',tl:'',tr:'clari studio',yr:String(new Date().getFullYear()),tpl:'grade',div:'bim',cover:'sim',ct:'Retrospectiva',capaB:null,capaM:null,lim:'4',trk:'clari',pal:'clari',bg:'espresso',font:'editorial',frame:'nenhuma',cl:PHRASES[0],len:9,hold:1.5,mst:0,labelsB:DIV.bim.items.map(p=>p.label),labelsM:DIV.mes.items.map(p=>p.label)};
+const S={handle:'',tl:'',tr:'clari studio',yr:String(new Date().getFullYear()),tpl:'grade',div:'bim',ratio:'916',jsz:'m',jloop:'nao',fin:'limpo',jl:null,jr:null,cover:'sim',ct:'Retrospectiva',capaB:null,capaM:null,lim:'4',trk:'clari',pal:'clari',bg:'espresso',font:'editorial',frame:'nenhuma',cl:PHRASES[0],len:9,hold:1.5,mst:0,labelsB:DIV.bim.items.map(p=>p.label),labelsM:DIV.mes.items.map(p=>p.label)};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');if(o.labels&&!o.labelsB)o.labelsB=o.labels;delete o.labels;Object.assign(S,o)}catch(e){}
 if(!DIV[S.div])S.div='bim';if(!PALS[S.pal])S.pal='clari';if(!['4','6'].includes(String(S.lim)))S.lim='4';S.lim=String(S.lim);if(S.trk==='own')S.trk=S.pal;
 const LIM=()=>+S.lim;
@@ -261,26 +276,42 @@ function photo(x,img,r,o){
   x.restore();
 }
 /* Janela: each photo becomes a framed window inside the next one, and the camera pulls back */
-const JS=.2,JPOS=[[.858,.877],[.142,.123],[.858,.123],[.142,.877]];
-const jRect=k=>{const [cx,cy]=JPOS[k%JPOS.length],w=W*JS,h=H*JS;return{x:cx*W-w/2,y:cy*H-h/2,w,h}};
+const JSZ={p:.16,m:.2,g:.26},jS=()=>JSZ[S.jsz]||.2;
+const RAT={'916':1920,'45':1350,'34':1440};
+const jH=()=>S.tpl==='janela'?(RAT[S.ratio]||1920):1920;
+const JAUTO=[8,0,2,6],JBACK=1.4,jLoop=()=>S.tpl==='janela'&&S.jloop==='sim';
+const spotOf=(k,imgs)=>{const o=imgs[k+1];return o&&o.pos!=null?o.pos:JAUTO[k%4]};
+const spotRect=(sp,s,hh)=>{const w=W*s,h=hh*s,m=Math.round(W*.042),c=sp%3,r=Math.floor(sp/3);return{x:c===0?m:c===1?(W-w)/2:W-m-w,y:r===0?m:r===1?(hh-h)/2:hh-m-h,w,h}};
 const ease3=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
-function drawJanela(x,t){
-  const L=S.len,imgs=items.map(i=>i.img),N=imgs.length,B=BGL().find(b=>b.k===S.bg)||BGL()[0],F=FONTS.find(f=>f.k===S.font)||FONTS[0];
-  x.save();x.fillStyle=B.bg;x.fillRect(0,0,W,H);
-  const full={x:0,y:0,w:W,h:H};
-  const chain=(j,dp)=>{cover(x,imgs[j],full);if(j>0&&dp<4){const r=jRect(j-1),b=9;x.save();x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=30;x.shadowOffsetY=8;x.fillStyle='#FBF8F2';x.fillRect(r.x-b,r.y-b,r.w+2*b,r.h+2*b);x.restore();x.save();x.translate(r.x,r.y);x.scale(JS,JS);chain(j-1,dp+1);x.restore()}};
+const jTexts=()=>[S.jl==null?'meu '+(S.yr||''):S.jl,S.jr==null?'em fotos':S.jr];
+function drawJanela(x,t,hh){
+  hh=hh||H;const L=S.len,imgs=items.map(i=>i.img),N=imgs.length,B=BGL().find(b=>b.k===S.bg)||BGL()[0],F=FONTS.find(f=>f.k===S.font)||FONTS[0],s=jS();
+  x.save();x.fillStyle=B.bg;x.fillRect(0,0,W,hh);
+  const full={x:0,y:0,w:W,h:hh};
+  const chain=(j,dp)=>{cover(x,imgs[j],full);if(j>0&&dp<4){const r=spotRect(spotOf(j-1,imgs),s,hh),b=Math.max(6,W*s*.035);x.save();x.shadowColor='rgba(20,10,4,.38)';x.shadowBlur=34;x.shadowOffsetY=10;x.fillStyle='#FBF8F2';x.fillRect(r.x-b,r.y-b,r.w+2*b,r.h+2*b);x.restore();x.save();x.translate(r.x,r.y);x.scale(s,s);chain(j-1,dp+1);x.restore()}};
   if(N<2)cover(x,imgs[0],full);
-  else{const st=L/(N-1);let k,g;if(t>=L){k=N-2;g=1}else{const z=t/st;k=Math.min(N-2,Math.floor(z));const f=z-k;g=f<.3?0:ease3((f-.3)/.7)}
-    const r=jRect(k),q={x:r.x/(1-JS),y:r.y/(1-JS)},A=Math.pow(1/JS,1-g);
+  else{const st=L/(N-1);let z;
+    if(t<L){const zz=t/st,k0=Math.floor(zz),f=zz-k0;z=k0+(f<.3?0:ease3((f-.3)/.7))}
+    else if(jLoop()&&t>L+S.hold){const bb=Math.min(1,(t-L-S.hold)/JBACK);z=(N-1)*(1-ease3(bb))}
+    else z=N-1;
+    let k=Math.min(N-2,Math.floor(z)),g=z-k;if(z>=N-1){k=N-2;g=1}
+    const r=spotRect(spotOf(k,imgs),s,hh),q={x:r.x/(1-s),y:r.y/(1-s)},A=Math.pow(1/s,1-g);
     x.save();x.translate(q.x,q.y);x.scale(A,A);x.translate(-q.x,-q.y);chain(k+1,0);x.restore()}
-  x.save();x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=16;x.fillStyle='#FFFFFF';x.font=F.b(44);x.textBaseline='middle';
-  x.textAlign='left';x.fillText('meu '+(S.yr||''),80,H*.5);x.textAlign='right';x.fillText('em fotos',W-80,H*.5);
-  x.restore();
-  if(t>L&&S.cl&&!coverOn()){x.save();x.globalAlpha=Math.min(1,(t-L)/.6);x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=16;x.fillStyle='#FFFFFF';x.textAlign='center';x.font=F.d(52);x.fillText(S.cl,W/2,1460,W-160);x.restore()}
+  const [tl,tr]=jTexts();
+  x.save();x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=18;x.fillStyle='#FFFFFF';x.font=F.b(38);x.textBaseline='middle';if('letterSpacing' in x)x.letterSpacing='3px';
+  x.textAlign='left';x.fillText(tl,80,hh*.5);x.textAlign='right';x.fillText(tr,W-80,hh*.5);x.restore();
+  if(t>L&&S.cl&&!coverOn()&&!jLoop()){x.save();x.globalAlpha=Math.min(1,(t-L)/.6);x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=16;x.fillStyle='#FFFFFF';x.textAlign='center';x.font=F.d(52);x.fillText(S.cl,W/2,hh*.76,W-160);x.restore()}
   x.restore();
 }
-function drawScene(x,t,tk){
-  if(tk==='janela')return drawJanela(x,t);
+/* film finish: warm tone, soft vignette, grain */
+const grainCv=document.createElement('canvas');grainCv.width=grainCv.height=256;
+{const g=grainCv.getContext('2d'),d=g.createImageData(256,256);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0)}
+function postFX(x,hh){if(S.fin!=='filme')return;x.save();
+  x.globalCompositeOperation='soft-light';x.fillStyle='rgba(255,170,105,.32)';x.fillRect(0,0,W,hh);
+  x.globalCompositeOperation='source-over';const g=x.createRadialGradient(W/2,hh/2,hh*.28,W/2,hh/2,hh*.78);g.addColorStop(0,'rgba(20,10,4,0)');g.addColorStop(1,'rgba(20,10,4,.36)');x.fillStyle=g;x.fillRect(0,0,W,hh);
+  x.globalCompositeOperation='overlay';x.globalAlpha=.13;const pt=x.createPattern(grainCv,'repeat');x.translate(-Math.random()*256,-Math.random()*256);x.fillStyle=pt;x.fillRect(0,0,W+256,hh+256);x.restore()}
+function drawScene(x,t,tk,hh){
+  if(tk==='janela')return drawJanela(x,t,hh);
   const L=S.len,N=items.length,d=L/N,n=nP(),B=BGL().find(b=>b.k===S.bg)||BGL()[0],F=FONTS.find(f=>f.k===S.font)||FONTS[0];
   x.save();x.textBaseline='alphabetic';x.fillStyle=B.bg;x.fillRect(0,0,W,H);
   const corners=c=>{x.fillStyle=c;x.font=F.b(30);x.textAlign='left';x.fillText(S.tl||'',80,120);x.textAlign='right';x.fillText(S.tr||'',W-80,120)};
@@ -313,7 +344,7 @@ function drawScene(x,t,tk){
   x.restore();
 }
 /* end cover */
-const COVER=2.6,coverOn=()=>S.cover!=='nao';
+const COVER=2.6,coverOn=()=>S.cover!=='nao'&&!jLoop();
 const capaKey=()=>S.div==='mes'?'capaM':'capaB';
 function capaSel(){const all=per().map((_,p)=>p),av=all.filter(p=>PH()[p].length),pool=av.length?av:all;
   let c=(S[capaKey()]||[]).filter(p=>pool.includes(p));
@@ -335,8 +366,15 @@ function drawCover(c,u){
     ls.forEach((l,i)=>c.fillText(l,W/2,1465+i*74,W-160))}
   c.globalAlpha=1;c.restore();
 }
-function draw(x,t,tk){const T0=S.len+S.hold;if(!coverOn()||t<T0||x!==ctx){drawScene(x,Math.min(t,T0),tk);return}
-  const u=t-T0;drawCover(cctx,u);if(u<.5)drawScene(x,T0,tk);x.save();x.globalAlpha=u<.5?ease(u/.5):1;x.drawImage(ccv,0,0);x.restore()}
+function draw(x,t,tk){const main=x===ctx,hh=main?jH():H,T0=S.len+S.hold;
+  if(!coverOn()||t<T0||!main){drawScene(x,tk==='janela'&&main?t:Math.min(t,T0),tk,hh);postFX(x,hh);return}
+  const u=t-T0;drawCover(cctx,u);if(u<.5)drawScene(x,T0,tk,hh);x.save();x.globalAlpha=u<.5?ease(u/.5):1;coverBlit(x,hh);x.restore();postFX(x,hh)}
+function coverBlit(x,hh){if(hh>=H){x.drawImage(ccv,0,0);return}const sh=1420,y0=190,sc=Math.min(1,hh/sh),sh2=Math.min(sh,hh/sc),dw=W*sc,dh=sh2*sc;x.fillStyle=pal().bgs[1].bg;x.fillRect(0,0,W,hh);x.drawImage(ccv,0,900-sh2/2,W,sh2,(W-dw)/2,(hh-dh)/2,dw,dh)}
+function renderJpos(){const w=$('jposWrap');$('jopts').hidden=S.tpl!=='janela';const on=S.tpl==='janela'&&PH().some(a=>a.length);w.hidden=!on;if(!on)return;
+  const imgs=items.map(i=>i.img),st=S.len/Math.max(1,imgs.length-1);
+  $('jpos').innerHTML=imgs.map((im,j)=>{if(j===0||im.sample||imgs[j-1].sample)return'';const c=im.pos,au=JAUTO[(j-1)%4];
+    return `<div class="jrow"><img src="${im.thumb}" alt=""><div><b>foto ${j+1}</b><div class="note">a foto ${j} aparece ${c==null?'no automático':'onde você escolheu'}</div></div><div class="jgrid">${[0,1,2,3,4,5,6,7,8].map(sp=>`<button data-j="${j}" data-s="${sp}" class="${c===sp?'on':c==null&&sp===au?'auto':''}" aria-label="posição ${sp+1}"></button>`).join('')}</div></div>`}).join('');
+  $('jpos').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const j=+b.dataset.j,sp=+b.dataset.s,im=items[j].img;im.pos=im.pos===sp?null:sp;renderJpos();thumbs();stopPlay();setT(Math.min(S.len,j*st))}}
 function renderCapas(){const el=$('capas'),sel=capaSel();$('capaPick').style.display=coverOn()?'':'none';
   el.innerHTML=per().map((P,p)=>`<button data-p="${p}" aria-pressed="${sel.includes(p)}"${PH()[p].length?'':' disabled'}>${lab(p)||P.name}</button>`).join('');
   el.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const p=+b.dataset.p;let c=capaSel();
@@ -350,15 +388,20 @@ let thPend=false;
 const thumbs=()=>{if(thPend)return;thPend=true;requestAnimationFrame(()=>{thPend=false;document.querySelectorAll('#tpls button').forEach(b=>{const x=b.querySelector('canvas').getContext('2d'),tk=b.dataset.t,keep=[S.bg,S.frame];if(tk!==S.tpl){const t=TPL.find(o=>o.k===tk);S.bg=roleBg(t.bg);S.frame=t.frame}x.setTransform(.25,0,0,.25,0,0);draw(x,S.len+Math.min(S.hold,.7),tk);[S.bg,S.frame]=keep})})};
 const chips=(id,list,key,inner,after)=>{const el=$(id);el.innerHTML=list.map(o=>`<button data-k="${o.k}" aria-pressed="${o.k===S[key]}">${inner(o)}</button>`).join('');
   el.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S[key]=b.dataset.k;sync();save();if(after)after();else{draw(ctx,cur,S.tpl);thumbs()}}};
-const sync=()=>{[['bgs','bg'],['fonts','font'],['frames','frame'],['divs','div'],['pals','pal'],['lims','lim'],['trks','trk'],['covs','cover']].forEach(([id,k])=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S[k])));document.querySelectorAll('#tpls button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.tpl))};
+const sync=()=>{[['bgs','bg'],['fonts','font'],['frames','frame'],['divs','div'],['pals','pal'],['lims','lim'],['trks','trk'],['covs','cover'],['rats','ratio'],['jszs','jsz'],['jloops','jloop'],['fins','fin']].forEach(([id,k])=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S[k])));document.querySelectorAll('#tpls button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.tpl))};
 const bgChips=()=>chips('bgs',BGL(),'bg',b=>`<span class="dot" style="background:${b.bg}"></span>${b.k}`);bgChips();
 chips('pals',PALK.map(k=>({k,...PALS[k]})),'pal',o=>`<span style="display:flex;gap:3px">${o.samples.slice(0,3).map(c=>`<span class="dot" style="background:${c}"></span>`).join('')}</span>${o.n}`,()=>{S.bg=roleBg(TPL.find(o=>o.k===S.tpl).bg);if(TRACKS[S.trk]){S.trk=S.pal;applyTrack()}bgChips();sync();save();render()});
 chips('fonts',FONTS,'font',f=>`<span style="font:${f.css}">${f.n}</span>`);
 chips('frames',FRAMES,'frame',f=>f.n);
 chips('divs',[{k:'bim',n:'por bimestre'},{k:'mes',n:'por mês'}],'div',o=>o.n,()=>{stopPlay();render()});
+chips('fins',[{k:'limpo',n:'limpo'},{k:'filme',n:'filme: grão e tom quente'}],'fin',o=>o.n);
+chips('rats',[{k:'916',n:'9:16 · Reels'},{k:'45',n:'4:5 · feed'},{k:'34',n:'3:4 · grade'}],'ratio',o=>o.n,()=>{stopPlay();setT(Math.min(cur,total()))});
+chips('jszs',[{k:'p',n:'pequena'},{k:'m',n:'média'},{k:'g',n:'grande'}],'jsz',o=>o.n,()=>{stopPlay();setT(Math.min(cur,S.len));thumbs()});
+chips('jloops',[{k:'nao',n:'termina na última foto'},{k:'sim',n:'volta à primeira, em loop'}],'jloop',o=>o.n,()=>{stopPlay();renderCapas();$('scr').max=total();setT(total())});
+{const [l,r]=jTexts();$('jl').value=l;$('jr').value=r;$('jl').oninput=()=>{S.jl=$('jl').value;save();draw(ctx,cur,S.tpl);thumbs()};$('jr').oninput=()=>{S.jr=$('jr').value;save();draw(ctx,cur,S.tpl);thumbs()}}
 chips('covs',[{k:'sim',n:'com capa'},{k:'nao',n:'sem capa'}],'cover',o=>o.n,()=>{stopPlay();render();setT(total())});
 chips('lims',[{k:'4',n:'até 4 fotos'},{k:'6',n:'até 6 fotos'}],'lim',o=>o.n,()=>{stopPlay();Object.values(store).forEach(st=>st.ph.forEach((a,i)=>{if(a.length>LIM()){st.ph[i]=a.slice(0,LIM()-1).concat(a[a.length-1]);st.sel[i]=-1}}));render()});
-$('tpls').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const t=TPL.find(x=>x.k===b.dataset.t);S.tpl=t.k;S.bg=roleBg(t.bg);S.frame=t.frame;sync();save();thumbs();stopPlay();setT(0);$('playBtn').click()};
+$('tpls').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const t=TPL.find(x=>x.k===b.dataset.t);S.tpl=t.k;S.bg=roleBg(t.bg);S.frame=t.frame;sync();save();thumbs();stopPlay();renderJpos();renderCapas();$('scr').max=total();setT(0);$('playBtn').click()};
 
 /* closing phrase */
 const clp=$('clp');clp.innerHTML=PHRASES.map((p,i)=>`<button data-i="${i}">${p}</button>`).join('')+'<button data-i="-2">escrever a minha</button><button data-i="-1">sem frase</button>';
@@ -366,8 +409,9 @@ const syncCl=()=>clp.querySelectorAll('button').forEach(b=>{const i=+b.dataset.i
 clp.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const i=+b.dataset.i;if(i===-2){if(PHRASES.includes(S.cl))S.cl='';$('cl').value=S.cl;$('cl').focus();syncCl();save();return}S.cl=i<0?'':PHRASES[i];$('cl').value=S.cl;syncCl();save();setT(total());thumbs()};
 
 /* playback */
-const total=()=>S.len+S.hold+(coverOn()?COVER:0);let playing=false,raf=0,cur=0;
-const setT=t=>{cur=t;$('scr').value=t;$('tLbl').textContent=fmt(t)+' / '+fmt(total())+' s';draw(ctx,t,S.tpl)};
+const total=()=>S.len+S.hold+(coverOn()?COVER:0)+(jLoop()?JBACK:0);
+const sizeCanvas=()=>{const hh=jH();if(cv.height!==hh)cv.height=hh;cv.style.aspectRatio='1080/'+hh};let playing=false,raf=0,cur=0;
+const setT=t=>{sizeCanvas();cur=t;$('scr').value=t;$('tLbl').textContent=fmt(t)+' / '+fmt(total())+' s';draw(ctx,t,S.tpl)};
 const stopPlay=()=>{playing=false;cancelAnimationFrame(raf);$('playBtn').textContent='play';if(audio.src)audio.pause()};
 $('playBtn').onclick=()=>{if(playing)return stopPlay();if(cur>=total()-.01)cur=0;playing=true;$('playBtn').textContent='pausar';const t0=performance.now()-cur*1000;if(audio.src){audio.currentTime=S.mst+cur;audio.play().catch(()=>{})}
   const loop=()=>{const t=(performance.now()-t0)/1000;if(t>=total()){setT(total());stopPlay();return}setT(t);raf=requestAnimationFrame(loop)};loop()};
@@ -425,7 +469,7 @@ async function bulkAdd(files){
   $('bulkMsg').textContent=`${tot} ${tot===1?'foto organizada':'fotos organizadas'} pela data.`+(nod.length?` ${nod.length} sem data foram para os períodos com espaço.`:'')+(out?` ${out} ${out===1?'ficou':'ficaram'} de fora: o limite é ${lim} por período.`:'')+(empty?` ${empty} ${empty===1?'período ainda está':'períodos ainda estão'} com amostras.`:'');
 }
 $('bulkIn').onchange=e=>{const f=[...e.target.files];e.target.value='';if(f.length)bulkAdd(f)};
-function render(){renderPers();renderCapas();$('scr').max=total();setT(Math.min(cur,total()));thumbs()}
+function render(){renderPers();renderCapas();renderJpos();$('scr').max=total();setT(Math.min(cur,total()));thumbs()}
 
 /* settings */
 [['tl','tl'],['tr','tr'],['yr','yr'],['cl','cl'],['ct','ct']].forEach(([id,k])=>{$(id).value=S[k];$(id).oninput=()=>{S[k]=$(id).value;save();if(k==='cl'){syncCl();if(cur<S.len)setT(total())}draw(ctx,cur,S.tpl);thumbs()}});
@@ -477,7 +521,7 @@ $('makeBtn').onclick=async()=>{
   if(CTA.url){const c=$('cta');c.innerHTML='';const pp=document.createElement('p');pp.style.margin='0 0 12px';pp.textContent=CTA.text;const aa=document.createElement('a');aa.href=CTA.url;aa.className='btn';aa.style.color='var(--btnInk)';aa.style.textDecoration='none';aa.textContent=CTA.btn;c.append(pp,aa);c.style.display='block'}
 };
 $('coverBtn').onclick=async()=>{drawCover(cctx,3);if(!downloads){$('coverMsg').textContent='Abra a capa no fim da prévia e tire um print para guardar.';return}
-  const bl=await new Promise(r=>ccv.toBlob(r,'image/png'));try{await downloads.save({filename:`clari-capa-${S.yr}.png`,data:bl});$('coverMsg').textContent='Capa salva.'}catch(e){$('coverMsg').textContent=e&&e.code==='declined'?'Salvamento cancelado.':'Não foi possível salvar agora. Tente de novo.'}};
+  const hh=jH(),oc=document.createElement('canvas');oc.width=W;oc.height=hh;coverBlit(oc.getContext('2d'),hh);postFX(oc.getContext('2d'),hh);const bl=await new Promise(r=>oc.toBlob(r,'image/png'));try{await downloads.save({filename:`clari-capa-${S.yr}.png`,data:bl});$('coverMsg').textContent='Capa salva.'}catch(e){$('coverMsg').textContent=e&&e.code==='declined'?'Salvamento cancelado.':'Não foi possível salvar agora. Tente de novo.'}};
 $('saveBtn').onclick=async()=>{if(!blob||!downloads)return;try{await downloads.save({filename:`clari-retrospectiva-${S.yr}.${ext}`,data:blob});$('status').textContent='Vídeo salvo.'}catch(e){const c=e&&e.code;$('status').textContent=c==='declined'?'Salvamento cancelado.':c==='host_unavailable'?'Este app não salva arquivos. Abra a página num navegador ou computador para salvar.':c==='rejected_extension'?'Este formato não pode ser salvo aqui.':'Não foi possível salvar agora. Tente de novo em instantes.'}};
 
 render();
