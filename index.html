@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://fabrisia-clari.github.io/retrospectiva/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="Gerador de vídeo de retrospectiva do ano no formato 9:16 com quatro modelos: grade, álbum, filme, em que no fim as fotos orbitam o ano, e janela, em que cada foto se abre dentro da seguinte, com formato 9:16, 4:5 ou 3:4, posição escolhida por foto, acabamento de filme e loop. A pessoa escolhe as fotos de uma vez, que se organizam pela data, escolhe o modelo, a paleta (minimalista, old money ou viva), o fundo, a tipografia (inclusive caligráfica), a moldura (inclusive arredondada e em arco) e a frase final, divide o ano por bimestres ou por meses, adiciona fotos e grava um vídeo 1080×1920 no próprio navegador, com trilhas originais por paleta ou música própria, e 4 ou 6 fotos por período. Visual editorial creme, espresso e terracota, parecido com um year recap maker.">
+<meta name="claude:search" content="Gerador de vídeo de retrospectiva do ano no formato 9:16 com quatro modelos: grade, álbum, filme, em que no fim as fotos orbitam o ano, e janela, em que cada foto se abre dentro da seguinte, em qualquer modelo no formato 9:16, 4:5 ou 3:4, posição escolhida por foto, acabamento de filme e loop. A pessoa escolhe as fotos de uma vez, que se organizam pela data, escolhe o modelo, a paleta (minimalista, old money ou viva), o fundo, a tipografia (inclusive caligráfica), a moldura (inclusive arredondada e em arco) e a frase final, divide o ano por bimestres ou por meses, adiciona fotos e grava um vídeo 1080×1920 no próprio navegador, com trilhas originais por paleta ou música própria, e 4 ou 6 fotos por período. Visual editorial creme, espresso e terracota, parecido com um year recap maker.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
@@ -247,14 +247,16 @@ const SITE_LABEL='';const CTA={url:'',text:'Quer saber do próximo lançamento d
 
 /* geometry per template */
 const W=1080,H=1920;
+let KY=1;
 const ALB6=[[90,340,-.06],[570,310,.05],[110,820,.045],[555,860,-.05],[80,1310,-.035],[570,1340,.06]].map(([x,y,r])=>({x,y,w:420,h:440,r}));
 const ROT12=[-.05,.04,-.03,.06,-.04,.03,.05,-.06,.02,-.03,.05,-.04];
 const ALB12=ROT12.map((r,p)=>{const c=p%3,w=p%2?14:-10;return{x:62+c*330+r*160,y:330+Math.floor(p/3)*352+w,w:290,h:310,r}});
-const gridCell=p=>{if(nP()===6){const CW=(W-160-60)/2,c=p%2,r=Math.floor(p/2);return{x:80+c*(CW+60),y:340+r*(38+400+56)+38,w:CW,h:400,r:0}}
-  const CW=(W-140-72)/3,c=p%3,r=Math.floor(p/3);return{x:70+c*(CW+36),y:330+r*(32+280+30)+32,w:CW,h:280,r:0}};
-const orbit=(p,t)=>{const n=nP(),a=2*Math.PI*p/n+t*.5,z=Math.cos(a),s=.55+.45*(z+1)/2,bw=n===6?250:185,bh=bw*1.25,rx=n===6?360:385,ry=n===6?300:320,cx=540+rx*Math.sin(a),cy=985+ry*z,w=bw*s,h=bh*s;return{x:cx-w/2,y:cy-h/2,w,h,r:0,z,s}};
-const cellOf=(tk,p,t)=>tk==='album'?(nP()===6?ALB6[p]:ALB12[p]):tk==='filme'?orbit(p,t):gridCell(p);
-const bigOf=(tk,img,k)=>{if(tk==='filme')return{x:0,y:0,w:W,h:H,r:0};const a=Math.min(1.35,Math.max(.75,img.h/img.w)),bw=tk==='album'?720:780,bh=bw*a;return{x:(W-bw)/2,y:1010-bh/2,w:bw,h:bh,r:tk==='album'?(k%2?.035:-.03):0}};
+const gridCell=p=>{if(nP()===6){const CW=(W-160-60)/2,c=p%2,r=Math.floor(p/2);return{x:80+c*(CW+60),y:340*KY+r*(38+436*KY)+38,w:CW,h:380*KY,r:0}}
+  const CW=(W-140-72)/3,c=p%3,r=Math.floor(p/3);return{x:70+c*(CW+36),y:330*KY+r*(32+310*KY)+32,w:CW,h:280*KY,r:0}};
+const orbit=(p,t)=>{const n=nP(),a=2*Math.PI*p/n+t*.5,z=Math.cos(a),s=.55+.45*(z+1)/2,bw=(n===6?250:185)*Math.sqrt(KY),bh=bw*1.25,rx=n===6?360:385,ry=(n===6?300:320)*KY,cx=540+rx*Math.sin(a),cy=985*KY+ry*z,w=bw*s,h=bh*s;return{x:cx-w/2,y:cy-h/2,w,h,r:0,z,s}};
+const albCell=p=>{const c=nP()===6?ALB6[p]:ALB12[p];return KY===1?c:{x:c.x,y:c.y*KY,w:c.w,h:c.h*KY,r:c.r}};
+const cellOf=(tk,p,t)=>tk==='album'?albCell(p):tk==='filme'?orbit(p,t):gridCell(p);
+const bigOf=(tk,img,k)=>{if(tk==='filme')return{x:0,y:0,w:W,h:H*KY,r:0};const a=Math.min(1.35,Math.max(.75,img.h/img.w)),bw=tk==='album'?720:780,bh=Math.min(bw*a,H*KY*.74);return{x:(W-bw)/2,y:1010*KY-bh/2,w:bw,h:bh,r:tk==='album'?(k%2?.035:-.03):0}};
 const samples=p=>Array.from({length:LIM()},(_,j)=>({sample:SMP()[(p+j*3)%SMP().length],w:4,h:5}));
 let items=[],lastIdx=[];
 const build=()=>{items=[];lastIdx=[];per().forEach((_,p)=>{const l=PH()[p].length?PH()[p]:samples(p);l.forEach((img,j)=>items.push({p,img,last:j===l.length-1}));lastIdx[p]=items.length-1})};
@@ -279,7 +281,7 @@ function photo(x,img,r,o){
 /* Janela: each photo becomes a framed window inside the next one, and the camera pulls back */
 const JSZ={p:.16,m:.2,g:.26},jS=()=>JSZ[S.jsz]||.2;
 const RAT={'916':1920,'45':1350,'34':1440};
-const jH=()=>S.tpl==='janela'?(RAT[S.ratio]||1920):1920;
+const jH=()=>RAT[S.ratio]||1920;
 const JAUTO=[8,0,2,6],JBACK=1.4,jLoop=()=>S.tpl==='janela'&&S.jloop==='sim';
 const spotOf=(k,imgs)=>{const o=imgs[k+1];return o&&o.pos!=null?o.pos:JAUTO[k%4]};
 const spotRect=(sp,s,hh)=>{const w=W*s,h=hh*s,m=Math.round(W*.042),c=sp%3,r=Math.floor(sp/3);return{x:c===0?m:c===1?(W-w)/2:W-m-w,y:r===0?m:r===1?(hh-h)/2:hh-m-h,w,h}};
@@ -313,13 +315,14 @@ function postFX(x,hh){if(S.fin!=='filme')return;x.save();
   x.globalCompositeOperation='overlay';x.globalAlpha=.13;const pt=x.createPattern(grainCv,'repeat');x.translate(-Math.random()*256,-Math.random()*256);x.fillStyle=pt;x.fillRect(0,0,W+256,hh+256);x.restore()}
 function drawScene(x,t,tk,hh){
   if(tk==='janela')return drawJanela(x,t,hh);
+  hh=hh||H;KY=hh/H;
   const L=S.len,N=items.length,d=L/N,n=nP(),B=BGL().find(b=>b.k===S.bg)||BGL()[0],F=FONTS.find(f=>f.k===S.font)||FONTS[0];
-  x.save();x.textBaseline='alphabetic';x.fillStyle=B.bg;x.fillRect(0,0,W,H);
+  x.save();x.textBaseline='alphabetic';x.fillStyle=B.bg;x.fillRect(0,0,W,hh);
   const corners=c=>{x.fillStyle=c;x.font=F.b(30);x.textAlign='left';x.fillText(S.tl||'',80,120);x.textAlign='right';x.fillText(S.tr||'',W-80,120)};
   corners(B.ink);x.fillStyle=B.ink;x.textAlign='center';
-  if(tk==='grade'){x.font=F.d(104);x.fillText(S.yr||'',W/2,262);
+  if(tk==='grade'){x.font=F.d(Math.round(104*Math.max(KY,.8)));x.fillText(S.yr||'',W/2,262*KY+(1-KY)*40);
     per().forEach((_,p)=>{const r=gridCell(p);x.textAlign='left';x.fillStyle=B.mut;x.font=F.b(n===6?26:22);x.fillText(lab(p),r.x,r.y-(n===6?14:10));x.strokeStyle=B.mut;x.globalAlpha=.28;x.lineWidth=1.5;x.strokeRect(r.x+.75,r.y+.75,r.w-1.5,r.h-1.5);x.globalAlpha=1})}
-  else if(tk==='album'){x.font=F.d(110);x.fillText(S.yr||'',W/2,255)}
+  else if(tk==='album'){x.font=F.d(Math.round(110*Math.max(KY,.8)));x.fillText(S.yr||'',W/2,255*KY+(1-KY)*40)}
   const fr=tk==='filme'?'nenhuma':S.frame,sh=tk!=='filme',done=[],settling=[];
   per().forEach((_,p)=>{const k=lastIdx[p],s=k*d;if(t<s)return;const it=items[k],u=Math.min(1,(t-s)/.45),r=lerp(bigOf(tk,it.img,k),cellOf(tk,p,t),ease(u));
     const o={frame:u>=1?S.frame:fr,shadow:tk==='album'||(u>=1?S.frame==='polaroid'||tk==='filme':sh),label:tk==='album'?lab(p):'',under:tk==='album',B,F,dim:tk==='filme'&&u>=1?(1-r.s)*1.25:0};
@@ -327,19 +330,19 @@ function drawScene(x,t,tk,hh){
   if(tk==='filme'){
     const back=done.filter(a=>a[1].z<0).sort((a,b)=>a[1].z-b[1].z),front=done.filter(a=>a[1].z>=0).sort((a,b)=>a[1].z-b[1].z);
     back.forEach(([it,r,o])=>photo(x,it.img,r,o));
-    x.fillStyle=B.ink;x.textAlign='center';x.font=F.d(210);x.fillText(S.yr||'',W/2,1040);x.font=F.b(30);x.fillStyle=B.mut;x.fillText('em '+DIV[S.div].word,W/2,1100);
+    x.fillStyle=B.ink;x.textAlign='center';x.font=F.d(Math.round(210*Math.max(KY,.8)));x.fillText(S.yr||'',W/2,1040*KY);x.font=F.b(30);x.fillStyle=B.mut;x.fillText('em '+DIV[S.div].word,W/2,1040*KY+60);
     front.forEach(([it,r,o])=>photo(x,it.img,r,o));
     
   } else done.forEach(([it,r,o])=>photo(x,it.img,r,o));
   settling.forEach(([it,r,o])=>photo(x,it.img,r,o));
   if(t<L){const k=Math.min(N-1,Math.floor(t/d)),it=items[k];
     if(!it.last){const r=bigOf(tk,it.img,k),lb=lab(it.p);photo(x,it.img,r,{frame:fr,shadow:sh,label:lb,B,F});
-      if(tk==='filme'){const g=x.createLinearGradient(0,1150,0,1700);g.addColorStop(0,'rgba(20,10,4,0)');g.addColorStop(1,'rgba(20,10,4,.7)');x.fillStyle=g;x.fillRect(0,1150,W,H-1150);
+      if(tk==='filme'){const g0=1150*KY,g=x.createLinearGradient(0,g0,0,1700*KY);g.addColorStop(0,'rgba(20,10,4,0)');g.addColorStop(1,'rgba(20,10,4,.7)');x.fillStyle=g;x.fillRect(0,g0,W,hh-g0);
         x.fillStyle='rgba(20,10,4,.28)';x.fillRect(0,0,W,180);corners('#FAF3EA');
-        x.fillStyle='#FAF3EA';x.textAlign='left';x.font=F.b(30);x.fillText(DIV[S.div].unit+' '+(it.p+1)+' de '+n,80,1390);x.font=F.d(150);x.fillText(lb,80,1530,W-160)}
+        x.fillStyle='#FAF3EA';x.textAlign='left';x.font=F.b(30);x.fillText(DIV[S.div].unit+' '+(it.p+1)+' de '+n,80,1390*KY);x.font=F.d(Math.round(150*Math.max(KY,.8)));x.fillText(lb,80,1530*KY,W-160)}
       else if(fr!=='polaroid'){x.save();x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=18;x.fillStyle='#FAF3EA';x.textAlign='center';x.font=F.b(66);x.fillText(lb,W/2,r.y+r.h/2+22);x.restore()}}}
-  if(t>L&&SITE_LABEL){x.globalAlpha=Math.min(1,(t-L)/.6)*.8;x.fillStyle=B.mut;x.textAlign='center';x.font=F.b(26);x.fillText(SITE_LABEL,W/2,tk==='filme'?1600:1905-16);x.globalAlpha=1}
-  if(t>L&&S.cl&&!coverOn()){x.globalAlpha=Math.min(1,(t-L)/.6);x.fillStyle=B.ink;x.textAlign='center';x.font=F.d(46);const y=tk==='filme'?1520:1862;let ls=[S.cl];
+  if(t>L&&SITE_LABEL){x.globalAlpha=Math.min(1,(t-L)/.6)*.8;x.fillStyle=B.mut;x.textAlign='center';x.font=F.b(26);x.fillText(SITE_LABEL,W/2,tk==='filme'?1600*KY:hh-31);x.globalAlpha=1}
+  if(t>L&&S.cl&&!coverOn()){x.globalAlpha=Math.min(1,(t-L)/.6);x.fillStyle=B.ink;x.textAlign='center';x.font=F.d(46);const y=tk==='filme'?1520*KY:hh-58;let ls=[S.cl];
     if(x.measureText(S.cl).width>W-180){const w=S.cl.split(' ');let best=1,bd=1e9;for(let i=1;i<w.length;i++){const a=x.measureText(w.slice(0,i).join(' ')).width,b=x.measureText(w.slice(i).join(' ')).width,d=Math.max(a,b);if(d<bd){bd=d;best=i}}ls=[w.slice(0,best).join(' '),w.slice(best).join(' ')]}
     ls.forEach((l,i)=>x.fillText(l,W/2,y-(ls.length-1-i)*58,W-160));x.globalAlpha=1}
   x.restore();
@@ -389,7 +392,7 @@ let thPend=false;
 const thumbs=()=>{if(thPend)return;thPend=true;requestAnimationFrame(()=>{thPend=false;document.querySelectorAll('#tpls button').forEach(b=>{const x=b.querySelector('canvas').getContext('2d'),tk=b.dataset.t,keep=[S.bg,S.frame];if(tk!==S.tpl){const t=TPL.find(o=>o.k===tk);S.bg=roleBg(t.bg);S.frame=t.frame}x.setTransform(.25,0,0,.25,0,0);draw(x,S.len+Math.min(S.hold,.7),tk);[S.bg,S.frame]=keep})})};
 const chips=(id,list,key,inner,after)=>{const el=$(id);el.innerHTML=list.map(o=>`<button data-k="${o.k}" aria-pressed="${o.k===S[key]}">${inner(o)}</button>`).join('');
   el.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S[key]=b.dataset.k;sync();save();if(after)after();else{draw(ctx,cur,S.tpl);thumbs()}}};
-const ratUI=()=>{const jn=S.tpl==='janela';$('rats').querySelectorAll('button').forEach(b=>{b.disabled=!jn&&b.dataset.k!=='916';b.setAttribute('aria-pressed',(jn?S.ratio:'916')===b.dataset.k)});$('ratNote').textContent=jn?'':'Os formatos 4:5 e 3:4 funcionam no modelo Janela. Os outros modelos saem em 9:16.'};
+const ratUI=()=>{$('rats').querySelectorAll('button').forEach(b=>{b.disabled=false;b.setAttribute('aria-pressed',S.ratio===b.dataset.k)});$('ratNote').textContent=''};
 const sync=()=>{[['bgs','bg'],['fonts','font'],['frames','frame'],['divs','div'],['pals','pal'],['lims','lim'],['trks','trk'],['covs','cover'],['rats','ratio'],['jszs','jsz'],['jloops','jloop'],['fins','fin']].forEach(([id,k])=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S[k])));document.querySelectorAll('#tpls button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.tpl));if($('rats').children.length)ratUI()};
 const bgChips=()=>chips('bgs',BGL(),'bg',b=>`<span class="dot" style="background:${b.bg}"></span>${b.k}`);bgChips();
 chips('pals',PALK.map(k=>({k,...PALS[k]})),'pal',o=>`<span style="display:flex;gap:3px">${o.samples.slice(0,3).map(c=>`<span class="dot" style="background:${c}"></span>`).join('')}</span>${o.n}`,()=>{S.bg=roleBg(TPL.find(o=>o.k===S.tpl).bg);if(TRACKS[S.trk]){S.trk=S.pal;applyTrack()}bgChips();sync();save();render()});
