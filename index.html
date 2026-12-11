@@ -63,6 +63,7 @@ header.top{display:flex;justify-content:space-between;padding:14px 0;font-size:1
 #outVid{width:100%;max-width:340px;display:none;margin:14px auto 0;background:#000;border-radius:16px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .chips button{width:auto;min-height:44px;padding:0 16px;border-radius:999px;background:transparent;color:var(--ink);border:1px solid var(--rule);font-size:15px}
+.chips button:disabled{opacity:.4}
 .chips button[aria-pressed=true]{border-color:var(--ink);background:var(--btn);color:var(--btnInk)}
 .dot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(128,128,128,.4)}
 .fset{display:grid;gap:22px;margin-top:18px}
@@ -124,10 +125,10 @@ details.fine .fset{margin:0 0 22px}
   </section>
   <h2 class="step">1 · Modelo e paleta</h2>
   <div class="tpls" id="tpls"></div>
-  <div class="chips" id="pals" aria-label="Paleta" style="margin:-8px 0 12px"></div>
+  <div style="margin:-8px 0 16px"><span class="lbl">formato do vídeo</span><div class="chips" id="rats"></div><p class="note" id="ratNote" style="margin:6px 0 0"></p></div>
+  <div class="chips" id="pals" aria-label="Paleta" style="margin:0 0 12px"></div>
   <div class="limrow" style="margin:0 0 22px"><span class="lbl">acabamento</span><div class="chips" id="fins" style="margin:0"></div></div>
   <div id="jopts" class="fset" style="margin:-6px 0 26px" hidden>
-    <div><span class="lbl">formato do vídeo</span><div class="chips" id="rats"></div></div>
     <div><span class="lbl">tamanho da janela</span><div class="chips" id="jszs"></div></div>
     <div class="row2"><label><span class="lbl">texto à esquerda</span><input id="jl" type="text" maxlength="24" placeholder="vazio, sem texto"></label><label><span class="lbl">texto à direita</span><input id="jr" type="text" maxlength="24" placeholder="vazio, sem texto"></label></div>
     <div><span class="lbl">no fim do vídeo</span><div class="chips" id="jloops"></div></div>
@@ -370,7 +371,7 @@ function draw(x,t,tk){const main=x===ctx,hh=main?jH():H,T0=S.len+S.hold;
   if(!coverOn()||t<T0||!main){drawScene(x,tk==='janela'&&main?t:Math.min(t,T0),tk,hh);postFX(x,hh);return}
   const u=t-T0;drawCover(cctx,u);if(u<.5)drawScene(x,T0,tk,hh);x.save();x.globalAlpha=u<.5?ease(u/.5):1;coverBlit(x,hh);x.restore();postFX(x,hh)}
 function coverBlit(x,hh){if(hh>=H){x.drawImage(ccv,0,0);return}const sh=1420,y0=190,sc=Math.min(1,hh/sh),sh2=Math.min(sh,hh/sc),dw=W*sc,dh=sh2*sc;x.fillStyle=pal().bgs[1].bg;x.fillRect(0,0,W,hh);x.drawImage(ccv,0,900-sh2/2,W,sh2,(W-dw)/2,(hh-dh)/2,dw,dh)}
-function renderJpos(){const w=$('jposWrap');$('jopts').hidden=S.tpl!=='janela';const on=S.tpl==='janela'&&PH().some(a=>a.length);w.hidden=!on;if(!on)return;
+function renderJpos(){const w=$('jposWrap'),jn=S.tpl==='janela';$('jopts').hidden=!jn;ratUI();const on=S.tpl==='janela'&&PH().some(a=>a.length);w.hidden=!on;if(!on)return;
   const imgs=items.map(i=>i.img),st=S.len/Math.max(1,imgs.length-1);
   $('jpos').innerHTML=imgs.map((im,j)=>{if(j===0||im.sample||imgs[j-1].sample)return'';const c=im.pos,au=JAUTO[(j-1)%4];
     return `<div class="jrow"><img src="${im.thumb}" alt=""><div><b>foto ${j+1}</b><div class="note">a foto ${j} aparece ${c==null?'no automático':'onde você escolheu'}</div></div><div class="jgrid">${[0,1,2,3,4,5,6,7,8].map(sp=>`<button data-j="${j}" data-s="${sp}" class="${c===sp?'on':c==null&&sp===au?'auto':''}" aria-label="posição ${sp+1}"></button>`).join('')}</div></div>`}).join('');
@@ -388,7 +389,8 @@ let thPend=false;
 const thumbs=()=>{if(thPend)return;thPend=true;requestAnimationFrame(()=>{thPend=false;document.querySelectorAll('#tpls button').forEach(b=>{const x=b.querySelector('canvas').getContext('2d'),tk=b.dataset.t,keep=[S.bg,S.frame];if(tk!==S.tpl){const t=TPL.find(o=>o.k===tk);S.bg=roleBg(t.bg);S.frame=t.frame}x.setTransform(.25,0,0,.25,0,0);draw(x,S.len+Math.min(S.hold,.7),tk);[S.bg,S.frame]=keep})})};
 const chips=(id,list,key,inner,after)=>{const el=$(id);el.innerHTML=list.map(o=>`<button data-k="${o.k}" aria-pressed="${o.k===S[key]}">${inner(o)}</button>`).join('');
   el.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S[key]=b.dataset.k;sync();save();if(after)after();else{draw(ctx,cur,S.tpl);thumbs()}}};
-const sync=()=>{[['bgs','bg'],['fonts','font'],['frames','frame'],['divs','div'],['pals','pal'],['lims','lim'],['trks','trk'],['covs','cover'],['rats','ratio'],['jszs','jsz'],['jloops','jloop'],['fins','fin']].forEach(([id,k])=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S[k])));document.querySelectorAll('#tpls button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.tpl))};
+const ratUI=()=>{const jn=S.tpl==='janela';$('rats').querySelectorAll('button').forEach(b=>{b.disabled=!jn&&b.dataset.k!=='916';b.setAttribute('aria-pressed',(jn?S.ratio:'916')===b.dataset.k)});$('ratNote').textContent=jn?'':'Os formatos 4:5 e 3:4 funcionam no modelo Janela. Os outros modelos saem em 9:16.'};
+const sync=()=>{[['bgs','bg'],['fonts','font'],['frames','frame'],['divs','div'],['pals','pal'],['lims','lim'],['trks','trk'],['covs','cover'],['rats','ratio'],['jszs','jsz'],['jloops','jloop'],['fins','fin']].forEach(([id,k])=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S[k])));document.querySelectorAll('#tpls button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.tpl));if($('rats').children.length)ratUI()};
 const bgChips=()=>chips('bgs',BGL(),'bg',b=>`<span class="dot" style="background:${b.bg}"></span>${b.k}`);bgChips();
 chips('pals',PALK.map(k=>({k,...PALS[k]})),'pal',o=>`<span style="display:flex;gap:3px">${o.samples.slice(0,3).map(c=>`<span class="dot" style="background:${c}"></span>`).join('')}</span>${o.n}`,()=>{S.bg=roleBg(TPL.find(o=>o.k===S.tpl).bg);if(TRACKS[S.trk]){S.trk=S.pal;applyTrack()}bgChips();sync();save();render()});
 chips('fonts',FONTS,'font',f=>`<span style="font:${f.css}">${f.n}</span>`);
