@@ -7,3 +7,5 @@ Nada sai do seu aparelho: as fotos são lidas localmente e o vídeo é gravado n
 Acesse: https://fabrisia-clari.github.io/retrospectiva/
 
 Feito por @fabrisia.garcia · CLARI
+
+Dados do mapa: Natural Earth (domínio público) via world-atlas; cidades: GeoNames (CC BY 4.0) via all-the-cities.
