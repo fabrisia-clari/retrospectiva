@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://fabrisia-clari.github.io/retrospectiva/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="Gerador de vídeo de retrospectiva do ano no formato 9:16 com quatro modelos: grade, álbum, filme, em que no fim as fotos orbitam o ano, e janela, em que cada foto se abre dentro da seguinte, em qualquer modelo no formato 9:16, 4:5 ou 3:4, posição escolhida por foto, acabamento de filme e loop. A pessoa escolhe as fotos de uma vez, que se organizam pela data, escolhe o modelo, a paleta (minimalista, old money ou viva), o fundo, a tipografia (inclusive caligráfica), a moldura (inclusive arredondada e em arco) e a frase final, divide o ano por bimestres ou por meses, adiciona fotos e grava um vídeo 1080×1920 no próprio navegador, com trilhas originais por paleta ou música própria, e 4 ou 6 fotos por período. Visual editorial creme, espresso e terracota, parecido com um year recap maker.">
+<meta name="claude:search" content="Gerador de vídeo de retrospectiva do ano no formato 9:16 com cinco modelos: grade, álbum, filme, quadro de intenções para o próximo ano, em que no fim as fotos orbitam o ano, e janela, em que cada foto se abre dentro da seguinte, em qualquer modelo no formato 9:16, 4:5 ou 3:4, posição escolhida por foto, acabamento de filme e loop. A pessoa escolhe as fotos de uma vez, que se organizam pela data, escolhe o modelo, a paleta (minimalista, old money ou viva), o fundo, a tipografia (inclusive caligráfica), a moldura (inclusive arredondada e em arco) e a frase final, divide o ano por bimestres ou por meses, adiciona fotos e grava um vídeo 1080×1920 no próprio navegador, com trilhas originais por paleta ou música própria, e 4 ou 6 fotos por período. Visual editorial creme, espresso e terracota, parecido com um year recap maker.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
@@ -46,7 +46,8 @@ header.top{display:flex;justify-content:space-between;padding:14px 0;font-size:1
 .hero h1{font-size:clamp(36px,9vw,48px);margin:18px 0 14px}
 .hero h1 em{font-style:italic}
 .hero p{margin:0 0 22px}
-.tpls{align-items:start;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 26px}
+.tpls{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px -20px 26px;padding:0 20px 6px}
+.tpls button{flex:0 0 118px;scroll-snap-align:start}
 @media(max-width:480px){.tpls small{display:none}.tpls b{font-size:18px}}
 .tpls button{display:block;background:transparent;color:var(--ink);padding:0;text-align:left;min-height:0;border-radius:0}
 .tpls canvas{display:block;width:100%;aspect-ratio:9/16;border:2px solid transparent;outline:1px solid var(--rule);border-radius:16px}
@@ -135,6 +136,21 @@ details.fine .fset{margin:0 0 22px}
   </div>
   <div class="stage"><canvas id="cv" width="1080" height="1920" aria-label="Prévia do vídeo"></canvas></div>
   <div class="scrub"><button class="link" id="playBtn">play</button><input id="scr" type="range" min="0" max="10" step="0.01" value="0" aria-label="Posição na prévia"><span id="tLbl">0,0 / 10,0 s</span></div>
+  <div id="secBoard" hidden>
+  <hr>
+  <h2 class="step">2 · Seu quadro</h2>
+  <p class="note" style="margin:8px 0 0">Fotos do que você quer para o próximo ano: lugares, gestos, cores, pessoas. Até 9.</p>
+  <label class="btn add big">escolher as fotos do quadro<input type="file" accept="image/*" multiple id="boardIn" aria-label="Escolher as fotos do quadro"></label>
+  <p class="note" id="boardMsg">Toque numa miniatura para tirar a foto do quadro.</p>
+  <div class="strip" id="boardStrip"></div>
+  <div class="fset">
+    <div class="row2"><label><span class="lbl">palavra do ano</span><input id="word" type="text" maxlength="18" placeholder="presença"></label><label><span class="lbl">ano que você escolhe</span><input id="ny" type="text" inputmode="numeric"></label></div>
+    <label><span class="lbl">intenção 1</span><input id="int0" type="text" maxlength="40"></label>
+    <label><span class="lbl">intenção 2</span><input id="int1" type="text" maxlength="40"></label>
+    <label><span class="lbl">intenção 3</span><input id="int2" type="text" maxlength="40"></label>
+  </div>
+  </div>
+  <div id="secPeriods">
   <hr>
   <div class="sechead"><h2 class="step" id="photosHead">2 · Suas fotos</h2><span class="note" id="perStat"></span></div>
   <label class="btn add big">escolher as fotos do ano<input type="file" accept="image/*" multiple id="bulkIn" aria-label="Escolher as fotos do ano"></label>
@@ -145,11 +161,14 @@ details.fine .fset{margin:0 0 22px}
   <p class="note" id="sampleNote">Os quadrados coloridos são amostras. Adicione fotos a um período para substituí-las.</p>
   <h3 id="perHead" class="note" style="font-weight:400;margin:18px 0 0">O ano em seis capítulos</h3>
   <div id="pers"></div>
+  </div>
+  <div id="secFrase">
   <hr>
   <h2 class="step">3 · A frase do seu ano</h2>
   <div class="fset"><div><label><span class="lbl">escolha uma ou escreva a sua; ela aparece no fim do vídeo</span><input id="cl" type="text" maxlength="80" placeholder="uma frase que represente o seu ano"></label><div class="chips" id="clp"></div></div></div>
+  </div>
   <hr>
-  <h2 class="step">4 · Trilha</h2>
+  <h2 class="step" id="stepTrilha">4 · Trilha</h2>
   <div class="mus" style="margin-top:12px">
     <div style="flex-basis:100%"><div class="chips" id="trks"></div></div>
     <label class="btn ghost">usar minha música<input id="musIn" type="file" accept="audio/*"></label>
@@ -157,8 +176,8 @@ details.fine .fset{margin:0 0 22px}
     <button class="link" id="musRm" style="display:none">remover</button>
   </div>
   <hr>
-  <h2 class="step">5 · Gerar o vídeo</h2>
-  <div class="fset" style="margin-top:14px">
+  <h2 class="step" id="stepGerar">5 · Gerar o vídeo</h2>
+  <div class="fset" style="margin-top:14px" id="secCapa">
     <div><span class="lbl">capa no fim do vídeo</span><div class="chips" id="covs"></div></div>
     <div id="capaPick"><span class="lbl">fotos da capa: até 3 períodos, o do meio fica em destaque</span><div class="chips" id="capas"></div></div>
   </div>
@@ -225,9 +244,10 @@ const TPL=[
  {k:'grade',n:'Grade',desc:'cada período assenta no seu quadro',bg:'dark',frame:'nenhuma'},
  {k:'album',n:'Álbum',desc:'fotos que caem no papel e viram colagem',bg:'light',frame:'polaroid'},
  {k:'filme',n:'Filme',desc:'tela cheia, e no fim as fotos orbitam o ano',bg:'dark',frame:'nenhuma'},
- {k:'janela',n:'Janela',desc:'cada foto se abre dentro da seguinte',bg:'dark',frame:'nenhuma'}];
+ {k:'janela',n:'Janela',desc:'cada foto se abre dentro da seguinte',bg:'dark',frame:'nenhuma'},
+ {k:'escolho',n:'Quadro',desc:'o ano que eu escolho: fotos, palavra e intenções',bg:'light',frame:'polaroid'}];
 const PHRASES=['Multifacetada não é dividida. É inteira.','Pra sempre grata por tudo que pude viver esse ano.','Um ano escolhido com critério.','Recusei o excesso. Guardei o essencial.','Cada foto, uma versão de mim.','Foi vivido, não apenas cumprido.','O que ficou, ficou inteiro.'];
-const S={handle:'',tl:'',tr:'clari studio',yr:String(new Date().getFullYear()),tpl:'grade',div:'bim',ratio:'916',jsz:'m',jloop:'nao',fin:'limpo',jl:null,jr:null,cover:'sim',ct:'Retrospectiva',capaB:null,capaM:null,lim:'4',trk:'clari',pal:'clari',bg:'espresso',font:'editorial',frame:'nenhuma',cl:PHRASES[0],len:9,hold:1.5,mst:0,labelsB:DIV.bim.items.map(p=>p.label),labelsM:DIV.mes.items.map(p=>p.label)};
+const S={handle:'',tl:'',tr:'clari studio',yr:String(new Date().getFullYear()),tpl:'grade',div:'bim',word:'',ny:'',ints:['menos, melhor','corpo forte, mente calma','escrever toda semana'],ratio:'916',jsz:'m',jloop:'nao',fin:'limpo',jl:null,jr:null,cover:'sim',ct:'Retrospectiva',capaB:null,capaM:null,lim:'4',trk:'clari',pal:'clari',bg:'espresso',font:'editorial',frame:'nenhuma',cl:PHRASES[0],len:9,hold:1.5,mst:0,labelsB:DIV.bim.items.map(p=>p.label),labelsM:DIV.mes.items.map(p=>p.label)};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');if(o.labels&&!o.labelsB)o.labelsB=o.labels;delete o.labels;Object.assign(S,o)}catch(e){}
 if(!DIV[S.div])S.div='bim';if(!PALS[S.pal])S.pal='clari';if(!['4','6'].includes(String(S.lim)))S.lim='4';S.lim=String(S.lim);if(S.trk==='own')S.trk=S.pal;
 const LIM=()=>+S.lim;
@@ -313,8 +333,34 @@ function postFX(x,hh){if(S.fin!=='filme')return;x.save();
   x.globalCompositeOperation='soft-light';x.fillStyle='rgba(255,170,105,.32)';x.fillRect(0,0,W,hh);
   x.globalCompositeOperation='source-over';const g=x.createRadialGradient(W/2,hh/2,hh*.28,W/2,hh/2,hh*.78);g.addColorStop(0,'rgba(20,10,4,0)');g.addColorStop(1,'rgba(20,10,4,.36)');x.fillStyle=g;x.fillRect(0,0,W,hh);
   x.globalCompositeOperation='overlay';x.globalAlpha=.13;const pt=x.createPattern(grainCv,'repeat');x.translate(-Math.random()*256,-Math.random()*256);x.fillStyle=pt;x.fillRect(0,0,W+256,hh+256);x.restore()}
+/* Quadro: o ano que eu escolho */
+const board=[];
+const BROT=[-.035,.03,-.02,.04,-.03,.025,-.04,.02,.035];
+const nextYear=()=>S.ny||String((parseInt(S.yr,10)||2026)+1);
+function drawEscolho(x,t,hh){
+  hh=hh||H;KY=hh/H;const L=S.len,B=BGL().find(b=>b.k===S.bg)||BGL()[0],F=FONTS.find(f=>f.k===S.font)||FONTS[0],cl=v=>Math.max(0,Math.min(1,v));
+  x.save();x.textBaseline='alphabetic';x.fillStyle=B.bg;x.fillRect(0,0,W,hh);
+  x.fillStyle=B.ink;x.font=F.b(30);x.textAlign='left';x.fillText(S.tl||'',80,120);x.textAlign='right';x.fillText(S.tr||'',W-80,120);
+  const a0=cl(t/.6);x.globalAlpha=a0;x.textAlign='center';x.fillStyle=B.mut;x.font=F.b(30);if('letterSpacing' in x)x.letterSpacing='4px';x.fillText('o ano que eu escolho',W/2,215*KY+(1-KY)*30);if('letterSpacing' in x)x.letterSpacing='0px';
+  x.fillStyle=B.ink;x.font=F.d(Math.round(170*Math.max(KY,.8)));x.fillText(nextYear(),W/2,370*KY+(1-KY)*20);x.globalAlpha=1;
+  const list=board.length?board:Array.from({length:6},(_,i)=>({sample:SMP()[i%SMP().length],w:4,h:5})),n=Math.min(9,list.length);
+  const cols=n<=4?2:3,rows=Math.ceil(n/cols),top=420*KY,bot=1300*KY,gap=26,cw=(940-(cols-1)*gap)/cols,ch=(bot-top-(rows-1)*gap)/rows,tEnd=Math.max(1.2,.55*L),dt=n>1?(tEnd-.7)/(n-1):0;
+  for(let i=0;i<n;i++){const c=i%cols,r=Math.floor(i/cols),inRow=Math.min(cols,n-r*cols),off=(cols-inRow)*(cw+gap)/2,u=cl((t-(.7+i*dt))/.45);if(u<=0)continue;
+    const e=ease(u),sc=1.14-.14*e,w=cw*.94*sc,h=ch*.94*sc,cx=70+off+c*(cw+gap)+cw/2,cy=top+r*(ch+gap)+ch/2;
+    x.globalAlpha=u;photo(x,list[i],{x:cx-w/2,y:cy-h/2,w,h,r:BROT[i%9]},{frame:S.frame,shadow:true,B,F});x.globalAlpha=1}
+  const wd=(S.word||'presença'),uw=cl((t-.6*L)/.6);
+  if(uw>0){const cy=(top+bot)/2,fs=Math.round(150*Math.max(KY,.85));x.save();x.font=F.d(fs);const tw=Math.min(W-120,x.measureText(wd).width);
+    x.translate(W/2,cy);x.rotate(-.03);const s2=.9+.1*ease(uw);x.scale(s2,s2);x.globalAlpha=uw;
+    x.shadowColor='rgba(20,10,4,.28)';x.shadowBlur=30;x.shadowOffsetY=10;x.fillStyle=B.bg;x.fillRect(-tw/2-46,-fs*.78,tw+92,fs*1.12);x.shadowColor='transparent';
+    x.fillStyle=SMP()[0]===B.bg?B.ink:SMP()[0];x.textAlign='center';x.fillText(wd,0,fs*.12,W-160);x.restore()}
+  const ints=(S.ints||[]).filter(v=>v&&v.trim()),t0=.68*L,per=(.27*L)/Math.max(1,ints.length);
+  x.fillStyle=B.ink;x.textAlign='center';x.font=F.b(36);
+  ints.forEach((ln,i)=>{const u=cl((t-(t0+i*per))/(per*.85));if(u<=0)return;const full='— '+ln,k=Math.ceil(full.length*u);x.fillText(full.slice(0,k)+(u<1?'|':''),W/2,1395*KY+i*58,W-160)});
+  x.restore();
+}
 function drawScene(x,t,tk,hh){
   if(tk==='janela')return drawJanela(x,t,hh);
+  if(tk==='escolho')return drawEscolho(x,t,hh);
   hh=hh||H;KY=hh/H;
   const L=S.len,N=items.length,d=L/N,n=nP(),B=BGL().find(b=>b.k===S.bg)||BGL()[0],F=FONTS.find(f=>f.k===S.font)||FONTS[0];
   x.save();x.textBaseline='alphabetic';x.fillStyle=B.bg;x.fillRect(0,0,W,hh);
@@ -348,7 +394,7 @@ function drawScene(x,t,tk,hh){
   x.restore();
 }
 /* end cover */
-const COVER=2.6,coverOn=()=>S.cover!=='nao'&&!jLoop();
+const COVER=2.6,coverOn=()=>S.cover!=='nao'&&!jLoop()&&S.tpl!=='escolho';
 const capaKey=()=>S.div==='mes'?'capaM':'capaB';
 function capaSel(){const all=per().map((_,p)=>p),av=all.filter(p=>PH()[p].length),pool=av.length?av:all;
   let c=(S[capaKey()]||[]).filter(p=>pool.includes(p));
@@ -406,13 +452,24 @@ chips('jloops',[{k:'nao',n:'termina na última foto'},{k:'sim',n:'volta à prime
 {const [l,r]=jTexts();$('jl').value=l;$('jr').value=r;$('jl').oninput=()=>{S.jl=$('jl').value;save();draw(ctx,cur,S.tpl);thumbs()};$('jr').oninput=()=>{S.jr=$('jr').value;save();draw(ctx,cur,S.tpl);thumbs()}}
 chips('covs',[{k:'sim',n:'com capa'},{k:'nao',n:'sem capa'}],'cover',o=>o.n,()=>{stopPlay();render();setT(total())});
 chips('lims',[{k:'4',n:'até 4 fotos'},{k:'6',n:'até 6 fotos'}],'lim',o=>o.n,()=>{stopPlay();Object.values(store).forEach(st=>st.ph.forEach((a,i)=>{if(a.length>LIM()){st.ph[i]=a.slice(0,LIM()-1).concat(a[a.length-1]);st.sel[i]=-1}}));render()});
-$('tpls').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const t=TPL.find(x=>x.k===b.dataset.t);S.tpl=t.k;S.bg=roleBg(t.bg);S.frame=t.frame;sync();save();thumbs();stopPlay();renderJpos();renderCapas();$('scr').max=total();setT(0);$('playBtn').click()};
+$('tpls').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const t=TPL.find(x=>x.k===b.dataset.t);S.tpl=t.k;S.bg=roleBg(t.bg);S.frame=t.frame;sync();save();thumbs();stopPlay();renderJpos();renderCapas();renderMode();$('scr').max=total();setT(0);$('playBtn').click()};
 
 /* closing phrase */
 const clp=$('clp');clp.innerHTML=PHRASES.map((p,i)=>`<button data-i="${i}">${p}</button>`).join('')+'<button data-i="-2">escrever a minha</button><button data-i="-1">sem frase</button>';
 const syncCl=()=>clp.querySelectorAll('button').forEach(b=>{const i=+b.dataset.i;b.setAttribute('aria-pressed',i===-1?!S.cl:i===-2?!!S.cl&&!PHRASES.includes(S.cl):S.cl===PHRASES[i])});
 clp.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const i=+b.dataset.i;if(i===-2){if(PHRASES.includes(S.cl))S.cl='';$('cl').value=S.cl;$('cl').focus();syncCl();save();return}S.cl=i<0?'':PHRASES[i];$('cl').value=S.cl;syncCl();save();setT(total());thumbs()};
 
+/* mode: retrospectiva vs quadro */
+function renderMode(){const q=S.tpl==='escolho';$('secBoard').hidden=!q;$('secPeriods').hidden=q;$('secFrase').hidden=q;$('secCapa').hidden=q;$('coverBtn').hidden=q;$('coverMsg').hidden=q;
+  $('stepTrilha').textContent=(q?'3':'4')+' · Trilha';$('stepGerar').textContent=(q?'4':'5')+' · Gerar o vídeo';renderBoard()}
+function renderBoard(){$('boardStrip').innerHTML=board.map((b,i)=>`<button data-i="${i}" style="background-image:url(${b.thumb})" aria-label="Tirar a foto ${i+1} do quadro"></button>`).join('');
+  $('boardStrip').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;board.splice(+b.dataset.i,1);renderBoard();thumbs();setT(Math.min(cur,total()))}}
+$('boardIn').onchange=async e=>{const fs=[...e.target.files].slice(0,Math.max(0,9-board.length));e.target.value='';let i=0;for(const f of fs){i++;$('boardMsg').textContent=`adicionando ${i} de ${fs.length}…`;try{board.push(await decode(f))}catch(_){}}
+  $('boardMsg').textContent=board.length>=9?'O quadro está completo, com 9 fotos. Toque numa miniatura para trocar.':'Toque numa miniatura para tirar a foto do quadro.';renderBoard();thumbs();setT(total())};
+$('word').value=S.word||'';$('ny').value=nextYear();['int0','int1','int2'].forEach((id,i)=>{$(id).value=(S.ints||[])[i]||''});
+$('word').oninput=()=>{S.word=$('word').value.trim();save();setT(Math.max(cur,S.len));thumbs()};
+$('ny').oninput=()=>{S.ny=$('ny').value.trim();save();draw(ctx,cur,S.tpl);thumbs()};
+['int0','int1','int2'].forEach((id,i)=>{$(id).oninput=()=>{S.ints=S.ints||[];S.ints[i]=$(id).value;save();setT(total());thumbs()}});
 /* playback */
 const total=()=>S.len+S.hold+(coverOn()?COVER:0)+(jLoop()?JBACK:0);
 const sizeCanvas=()=>{const hh=jH();if(cv.height!==hh)cv.height=hh;cv.style.aspectRatio='1080/'+hh};let playing=false,raf=0,cur=0;
@@ -474,7 +531,7 @@ async function bulkAdd(files){
   $('bulkMsg').textContent=`${tot} ${tot===1?'foto organizada':'fotos organizadas'} pela data.`+(nod.length?` ${nod.length} sem data foram para os períodos com espaço.`:'')+(out?` ${out} ${out===1?'ficou':'ficaram'} de fora: o limite é ${lim} por período.`:'')+(empty?` ${empty} ${empty===1?'período ainda está':'períodos ainda estão'} com amostras.`:'');
 }
 $('bulkIn').onchange=e=>{const f=[...e.target.files];e.target.value='';if(f.length)bulkAdd(f)};
-function render(){renderPers();renderCapas();renderJpos();$('scr').max=total();setT(Math.min(cur,total()));thumbs()}
+function render(){renderPers();renderCapas();renderJpos();renderMode();$('scr').max=total();setT(Math.min(cur,total()));thumbs()}
 
 /* settings */
 [['tl','tl'],['tr','tr'],['yr','yr'],['cl','cl'],['ct','ct']].forEach(([id,k])=>{$(id).value=S[k];$(id).oninput=()=>{S[k]=$(id).value;save();if(k==='cl'){syncCl();if(cur<S.len)setT(total())}draw(ctx,cur,S.tpl);thumbs()}});
@@ -503,7 +560,7 @@ if(window.claude&&claude.use)claude.use('downloads').then(d=>{downloads=d}).catc
 const pickMime=()=>['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||'';
 const lock=on=>{['makeBtn','playBtn','scr','saveBtn'].forEach(id=>$(id).disabled=on);document.querySelectorAll('.wrap input,.chips button,.tpls button,.acts button,.strip button').forEach(el=>el.disabled=on)};
 $('makeBtn').onclick=async()=>{
-  stopPlay();if(!PH().some(a=>a.length)){$('status').textContent='Escolha as suas fotos primeiro, no passo 2.';$('photosHead').scrollIntoView({behavior:'smooth'});return}if(!window.MediaRecorder||!cv.captureStream){$('status').textContent='Este navegador não grava vídeo a partir da página. Abra no Safari ou no Chrome atualizado.';return}
+  stopPlay();if(S.tpl==='escolho'?!board.length:!PH().some(a=>a.length)){$('status').textContent='Escolha as suas fotos primeiro, no passo 2.';$('photosHead').scrollIntoView({behavior:'smooth'});return}if(!window.MediaRecorder||!cv.captureStream){$('status').textContent='Este navegador não grava vídeo a partir da página. Abra no Safari ou no Chrome atualizado.';return}
   await document.fonts.ready;
   const hasMusic=!!audio.src;if(hasMusic){audioGraph();if(actx&&actx.state==='suspended')await actx.resume()}
   const stream=cv.captureStream(30);if(hasMusic&&dest)dest.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr));
