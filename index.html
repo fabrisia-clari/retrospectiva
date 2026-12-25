@@ -162,7 +162,7 @@ details.fine .fset{margin:0 0 22px}
   <div id="secNatal" hidden>
   <hr>
   <h2 class="step">2 · Fotos do Natal</h2>
-  <p class="note" style="margin:8px 0 0">De 1 a 9 fotos: a mesa, os abraços, a árvore, quem estava. A primeira fica no topo da árvore.</p>
+  <p class="note" style="margin:8px 0 0">De 1 a 10 fotos: a mesa, os abraços, a árvore, quem estava. A primeira fica na ponta, logo abaixo da estrela.</p>
   <label class="btn add big">escolher as fotos do Natal<input type="file" accept="image/*" multiple id="natalIn" aria-label="Escolher as fotos do Natal"></label>
   <p class="note" id="natalMsg"></p>
   <div class="strip" id="natalStrip"></div>
@@ -478,16 +478,16 @@ function drawEscolho(x,t,hh){
 }
 /* Especial de Natal: each photo settles into a tree, then the star and the lights come on */
 const natalPh=[],NAT=1.6;
-const NROWS=[[1],[1],[1,1],[1,2],[1,3],[2,3],[1,2,3],[1,2,4],[1,3,4],[2,3,4]];
+const NROWS=[[1],[1],[1,1],[1,2],[1,3],[1,2,2],[1,2,3],[1,2,4],[1,3,4],[1,2,3,3],[1,2,3,4]];
 const NROT=[.02,-.045,.04,-.03,.035,-.04,.03,-.025,.045];
 const rnd=i=>{const v=Math.sin(i*127.1+11.7)*43758.5453;return v-Math.floor(v)};
 const glow=document.createElement('canvas');glow.width=glow.height=96;
 {const g=glow.getContext('2d'),r=g.createRadialGradient(48,48,0,48,48,48);r.addColorStop(0,'rgba(255,240,200,1)');r.addColorStop(.16,'rgba(255,214,130,.95)');r.addColorStop(.34,'rgba(240,180,80,.32)');r.addColorStop(1,'rgba(240,170,70,0)');g.fillStyle=r;g.fillRect(0,0,96,96)}
 const lum=c=>{const v=parseInt(c.slice(1),16);return((v>>16)*.3+((v>>8)&255)*.59+(v&255)*.11)/255};
 const fir={};
-function natalLayout(n,hh){const ky=hh/H,rows=NROWS[n],m=rows.length,yT=385*ky,yB=1305*ky,rh=Math.min((yB-yT)/m,n===1?700*ky:500*ky),y0=yT+((yB-yT)-rh*m)/2,mx=Math.max(...rows),h=rh-58*ky,w=Math.min(h*.86,(900-(mx-1)*28)/mx),cells=[],sw=[];
+function natalLayout(n,hh){const ky=hh/H,rows=NROWS[n],m=rows.length,tall=m>3,yT=(tall?345:385)*ky,yB=(tall?1375:1305)*ky,rh=Math.min((yB-yT)/m,n===1?700*ky:500*ky),y0=yT+((yB-yT)-rh*m)/2,mx=Math.max(...rows),h=rh-(tall?48:58)*ky,w=Math.min(h*(tall?.96:.86),(900-(mx-1)*28)/mx),cells=[],sw=[];
   rows.forEach((c,r)=>{const tw=c*w+(c-1)*28,cy=y0+r*rh+h/2;for(let i=0;i<c;i++)cells.push({x:540-tw/2+i*(w+28),y:cy-h/2,w,h,r:NROT[cells.length%9]*(mx>3?.7:1)});const hw=tw/2+46;sw.push({x0:540-hw,x1:540+hw,y:cy+h/2+2*ky,sag:36*ky})});
-  return{cells,sw,star:y0-62*ky,y0,yEnd:y0+rh*m}}
+  return{cells,sw,dy:tall?62*ky:0,star:y0-62*ky,y0,yEnd:y0+rh*m}}
 const swY=(s,u)=>s.y+Math.sin(Math.PI*u)*s.sag;
 const topSw=ky=>[{x0:-30,x1:372,y:-4,sag:52},{x0:348,x1:732,y:-4,sag:52},{x0:708,x1:1110,y:-4,sag:52}];
 function firLayer(n,hh,bg,pal3){const key=n+'|'+hh+'|'+bg;if(fir[key])return fir[key];const c=document.createElement('canvas');c.width=W;c.height=hh;const g=c.getContext('2d'),L=natalLayout(n,hh),dark=lum(bg)<.5,G=pal3||(dark?['#3F6B53','#5C8A6C','#7FA588']:['#2F5A45','#47765A','#6E9A7C']);let q=1;g.lineCap='round';
@@ -513,8 +513,8 @@ function drawNatal(x,t,hh){
   fly.forEach(([im,r,a])=>{x.globalAlpha=a;photo(x,im,r,{frame:S.frame,shadow:true,B,F});x.globalAlpha=1});
   snow(60,84);
   const script=S.font==='editorial'||S.font==='caligrafica',ts=Math.round((script?168:132)*Math.max(KY,.8)),u=cl((t-tF-.25)/.9);
-  if(u>0&&S.nt){x.save();x.beginPath();x.rect(0,1310*KY,W*ease(u)+20,hh);x.clip();x.textAlign='center';x.fillStyle=B.ink;x.font=script?`400 ${ts}px "Pinyon Script"`:F.d(ts);x.fillText(S.nt,W/2,1505*KY,W-120);x.restore()}
-  const v=cl((t-tF-.95)/.6);if(v>0){x.globalAlpha=v;x.textAlign='center';let y=1505*KY+(script?122:82)*Math.max(KY,.8);if(S.nm){x.fillStyle=B.ink;x.font=script?F.b(38):F.d(44);x.fillText(S.nm,W/2,y,W-140);y+=62*Math.max(KY,.85)}if(S.ns){x.fillStyle=B.acc;x.font=F.b(32);x.fillText(S.ns,W/2,y,W-140)}x.globalAlpha=1}
+  if(u>0&&S.nt){x.save();x.beginPath();x.rect(0,1310*KY+Y.dy,W*ease(u)+20,hh);x.clip();x.textAlign='center';x.fillStyle=B.ink;x.font=script?`400 ${ts}px "Pinyon Script"`:F.d(ts);x.fillText(S.nt,W/2,1505*KY+Y.dy,W-120);x.restore()}
+  const v=cl((t-tF-.95)/.6);if(v>0){x.globalAlpha=v;x.textAlign='center';let y=1505*KY+Y.dy+(script?122:82)*Math.max(KY,.8);if(S.nm){x.fillStyle=B.ink;x.font=script?F.b(38):F.d(44);x.fillText(S.nm,W/2,y,W-140);y+=62*Math.max(KY,.85)}if(S.ns){x.fillStyle=B.acc;x.font=F.b(32);x.fillText(S.ns,W/2,y,W-140)}x.globalAlpha=1}
   x.restore();
 }
 function drawScene(x,t,tk,hh){
@@ -638,10 +638,10 @@ function renderNatal(){const el=$('natalStrip'),n=natalPh.length;if(nSel>=n)nSel
   el.innerHTML=natalPh.map((b,i)=>`<button data-i="${i}" class="${i===nSel?'sel':''}" style="background-image:url(${b.thumb})" aria-label="Foto ${i+1} do Natal"></button>`).join('');
   $('natalMsg').innerHTML='';const m=$('natalMsg');
   if(nSel>=0){[['antes',-1],['depois',1],['tirar',0]].forEach(([tx,a])=>{const b=document.createElement('button');b.className='link';b.style.marginRight='14px';b.textContent=tx;b.onclick=()=>{if(!a){natalPh.splice(nSel,1);nSel=-1}else{const k=nSel+a;if(k<0||k>=n)return;[natalPh[nSel],natalPh[k]]=[natalPh[k],natalPh[nSel]];nSel=k}renderNatal();thumbs();setT(total())};m.append(b)})}
-  else m.textContent=n?(n>=9?'Árvore completa, com 9 fotos. ':n+(n===1?' foto. ':' fotos. '))+'Toque numa miniatura para mudar a ordem ou tirar.':'Enquanto não há fotos, a prévia mostra amostras.';
+  else m.textContent=n?(n>=10?'Árvore completa, com 10 fotos. ':n+(n===1?' foto. ':' fotos. '))+'Toque numa miniatura para mudar a ordem ou tirar.':'Enquanto não há fotos, a prévia mostra amostras.';
   el.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const i=+b.dataset.i;nSel=nSel===i?-1:i;renderNatal()}}
-$('natalIn').onchange=async e=>{const all=[...e.target.files],fs=all.slice(0,Math.max(0,9-natalPh.length));e.target.value='';let i=0;for(const f of fs){i++;$('natalMsg').textContent=`adicionando ${i} de ${fs.length}…`;try{natalPh.push(await decode(f))}catch(_){}}
-  nSel=-1;renderNatal();if(all.length>fs.length)$('natalMsg').textContent=`Usei ${fs.length} de ${all.length} fotos: a árvore leva até 9.`;thumbs();stopPlay();setT(total())};
+$('natalIn').onchange=async e=>{const all=[...e.target.files],fs=all.slice(0,Math.max(0,10-natalPh.length));e.target.value='';let i=0;for(const f of fs){i++;$('natalMsg').textContent=`adicionando ${i} de ${fs.length}…`;try{natalPh.push(await decode(f))}catch(_){}}
+  nSel=-1;renderNatal();if(all.length>fs.length)$('natalMsg').textContent=`Usei ${fs.length} de ${all.length} fotos: a árvore leva até 10.`;thumbs();stopPlay();setT(total())};
 const natChips=()=>{[['ntc','nt',NT],['nmc','nm',NM]].forEach(([id,k,l])=>{$(id).innerHTML=l.map((p,i)=>`<button data-i="${i}" aria-pressed="${S[k]===p}">${p}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S[k]=l[+b.dataset.i];$(k).value=S[k];save();natChips();stopPlay();setT(total());thumbs()}})};
 ['nt','nm','ns'].forEach(k=>{$(k).value=S[k]||'';$(k).oninput=()=>{S[k]=$(k).value;save();natChips();stopPlay();setT(total());thumbs()}});natChips();
 $('word').value=S.word||'';$('ny').value=nextYear();['int0','int1','int2'].forEach((id,i)=>{$(id).value=(S.ints||[])[i]||''});
