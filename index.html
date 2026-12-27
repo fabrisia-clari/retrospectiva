@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://fabrisia-clari.github.io/retrospectiva/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="Gerador de vídeo de retrospectiva do ano no formato 9:16 com oito modelos: calendário do mês em linho, com uma polaroid presa em cada dia e destaques em zoom com legenda, especial de Natal, em que as fotos montam uma árvore com luzes, neve e mensagem de Feliz Natal, grade, álbum, filme, mapa de viagens com aviãozinho, zoom ou tela cheia em cada foto e uma frase por cidade, quadro de intenções para o próximo ano, em que no fim as fotos orbitam o ano, e janela, em que cada foto se abre dentro da seguinte, em qualquer modelo no formato 9:16, 4:5 ou 3:4, posição escolhida por foto, acabamento de filme e loop. A pessoa escolhe as fotos de uma vez, que se organizam pela data, escolhe o modelo, a paleta (minimalista, old money, viva, Riviera ou Natal), o fundo, a tipografia (inclusive caligráfica), a moldura (inclusive arredondada e em arco) e a frase final, divide o ano por bimestres ou por meses, adiciona fotos e grava um vídeo 1080×1920 no próprio navegador, com trilhas originais por paleta ou música própria, e 2, 4 ou 6 fotos por período. Visual editorial creme, espresso e terracota, parecido com um year recap maker.">
+<meta name="claude:search" content="Gerador de vídeo de retrospectiva do ano no formato 9:16 com nove modelos: quadro de vitórias do ano em formato de bingo, com quadradinhos que acendem, foto opcional em cada um e linhas completas, calendário do mês em linho, com uma polaroid presa em cada dia e destaques em zoom com legenda, especial de Natal, em que as fotos montam uma árvore com luzes, neve e mensagem de Feliz Natal, grade, álbum, filme, mapa de viagens com aviãozinho, zoom ou tela cheia em cada foto e uma frase por cidade, quadro de intenções para o próximo ano, em que no fim as fotos orbitam o ano, e janela, em que cada foto se abre dentro da seguinte, em qualquer modelo no formato 9:16, 4:5 ou 3:4, posição escolhida por foto, acabamento de filme e loop. A pessoa escolhe as fotos de uma vez, que se organizam pela data, escolhe o modelo, a paleta (minimalista, old money, viva, Riviera ou Natal), o fundo, a tipografia (inclusive caligráfica), a moldura (inclusive arredondada e em arco) e a frase final, divide o ano por bimestres ou por meses, adiciona fotos e grava um vídeo 1080×1920 no próprio navegador, com trilhas originais por paleta ou música própria, e 2, 4 ou 6 fotos por período. Visual editorial creme, espresso e terracota, parecido com um year recap maker.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400&family=Jost:wght@300;400;500&family=Pinyon+Script&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
@@ -101,6 +101,13 @@ header.top{display:flex;justify-content:space-between;padding:14px 0;font-size:1
 .cgrid button.has{color:#fff;align-items:flex-end;justify-content:flex-start;padding:0 0 1px 5px;text-shadow:0 0 5px rgba(0,0,0,.9),0 1px 2px rgba(0,0,0,.8);outline:0}
 .cgrid button.on{border-color:var(--terra)}
 .cgrid button.hi::after{content:"";position:absolute;top:5px;right:5px;width:11px;height:11px;border-radius:50%;background:var(--terra);border:2px solid #FBF8F2}
+.wgrid{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:6px;margin:16px 0 0}
+.wgrid button{aspect-ratio:1;min-height:0;height:auto;padding:4px;border-radius:12px;border:1px solid var(--rule);background:transparent center/cover;color:var(--ink);font:400 12.5px/1.2 Jost,sans-serif;overflow:hidden;overflow-wrap:anywhere}
+.wgrid.g5 button{font-size:10.5px;padding:2px}
+.wgrid button.has{background-color:var(--btn);color:var(--btnInk);border-color:var(--btn)}
+.wgrid button.pic{color:#fff;text-shadow:0 0 6px #000,0 1px 3px #000}
+.wgrid button.on{outline:2px solid var(--terra);outline-offset:2px}
+#wcell{margin-top:14px}#wcell .btn{width:auto;padding:0 18px;margin:0;display:inline-flex}
 #cday{margin-top:12px}#cday .btn{width:auto;padding:0 18px;margin:0;display:inline-flex}
 .stopPh{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .pth{width:64px;height:64px;min-height:0;padding:0;border-radius:12px;background:var(--rule) center/cover;border:0;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--mut)}
@@ -179,6 +186,20 @@ details.fine .fset{margin:0 0 22px}
     <div><label><span class="lbl">título</span><input id="nt" type="text" maxlength="24" placeholder="Feliz Natal"></label><div class="chips" id="ntc"></div></div>
     <div><label><span class="lbl">mensagem</span><input id="nm" type="text" maxlength="60" placeholder="vazio, sem mensagem"></label><div class="chips" id="nmc"></div></div>
     <label><span class="lbl">assinatura</span><input id="ns" type="text" maxlength="40" placeholder="com carinho, sua família"></label>
+  </div>
+  </div>
+  <div id="secWin" hidden>
+  <hr>
+  <h2 class="step">2 · As suas vitórias</h2>
+  <p class="note" style="margin:8px 0 0">Toque no que você viveu este ano. A frase não é a sua? Toque nela e escreva outra embaixo.</p>
+  <div class="fset" style="margin:16px 0 0"><div><span class="lbl">tamanho do quadro</span><div class="chips" id="wns"></div></div></div>
+  <div class="wgrid" id="wgrid"></div>
+  <div id="wcell"></div>
+  <p class="note" id="winInfo"></p>
+  <div class="fset">
+    <div><span class="lbl">fundo</span><div class="acts" style="align-items:center"><label class="btn add" style="width:auto;padding:0 18px;margin:8px 0 0;display:inline-flex">usar uma foto minha<input type="file" accept="image/*" id="winBg" aria-label="Foto de fundo"></label><button class="link" id="winBgRm" hidden>voltar para a paleta</button></div><p class="note" id="winBgMsg" style="margin:6px 0 0">A foto vira um borrão de cor atrás do quadro.</p></div>
+    <label><span class="lbl">título</span><input id="wt" type="text" maxlength="22" placeholder="vitórias"></label>
+    <label><span class="lbl">frase no fim</span><input id="wf" type="text" maxlength="60" placeholder="vazio, sem frase"></label>
   </div>
   </div>
   <div id="secCal" hidden>
@@ -305,6 +326,7 @@ const FONTS=[
 const FRAMES=[{k:'nenhuma',n:'sem moldura'},{k:'fio',n:'fio'},{k:'polaroid',n:'polaroid'},{k:'suave',n:'arredondada'},{k:'arco',n:'arco'}];
 const TPL=[
  {k:'calendario',n:'Calendário',desc:'um mês inteiro, cada foto no seu dia',bg:'light',frame:'polaroid'},
+ {k:'vitorias',n:'Vitórias',desc:'o bingo do que você viveu no ano',bg:'dark',frame:'nenhuma'},
  {k:'grade',n:'Grade',desc:'cada período assenta no seu quadro',bg:'dark',frame:'nenhuma'},
  {k:'album',n:'Álbum',desc:'fotos que caem no papel e viram colagem',bg:'light',frame:'polaroid'},
  {k:'filme',n:'Filme',desc:'tela cheia, e no fim as fotos orbitam o ano',bg:'dark',frame:'nenhuma'},
@@ -313,7 +335,7 @@ const TPL=[
  {k:'escolho',n:'Quadro',desc:'o ano que eu escolho: fotos, palavra e intenções',bg:'light',frame:'polaroid'},
  {k:'natal',n:'Natal',desc:'especial: suas fotos montam a árvore',bg:'dark',frame:'polaroid'}];
 const PHRASES=['Multifacetada não é dividida. É inteira.','Pra sempre grata por tudo que pude viver esse ano.','Um ano escolhido com critério.','Recusei o excesso. Guardei o essencial.','Cada foto, uma versão de mim.','Foi vivido, não apenas cumprido.','O que ficou, ficou inteiro.'];
-const S={cm:new Date().getMonth(),cy:String(new Date().getFullYear()),cbg:'bege',mfoto:'zoom',mpace:'normal',mf:'',nt:'Feliz Natal',nm:'A mesa cheia, o coração inteiro.',ns:'',pp:'clari',ptrk:'clari',handle:'',tl:'',tr:'clari studio',yr:String(new Date().getFullYear()),tpl:'grade',div:'bim',stops:[],word:'',ny:'',ints:['menos, melhor','corpo forte, mente calma','escrever toda semana'],ratio:'916',jsz:'m',jloop:'nao',fin:'limpo',jl:null,jr:null,cover:'sim',ct:'Retrospectiva',capaB:null,capaM:null,lim:'4',trk:'clari',pal:'clari',bg:'espresso',font:'editorial',frame:'nenhuma',cl:PHRASES[0],len:9,hold:1.5,mst:0,labelsB:DIV.bim.items.map(p=>p.label),labelsM:DIV.mes.items.map(p=>p.label)};
+const S={wt:'vitórias',wf:'Nem todas couberam no quadro.',wn:'4',ws:[],wk:[],cm:new Date().getMonth(),cy:String(new Date().getFullYear()),cbg:'bege',mfoto:'zoom',mpace:'normal',mf:'',nt:'Feliz Natal',nm:'A mesa cheia, o coração inteiro.',ns:'',pp:'clari',ptrk:'clari',handle:'',tl:'',tr:'clari studio',yr:String(new Date().getFullYear()),tpl:'grade',div:'bim',stops:[],word:'',ny:'',ints:['menos, melhor','corpo forte, mente calma','escrever toda semana'],ratio:'916',jsz:'m',jloop:'nao',fin:'limpo',jl:null,jr:null,cover:'sim',ct:'Retrospectiva',capaB:null,capaM:null,lim:'4',trk:'clari',pal:'clari',bg:'espresso',font:'editorial',frame:'nenhuma',cl:PHRASES[0],len:9,hold:1.5,mst:0,labelsB:DIV.bim.items.map(p=>p.label),labelsM:DIV.mes.items.map(p=>p.label)};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');if(o.labels&&!o.labelsB)o.labelsB=o.labels;delete o.labels;Object.assign(S,o)}catch(e){}
 if(!DIV[S.div])S.div='bim';if(!PALS[S.pal])S.pal='clari';if(!['2','4','6'].includes(String(S.lim)))S.lim='4';S.lim=String(S.lim);if(S.trk==='own')S.trk=trkOf(S.pal);
 const LIM=()=>+S.lim;
@@ -428,7 +450,7 @@ const PACE={rapido:.8,normal:1.15,calmo:1.6};
 function mPlan(){const st=routeStops(),P=st.map(s=>merc(s.lat,s.lon)),n=st.length,pp=PACE[S.mpace]||1.15;let t=.9;
   const seg=st.map((s,i)=>{const k=Math.min(3,(s.ph||[]).length),a=t,ds=(k?(S.mfoto==='trio'?.6+k*.25+pp*1.1:k*pp+.5):1.3)+(s.f?.5:0),df=i<n-1?Math.min(1.35,.8+Math.hypot(P[i+1].x-P[i].x,P[i+1].y-P[i].y)/2500):0;t+=ds+df;return{a,ds,df}});
   return{st,P,n,pp,seg,L:t+1.5}}
-const mLen=()=>mPlan().L,lenOf=tk=>tk==='mapa'?mLen():tk==='calendario'?cLen():S.len;
+const mLen=()=>mPlan().L,lenOf=tk=>tk==='mapa'?mLen():tk==='calendario'?cLen():tk==='vitorias'?wLen():S.len;
 const wrap2=(x,tx,mw)=>{if(x.measureText(tx).width<=mw)return[tx];const w=tx.split(' ');let best=1,bd=1e9;for(let i=1;i<w.length;i++){const m=Math.max(x.measureText(w.slice(0,i).join(' ')).width,x.measureText(w.slice(i).join(' ')).width);if(m<bd){bd=m;best=i}}return w.length<2?[tx]:[w.slice(0,best).join(' '),w.slice(best).join(' ')]};
 const rgba=(h,a)=>{const v=parseInt(h.slice(1),16);return`rgba(${v>>16},${(v>>8)&255},${v&255},${a})`};
 function drawMapa(x,t,hh){
@@ -579,6 +601,54 @@ function drawNatal(x,t,hh){
   const v=cl((t-tF-.95)/.6);if(v>0){x.globalAlpha=v;x.textAlign='center';let y=1505*KY+Y.dy+(script?122:82)*Math.max(KY,.8);if(S.nm){x.fillStyle=B.ink;x.font=script?F.b(38):F.d(44);x.fillText(S.nm,W/2,y,W-140);y+=62*Math.max(KY,.85)}if(S.ns){x.fillStyle=B.acc;x.font=F.b(32);x.fillText(S.ns,W/2,y,W-140)}x.globalAlpha=1}
   x.restore();
 }
+/* Vitorias: a bingo of the year. Marked wins light up one by one, then the finished lines glow */
+const WINS=['disse não sem me explicar','uma viagem que mudou a rota','treinei mesmo sem vontade','um projeto que saiu do papel','pedi ajuda antes do limite','ri até doer com as amigas','falei para uma sala cheia','li um livro até o fim','uma conversa difícil, feita','jantar em família sem celular','comecei antes de estar pronta','um dia inteiro sem agenda','deleguei e não refiz','defendi uma ideia minha','aprendi uma ferramenta nova','uma foto em que me reconheci','dormi cedo numa sexta','um café que virou ideia','voltei a um sonho antigo','cheguei a tempo da peça da escola','recebi um elogio sem me diminuir','cozinhei sem receita','mudei de opinião','cuidei da minha saúde','terminei o que comecei'];
+const winPh={};let winBgIm=null,winVer=0,winC={};
+const winN=()=>S.wn==='5'?5:4,winTx=i=>S.ws&&S.ws[i]!=null?S.ws[i]:WINS[i];
+const winOwn=()=>(S.wk||[]).filter(i=>i<winN()**2).sort((a,b)=>a-b);
+const winMarks=()=>{const o=winOwn();if(o.length)return o;const n=winN(),r=[];for(let i=0;i<n;i++)r.push(i*n+i);for(let i=0;i<n-1;i++)r.push((n-1)*n+i);r.push(n===4?6:7);return r.sort((a,b)=>a-b)};
+const winLines=m=>{const n=winN(),k=new Set(m),L=[];for(let r=0;r<n;r++){L.push(Array.from({length:n},(_,i)=>r*n+i));L.push(Array.from({length:n},(_,i)=>i*n+r))}L.push(Array.from({length:n},(_,i)=>i*n+i));L.push(Array.from({length:n},(_,i)=>i*n+n-1-i));return L.filter(l=>l.every(i=>k.has(i)))};
+function wTimes(){const m=winMarks(),n=winN()**2,ln=winLines(m).length,t0=.9,dc=n===16?.055:.036,tm=t0+n*dc+.55,dm=Math.min(.55,6.5/Math.max(1,m.length)),tl=tm+m.length*dm+.35;return{t0,dc,tm,dm,tl,L:tl+Math.min(3,ln)*.45+.5}}
+const wLen=()=>wTimes().L;
+function winBack(hh,B){const k=[hh,B.bg,winVer].join('|');if(winC.k===k)return winC.c;let c=document.createElement('canvas');c.width=300;c.height=Math.round(300*hh/W);let g=c.getContext('2d');const w=c.width,h=c.height;
+  if(winBgIm)cover(g,winBgIm,{x:0,y:0,w,h});
+  else{g.fillStyle=B.bg;g.fillRect(0,0,w,h);const P=SMP();g.save();g.translate(w/2,h/2);g.rotate(-.32);for(let i=0;i<34;i++){g.globalAlpha=.16+rnd(i+3)*.3;g.fillStyle=i%5===0?'#FFF8EC':P[i%P.length];g.fillRect((rnd(i)-.5)*w*1.3-90,(rnd(i+.5)-.5)*h*1.5,70+rnd(i+.2)*220,8+rnd(i+.7)*34)}g.restore()}
+  const ang=-.32;for(const d of(winBgIm?[1.5,3,6,11]:[2,4,8,15,26])){const n=document.createElement('canvas');n.width=w;n.height=h;const q=n.getContext('2d');q.drawImage(c,0,0);for(const [j,z] of[[1,.5],[-1,.33]]){q.globalAlpha=z;q.drawImage(c,Math.cos(ang)*d*j,Math.sin(ang)*d*j)}q.globalAlpha=.3;q.drawImage(c,0,1.2);c=n}
+  winC={k,c};return c}
+function wrapN(x,tx,mw){const o=[];let l='';tx.split(/\s+/).forEach(w=>{const n=l?l+' '+w:w;if(x.measureText(n).width>mw&&l){o.push(l);l=w}else l=n});if(l)o.push(l);return o}
+const spark=(x,cx,cy,r,col,rot)=>{x.save();x.translate(cx,cy);x.rotate(rot||0);x.fillStyle=col;const st=(a,b,z)=>{x.save();x.translate(a,b);x.beginPath();for(let i=0;i<4;i++){const q=i*Math.PI/2-Math.PI/2,n=q+Math.PI/2;if(!i)x.moveTo(Math.cos(q)*z,Math.sin(q)*z);x.quadraticCurveTo(Math.cos(q+Math.PI/4)*z*.13,Math.sin(q+Math.PI/4)*z*.13,Math.cos(n)*z,Math.sin(n)*z)}x.closePath();x.fill();x.restore()};st(0,0,r);st(-r*.78,-r*.62,r*.36);st(r*.7,r*.74,r*.26);x.restore()};
+function drawWin(x,t,hh){
+  hh=hh||H;KY=hh/H;const B=BGL().find(b=>b.k===S.bg)||BGL()[0],F=FONTS.find(f=>f.k===S.font)||FONTS[0],cl=v=>Math.max(0,Math.min(1,v)),T=wTimes(),M=winMarks(),n=winN(),tall=hh>1700,ph=!!winBgIm,ink=ph?'#FFF9EF':B.ink,s0=SMP()[0],star=lum(s0)>.6?'#141414':s0,script=S.font==='editorial'||S.font==='caligrafica';
+  x.save();x.textBaseline='alphabetic';x.fillStyle=B.bg;x.fillRect(0,0,W,hh);
+  const z=1.14-.05*cl(t/(T.L+3)),bk=winBack(hh,B);x.imageSmoothingQuality='high';x.globalAlpha=cl(t/.7);x.drawImage(bk,(W-W*z)/2,(hh-hh*z)/2,W*z,hh*z);
+  if(ph){x.globalAlpha=1;const g=x.createLinearGradient(0,0,0,hh);g.addColorStop(0,'rgba(30,18,8,.62)');g.addColorStop(.32,'rgba(30,18,8,.3)');g.addColorStop(.72,'rgba(30,18,8,.3)');g.addColorStop(1,'rgba(30,18,8,.68)');x.fillStyle=g}else{x.globalAlpha=.62;x.fillStyle=B.bg}x.fillRect(0,0,W,hh);x.globalAlpha=1;
+  // title, two layers
+  const yA=tall?292:122,yB=tall?452:242,a1=cl((t-.2)/.5),a2=cl((t-.42)/.7);x.textAlign='center';x.fillStyle=ink;
+  x.globalAlpha=a1;x.font=F.d(tall?118:84);x.fillText(S.yr||'',W/2,yA+(1-ease(a1))*24);
+  x.save();x.globalAlpha=1;x.beginPath();x.rect(0,0,W*ease(a2)*1.02,hh);x.clip();const ts=tall?196:148;x.font=script?`400 ${ts}px "Pinyon Script"`:F.d(Math.round(ts*.8));x.fillText(S.wt||'',W/2,yB,W-120);x.restore();
+  // grid
+  const gp=n===4?16:12,y0=tall?556:300,cw=(W-140-(n-1)*gp)/n,ch=Math.min(cw,(hh-y0-(tall?330:160)-(n-1)*gp)/n),box=i=>({x:70+(i%n)*(cw+gp),y:y0+Math.floor(i/n)*(ch+gp),w:cw,h:ch}),rr=Math.min(cw,ch)*.17;
+  const lines=winLines(M).slice(0,3),lit=new Map();lines.forEach((l,k)=>l.forEach((i,j)=>{const v=cl((t-T.tl-k*.45-j*.07)/.3);if(v>(lit.get(i)||0))lit.set(i,v)}));
+  const cell=i=>{const u=cl((t-T.t0-(Math.floor(i/n)*1.6+i%n)*T.dc*n/(1.6*(n-1)+n)*2.2)/.42);if(u<=0)return;const e=ease(u),mi=M.indexOf(i),v=mi<0?0:cl((t-T.tm-mi*T.dm)/.5),pop=v>0&&v<1?Math.sin(Math.PI*v)*.1:0,sc=(.8+.2*e)*(1+pop),b=box(i),im=winPh[i];
+    x.save();x.globalAlpha=u;x.translate(b.x+b.w/2,b.y+b.h/2+(1-e)*50);x.scale(sc,sc);const p=(m=0)=>{x.beginPath();x.roundRect(-b.w/2-m,-b.h/2-m,b.w+2*m,b.h+2*m,rr+m)};
+    x.shadowColor='rgba(20,10,4,.22)';x.shadowBlur=18;x.shadowOffsetY=6;p();x.fillStyle=v>0?'#FFF3D9':'rgba(255,252,246,.86)';x.fill();x.shadowColor='transparent';
+    const tx=(winTx(i)||'').trim();let fs=n===4?31:24;const fam=z=>S.font==='maquina'?F.b(z):`400 ${z}px Jost`;x.font=fam(fs);let ls=wrapN(x,tx,b.w-28);const maxL=v>0?3:4;while((ls.length>maxL||ls.some(l=>x.measureText(l).width>b.w-20))&&fs>16){fs-=1.5;x.font=fam(fs);ls=wrapN(x,tx,b.w-28)}
+    const lh=fs*1.17,text=(cy,c,a)=>{x.globalAlpha=u*a;x.fillStyle=c;x.textAlign='center';x.font=fam(fs);ls.forEach((l,k)=>x.fillText(l,0,cy+(k-(ls.length-1)/2)*lh+fs*.34))};
+    if(v<=0)text(0,'#4A382A',1);
+    else if(im){const w2=ease(v);x.save();p();x.clip();cover(x,im,{x:-b.w/2,y:-b.h/2,w:b.w,h:Math.max(b.h,Math.min(b.h*1.3,b.w*im.h/im.w))},1.22-.2*w2);x.globalAlpha=u*(1-w2);x.fillStyle='#FFF3D9';x.fillRect(-b.w/2,-b.h/2,b.w,b.h);x.globalAlpha=u*w2;const g=x.createLinearGradient(0,-b.h*.12,0,b.h/2);g.addColorStop(0,'rgba(20,10,4,0)');g.addColorStop(.55,'rgba(20,10,4,.62)');g.addColorStop(1,'rgba(20,10,4,.82)');x.fillStyle=g;x.fillRect(-b.w/2,-b.h/2,b.w,b.h);x.restore();
+      text(b.h/2-14-ls.length*lh/2,'#FFF9EF',w2);x.globalAlpha=u;const r=b.w*.105*w2;x.fillStyle='#FFF3D9';x.beginPath();x.arc(b.w/2-b.w*.16,-b.h/2+b.w*.16,b.w*.125*w2,0,7);x.fill();spark(x,b.w/2-b.w*.16,-b.h/2+b.w*.16,r*.82,star,(1-w2)*-1)}
+    else{const w2=ease(v);text(b.h*.2*w2,'#3A2818',1);x.globalAlpha=u;spark(x,0,-b.h*.235,b.w*.155*w2,star,(1-w2)*-1.2)}
+    if(v>0&&v<1){x.globalAlpha=(1-v)*.8;x.strokeStyle='#FFF3D9';x.lineWidth=5;p(v*24);x.stroke()}
+    const g=lit.get(i);if(g){x.globalAlpha=g;x.strokeStyle=star;x.lineWidth=6;p(-3);x.stroke();x.globalAlpha=g*(.35+.2*Math.sin(t*5));x.strokeStyle='#FFE9B8';x.lineWidth=5;p(4);x.stroke()}
+    x.restore();return v>0&&v<1};
+  const top=[];for(let i=0;i<n*n;i++){const mi=M.indexOf(i),v=mi<0?0:(t-T.tm-mi*T.dm)/.5;if(v>0&&v<1)top.push(i);else cell(i)}top.forEach(cell);
+  // counter that climbs with the marks, and the closing line
+  const yE=y0+n*ch+(n-1)*gp,done=M.filter((_,k)=>t>=T.tm+k*T.dm+.2).length,ac=cl((t-T.tm+.3)/.4);x.textAlign='center';x.fillStyle=ink;x.globalAlpha=ac;x.font=F.b(tall?38:30);const nl=winLines(M).length,al=cl((t-T.tl)/.5);
+  x.fillText(`${done} de ${n*n}`+(nl&&al>0?` · ${nl} ${nl===1?'linha completa':'linhas completas'}`:''),W/2,yE+(tall?74:50));
+  if(S.wf){x.globalAlpha=cl((t-T.tl-.3)/.6);x.font=F.d(tall?62:46);x.fillText(S.wf,W/2,yE+(tall?162:108),W-120)}
+  x.globalAlpha=a1;x.font=F.b(28);x.fillStyle=ink;if(tall){x.textAlign='left';x.fillText(S.tl||'',80,130);x.textAlign='right';x.fillText(S.tr||'',W-80,130)}
+  x.restore();
+}
 /* Calendario: one month on linen, each photo hangs from its day, then the highlights step forward */
 const LINEN=[{k:'bege',bg:'#E2D6C1',ink:'#3A2C22',mut:'#5C4636',acc:'#8A4A32'},{k:'cru',bg:'#F3ECE0',ink:'#2A1A0E',mut:'#6B5747',acc:'#A85A38'},{k:'terracota',bg:'#B9653F',ink:'#FFF6EA',mut:'#FBE3D2',acc:'#FFE9CF'},{k:'oliva',bg:'#66704F',ink:'#FAF3EA',mut:'#E3E4D2',acc:'#F0DDB0'},{k:'marinho',bg:'#26364C',ink:'#F7F1E3',mut:'#C3CCD8',acc:'#F2DFA0'},{k:'espresso',bg:'#332216',ink:'#F3E8DA',mut:'#CBB8A5',acc:'#D59A6A'}];
 const calB=()=>LINEN.find(b=>b.k===S.cbg)||LINEN[0];
@@ -596,10 +666,10 @@ function cTimes(D){D=D||calData();const t0=1.15,dd=Math.min(.24,3.8/Math.max(1,D
 const cLen=()=>cTimes().L;
 function calLinen(hh,B){const k='l'+hh+B.k;if(calC[k])return calC[k];const c=document.createElement('canvas');c.width=W;c.height=hh;const g=c.getContext('2d'),dk=lum(B.bg)<.5;g.fillStyle=B.bg;g.fillRect(0,0,W,hh);
   /* soft slubs, wide enough to survive Instagram's compression */
-  let q=1;const th=(n,v)=>{for(let i=0;i<n;i++){q++;const l=90+rnd(q)*420,w=1+rnd(q+.2)*1.8,px=rnd(q+.4)*(v?W:W+300)-(v?0:300),py=rnd(q+.6)*(v?hh+300:hh)-(v?300:0),lite=rnd(q+.8)>.5;g.fillStyle=lite?'#FFFFFF':'#2A1A0E';g.globalAlpha=(dk?.022:.024)+rnd(q+.9)*(dk?.02:.026);v?g.fillRect(px,py,w,l):g.fillRect(px,py,l,w)}};th(Math.round(hh*1.9),0);th(Math.round(hh*1.9),1);
+  let q=1;const th=(n,v)=>{for(let i=0;i<n;i++){q++;const l=50+rnd(q)*230,w=.9+rnd(q+.2)*1.1,px=rnd(q+.4)*(v?W:W+300)-(v?0:300),py=rnd(q+.6)*(v?hh+300:hh)-(v?300:0),lite=rnd(q+.8)>.5;g.fillStyle=lite?'#FFFFFF':'#2A1A0E';g.globalAlpha=(dk?.018:.018)+rnd(q+.9)*(dk?.018:.024);v?g.fillRect(px,py,w,l):g.fillRect(px,py,l,w)}};th(Math.round(hh*3.4),0);th(Math.round(hh*3.4),1);
   g.globalAlpha=1;const r=g.createRadialGradient(540,hh*.45,hh*.25,540,hh*.5,hh*.72);r.addColorStop(0,'rgba(42,26,14,0)');r.addColorStop(1,'rgba(42,26,14,.12)');g.fillStyle=r;g.fillRect(0,0,W,hh);return calC[k]=c}
 function calGeo(hh){const tall=hh>1700,rows=Math.ceil((calOff()+calN())/7),y0=tall?452:322,av=hh-y0-(tall?228:78),P=Math.min(tall?248:206,av/rows),nh=tall?56:46,f=Math.min(1.05,(P-10-nh)/168),cw=(W-92-60)/7;
-  const at=d=>{const i=calOff()+d-1,c=i%7,r=Math.floor(i/7),cx=46+c*(cw+10)+cw/2,y=y0+r*P;return{cx,y,w:128*f,h:168*f,cy:y+nh+84*f,r:CROT[(d-1)%13]}};return{tall,at,nh}}
+  const at=d=>{const i=calOff()+d-1,c=i%7,r=Math.floor(i/7),cx=46+c*(cw+10)+cw/2,y=y0+r*P;return{cx,y,w:119*f,h:158*f,cy:y+nh+79*f,r:CROT[(d-1)%13]}};return{tall,at,nh}}
 /* step the photo down by halves so tiny polaroids stay crisp */
 function calMid(im,w){let c=im.c,cw=im.w,ch=im.h;while(Math.min(cw,ch)>w*2.2){const n=document.createElement('canvas');n.width=Math.round(cw/2);n.height=Math.round(ch/2);const g=n.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(c,0,0,n.width,n.height);c=n;cw=n.width;ch=n.height}return{c,w:cw,h:ch}}
 function calSpr(im,w,h){const k=Math.round(w)+'x'+Math.round(h);if(im.sp&&im.sp.k===k)return im.sp.c;const c=document.createElement('canvas'),m=26;c.width=Math.ceil(w)+2*m;c.height=Math.ceil(h)+2*m;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.shadowColor='rgba(40,24,12,.36)';g.shadowBlur=14;g.shadowOffsetY=6;g.fillStyle='#FBF7EF';g.fillRect(m,m,w,h);g.shadowColor='transparent';const pd=w*.055;cover(g,im.sample?im:calMid(im,w),{x:m+pd,y:m+pd,w:w-2*pd,h:h-pd-w*.17});im.sp={k,c};return c}
@@ -627,14 +697,15 @@ function drawCal(x,t,hh){
     const n=D.hi.length,j=Math.floor((t-T.th)/CH);
     if(n&&t>=T.th&&t<T.th+n*CH){const q=t-T.th-j*CH,rise=ease3(cl(q/.55)),back=ease3(cl((q-CH+.5)/.5)),e=rise*(1-back),d=D.hi[j],o=G.at(d),im=D.m[d].im,
         veil=Math.min(j===0?1:Math.max(.55,rise),1)*(j===0?rise:1)*(j===n-1?1-back:Math.max(.55,1-back));
-      x.imageSmoothingQuality='high';x.globalAlpha=Math.min(1,veil*1.02);x.drawImage(f.b,0,0,W,hh);x.globalAlpha=veil*.5;x.fillStyle='#1E1208';x.fillRect(0,0,W,hh);x.globalAlpha=1;
+      x.imageSmoothingQuality='high';x.globalAlpha=Math.min(1,veil*1.02);x.drawImage(f.b,0,0,W,hh);x.globalAlpha=veil*.56;x.fillStyle='#3E3022';x.fillRect(0,0,W,hh);x.globalAlpha=1;
       const ar=Math.min(1.3,Math.max(.72,im.h/im.w)),mh=hh*(G.tall?.56:.62),w1=Math.min(820,mh/(ar+.225)),h1=w1*(ar+.225)*.98,cap=(D.m[d].tx||'').trim(),cy1=hh*(cap?.44:.475),w=o.w+(w1-o.w)*e,h=o.h+(h1-o.h)*e,cx=o.cx+(540-o.cx)*e,cy=o.cy+(cy1-o.cy)*e;
-      photo(x,im,{x:cx-w/2,y:cy-h/2,w,h,r:o.r*(1-e)+(j%2?.022:-.022)*e},{frame:'polaroid',shadow:true,label:e>.25?`${d}${d===1?'º':''} de ${mName}`:'',ls:.082,B,F:ed?FONTS[0]:F,kz:1+.09*cl((q-.3)/1.6)});
+      photo(x,im,{x:cx-w/2,y:cy-h/2,w,h,r:o.r*(1-e)+(j%2?.022:-.022)*e},{frame:'polaroid',shadow:true,label:e>.25?`${d}${d===1?'º':''} de ${mName}`:'',ls:.082,B,F:ed?{d:z=>`400 ${Math.round(z*.72)}px "Special Elite"`,b:F.b}:F,kz:1+.09*cl((q-.3)/1.6)});
       if(cap){const a=cl((q-.55)/.35)*(1-cl((q-CH+.6)/.25));x.globalAlpha=a;x.fillStyle='#FAF3EA';x.textAlign='center';x.textBaseline='alphabetic';x.font=F.d(Math.round(58*Math.max(KY,.8)));const y=cy1+h1/2+96*Math.max(KY,.8);wrap2(x,cap,W-180).forEach((l,i)=>x.fillText(l,W/2,y+i*66*Math.max(KY,.8),W-120))}}}
   x.restore();
 }
 function drawScene(x,t,tk,hh){
   if(tk==='calendario')return drawCal(x,t,hh);
+  if(tk==='vitorias')return drawWin(x,t,hh);
   if(tk==='natal')return drawNatal(x,t,hh);
   if(tk==='janela')return drawJanela(x,t,hh);
   if(tk==='escolho')return drawEscolho(x,t,hh);
@@ -672,7 +743,7 @@ function drawScene(x,t,tk,hh){
   x.restore();
 }
 /* end cover */
-const COVER=2.6,coverOn=()=>S.cover!=='nao'&&!jLoop()&&S.tpl!=='escolho'&&S.tpl!=='mapa'&&S.tpl!=='natal'&&S.tpl!=='calendario';
+const COVER=2.6,coverOn=()=>S.cover!=='nao'&&!jLoop()&&S.tpl!=='escolho'&&S.tpl!=='mapa'&&S.tpl!=='natal'&&S.tpl!=='calendario'&&S.tpl!=='vitorias';
 const capaKey=()=>S.div==='mes'?'capaM':'capaB';
 function capaSel(){const all=per().map((_,p)=>p),av=all.filter(p=>PH()[p].length),pool=av.length?av:all;
   let c=(S[capaKey()]||[]).filter(p=>pool.includes(p));
@@ -695,7 +766,7 @@ function drawCover(c,u){
   c.globalAlpha=1;c.restore();
 }
 function draw(x,t,tk){const main=x===ctx,hh=main?jH():H,T0=lenOf(tk)+S.hold;
-  if(!coverOn()||t<T0||!main){drawScene(x,tk==='natal'||tk==='janela'&&main?t:Math.min(t,T0),tk,hh);postFX(x,hh);return}
+  if(!coverOn()||t<T0||!main){drawScene(x,tk==='natal'||tk==='vitorias'||tk==='janela'&&main?t:Math.min(t,T0),tk,hh);postFX(x,hh);return}
   const u=t-T0;drawCover(cctx,u);if(u<.5)drawScene(x,T0,tk,hh);x.save();x.globalAlpha=u<.5?ease(u/.5):1;coverBlit(x,hh);x.restore();postFX(x,hh)}
 function coverBlit(x,hh){if(hh>=H){x.drawImage(ccv,0,0);return}const sh=1420,y0=190,sc=Math.min(1,hh/sh),sh2=Math.min(sh,hh/sc),dw=W*sc,dh=sh2*sc;x.fillStyle=pal().bgs[1].bg;x.fillRect(0,0,W,hh);x.drawImage(ccv,0,900-sh2/2,W,sh2,(W-dw)/2,(hh-dh)/2,dw,dh)}
 function renderJpos(){const w=$('jposWrap'),jn=S.tpl==='janela';$('jopts').hidden=!jn;ratUI();const on=S.tpl==='janela'&&PH().some(a=>a.length);w.hidden=!on;if(!on)return;
@@ -713,11 +784,11 @@ const cv=$('cv'),ctx=cv.getContext('2d');
 /* template cards */
 $('tpls').innerHTML=TPL.map(t=>`<button data-t="${t.k}" aria-pressed="${t.k===S.tpl}"><canvas width="270" height="480"></canvas><b>${t.n}</b><small>${t.desc}</small></button>`).join('');
 let thPend=false;
-const thumbs=()=>{if(thPend)return;thPend=true;requestAnimationFrame(()=>{thPend=false;document.querySelectorAll('#tpls button').forEach(b=>{const x=b.querySelector('canvas').getContext('2d'),tk=b.dataset.t,keep=[S.bg,S.frame,S.pal];if(tk!==S.tpl){const t=TPL.find(o=>o.k===tk);S.pal=tk==='natal'?'natal':S.tpl==='natal'?S.pp:S.pal;S.bg=roleBg(t.bg);S.frame=t.frame}x.setTransform(.25,0,0,.25,0,0);draw(x,lenOf(tk)+(tk==='calendario'?.2:tk==='natal'?1:Math.min(S.hold,.7)),tk);[S.bg,S.frame,S.pal]=keep})})};
+const thumbs=()=>{if(thPend)return;thPend=true;requestAnimationFrame(()=>{thPend=false;document.querySelectorAll('#tpls button').forEach(b=>{const x=b.querySelector('canvas').getContext('2d'),tk=b.dataset.t,keep=[S.bg,S.frame,S.pal];if(tk!==S.tpl){const t=TPL.find(o=>o.k===tk);S.pal=tk==='natal'?'natal':S.tpl==='natal'?S.pp:S.pal;S.bg=roleBg(t.bg);S.frame=t.frame}x.setTransform(.25,0,0,.25,0,0);draw(x,lenOf(tk)+(tk==='calendario'?.2:tk==='vitorias'?1:tk==='natal'?1:Math.min(S.hold,.7)),tk);[S.bg,S.frame,S.pal]=keep})})};
 const chips=(id,list,key,inner,after)=>{const el=$(id);el.innerHTML=list.map(o=>`<button data-k="${o.k}" aria-pressed="${o.k===S[key]}">${inner(o)}</button>`).join('');
   el.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S[key]=b.dataset.k;sync();save();if(after)after();else{draw(ctx,cur,S.tpl);thumbs()}}};
 const ratUI=()=>{$('rats').querySelectorAll('button').forEach(b=>{b.disabled=false;b.setAttribute('aria-pressed',S.ratio===b.dataset.k)});$('ratNote').textContent=''};
-const sync=()=>{[['cbgs','cbg'],['bgs','bg'],['nbgs','bg'],['fonts','font'],['frames','frame'],['divs','div'],['pals','pal'],['lims','lim'],['trks','trk'],['covs','cover'],['rats','ratio'],['jszs','jsz'],['jloops','jloop'],['fins','fin'],['mfotos','mfoto'],['mpaces','mpace']].forEach(([id,k])=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S[k])));document.querySelectorAll('#tpls button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.tpl));if($('rats').children.length)ratUI()};
+const sync=()=>{[['wns','wn'],['cbgs','cbg'],['bgs','bg'],['nbgs','bg'],['fonts','font'],['frames','frame'],['divs','div'],['pals','pal'],['lims','lim'],['trks','trk'],['covs','cover'],['rats','ratio'],['jszs','jsz'],['jloops','jloop'],['fins','fin'],['mfotos','mfoto'],['mpaces','mpace']].forEach(([id,k])=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S[k])));document.querySelectorAll('#tpls button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.tpl));if($('rats').children.length)ratUI()};
 const bgChips=()=>['bgs','nbgs'].forEach(id=>chips(id,BGL(),'bg',b=>`<span class="dot" style="background:${b.bg}"></span>${b.k}`));bgChips();
 chips('pals',PALK.map(k=>({k,...PALS[k]})),'pal',o=>`<span style="display:flex;gap:3px">${o.samples.slice(0,3).map(c=>`<span class="dot" style="background:${c}"></span>`).join('')}</span>${o.n}`,()=>{S.bg=roleBg(TPL.find(o=>o.k===S.tpl).bg);if(TRACKS[S.trk]&&S.tpl!=='natal'){S.trk=trkOf(S.pal);applyTrack()}bgChips();sync();save();render()});
 chips('fonts',FONTS,'font',f=>`<span style="font:${f.css}">${f.n}</span>`);
@@ -731,6 +802,7 @@ $('mf').value=S.mf||'';$('mf').oninput=()=>{S.mf=$('mf').value.trim();save();sto
 chips('jszs',[{k:'p',n:'pequena'},{k:'m',n:'média'},{k:'g',n:'grande'}],'jsz',o=>o.n,()=>{stopPlay();setT(Math.min(cur,S.len));thumbs()});
 chips('jloops',[{k:'nao',n:'termina na última foto'},{k:'sim',n:'volta à primeira, em loop'}],'jloop',o=>o.n,()=>{stopPlay();renderCapas();$('scr').max=total();setT(total())});
 {const [l,r]=jTexts();$('jl').value=l;$('jr').value=r;$('jl').oninput=()=>{S.jl=$('jl').value;save();draw(ctx,cur,S.tpl);thumbs()};$('jr').oninput=()=>{S.jr=$('jr').value;save();draw(ctx,cur,S.tpl);thumbs()}}
+chips('wns',[{k:'4',n:'16 vitórias'},{k:'5',n:'25 vitórias'}],'wn',o=>o.n,()=>{renderWin();winGo()});
 chips('cbgs',LINEN,'cbg',b=>`<span class="dot" style="background:${b.bg}"></span>${b.k}`,()=>{calPrev()});
 chips('covs',[{k:'sim',n:'com capa'},{k:'nao',n:'sem capa'}],'cover',o=>o.n,()=>{stopPlay();render();setT(total())});
 chips('lims',[{k:'2',n:'2 fotos'},{k:'4',n:'até 4 fotos'},{k:'6',n:'até 6 fotos'}],'lim',o=>o.n,()=>{stopPlay();const m=LIM();Object.values(store).forEach(st=>st.ph.forEach((a,i)=>{const ex=st.ex[i];st.sel[i]=-1;if(a.length>m){st.ex[i]=a.slice(m-1,-1).concat(ex);st.ph[i]=a.slice(0,m-1).concat(a[a.length-1])}else if(a.length&&a.length<m&&ex.length){const bk=ex.splice(0,m-a.length);st.ph[i]=a.slice(0,-1).concat(bk,a[a.length-1])}}));render()});
@@ -746,8 +818,8 @@ clp.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;cons
 
 /* mode: retrospectiva vs quadro */
 let coverMode=false;
-function renderMode(){const qb=S.tpl==='escolho',qm=S.tpl==='mapa',qn=S.tpl==='natal',qc=S.tpl==='calendario',q=qb||qm||qn||qc;$('secCal').hidden=!qc;$('pals').hidden=qc;['bgs','frames'].forEach(k=>$(k).parentNode.hidden=qc);$('secNatal').hidden=!qn;$('nbgWrap').hidden=!qn;$('len').closest('label').hidden=qm||qc;$('coverBtn').textContent=qc?'salvar o calendário como imagem':qn?'salvar o cartão como imagem':'salvar a capa como imagem';if(qn||qc||coverMode){$('coverMsg').textContent=qc?'O mês completo, parado, para postar nos Stories ou no feed.':qn?'O quadro final vira um cartão para mandar no WhatsApp ou postar nos Stories.':'Use a capa como capa do Reel ou poste sozinha nos Stories.'}coverMode=qn||qc;$('secBoard').hidden=!qb;$('secMapa').hidden=!qm;$('secPeriods').hidden=q;$('secFrase').hidden=q;$('secCapa').hidden=q;$('coverBtn').hidden=q&&!qn&&!qc;$('coverMsg').hidden=q&&!qn&&!qc;
-  const q3=q&&!qn;$('stepTrilha').textContent=(q3?'3':'4')+' · Trilha';$('stepGerar').textContent=(q3?'4':'5')+' · Gerar o vídeo';renderBoard();renderNatal();if(qc)renderCal();if(qm){loadMap();renderStops()}}
+function renderMode(){const qb=S.tpl==='escolho',qm=S.tpl==='mapa',qn=S.tpl==='natal',qw=S.tpl==='vitorias',qc=S.tpl==='calendario',q=qb||qm||qn||qc||qw;$('secWin').hidden=!qw;$('secCal').hidden=!qc;$('pals').hidden=qc;$('bgs').parentNode.hidden=qc;$('frames').parentNode.hidden=qc||qw;$('secNatal').hidden=!qn;$('nbgWrap').hidden=!qn;$('len').closest('label').hidden=qm||qc||qw;$('coverBtn').textContent=qw?'salvar o quadro como imagem':qc?'salvar o calendário como imagem':qn?'salvar o cartão como imagem':'salvar a capa como imagem';if(qn||qc||qw||coverMode){$('coverMsg').textContent=qw?'O quadro final, parado, para postar nos Stories ou no feed.':qc?'O mês completo, parado, para postar nos Stories ou no feed.':qn?'O quadro final vira um cartão para mandar no WhatsApp ou postar nos Stories.':'Use a capa como capa do Reel ou poste sozinha nos Stories.'}coverMode=qn||qc||qw;$('secBoard').hidden=!qb;$('secMapa').hidden=!qm;$('secPeriods').hidden=q;$('secFrase').hidden=q;$('secCapa').hidden=q;$('coverBtn').hidden=q&&!qn&&!qc&&!qw;$('coverMsg').hidden=q&&!qn&&!qc&&!qw;
+  const q3=q&&!qn;$('stepTrilha').textContent=(q3?'3':'4')+' · Trilha';$('stepGerar').textContent=(q3?'4':'5')+' · Gerar o vídeo';renderBoard();renderNatal();if(qc)renderCal();if(qw)renderWin();if(qm){loadMap();renderStops()}}
 function renderBoard(){$('boardStrip').innerHTML=board.map((b,i)=>`<button data-i="${i}" style="background-image:url(${b.thumb})" aria-label="Tirar a foto ${i+1} do quadro"></button>`).join('');
   $('boardStrip').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;board.splice(+b.dataset.i,1);renderBoard();thumbs();setT(Math.min(cur,total()))}}
 $('boardIn').onchange=async e=>{const fs=[...e.target.files].slice(0,Math.max(0,9-board.length));e.target.value='';let i=0;for(const f of fs){i++;$('boardMsg').textContent=`adicionando ${i} de ${fs.length}…`;try{board.push(await decode(f))}catch(_){}}
@@ -763,6 +835,20 @@ function renderNatal(){const el=$('natalStrip'),n=natalPh.length;if(nSel>=n)nSel
   el.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const i=+b.dataset.i;nSel=nSel===i?-1:i;renderNatal()}}
 $('natalIn').onchange=async e=>{const all=[...e.target.files],fs=all.slice(0,Math.max(0,10-natalPh.length));e.target.value='';let i=0;for(const f of fs){i++;$('natalMsg').textContent=`adicionando ${i} de ${fs.length}…`;try{natalPh.push(await decode(f))}catch(_){}}
   nSel=-1;renderNatal();if(all.length>fs.length)$('natalMsg').textContent=`Usei ${fs.length} de ${all.length} fotos: a árvore leva até 10.`;thumbs();stopPlay();setT(total())};
+/* vitorias */
+let wSel=-1;
+const winGo=i=>{stopPlay();$('scr').max=total();setT(total());thumbs()};
+function renderWin(){const n=winN(),own=winOwn();if(wSel>=n*n)wSel=-1;const el=$('wgrid');el.style.setProperty('--n',n);el.className='wgrid'+(n===5?' g5':'');el.innerHTML='';
+  for(let i=0;i<n*n;i++){const b=document.createElement('button'),k=own.includes(i),im=winPh[i];b.dataset.i=i;b.className=(k?'has ':'')+(im&&k?'pic ':'')+(i===wSel?'on':'');b.setAttribute('aria-pressed',k);if(im&&k)b.style.backgroundImage=`linear-gradient(rgba(20,10,4,.3),rgba(20,10,4,.5)),url(${im.thumb})`;b.textContent=winTx(i)||'escrever';el.append(b)}
+  const box=$('wcell');box.innerHTML='';
+  if(wSel>=0){const i=wSel,l=document.createElement('label');l.innerHTML='<span class="lbl">frase deste quadradinho</span>';const inp=document.createElement('input');inp.type='text';inp.maxLength=44;inp.value=winTx(i)||'';inp.placeholder='o que você viveu';inp.oninput=()=>{S.ws=S.ws||[];for(let k=S.ws.length;k<i;k++)S.ws[k]=null;S.ws[i]=inp.value;save();const c=$('wgrid').children[i];c.textContent=inp.value||'escrever';winGo()};l.append(inp);box.append(l);
+    if(own.includes(i)){const row=document.createElement('div');row.className='acts';row.style.cssText='align-items:center;margin-top:12px';const lb=document.createElement('label');lb.className='btn add';lb.textContent=winPh[i]?'trocar a foto':'colocar uma foto aqui';const fi=document.createElement('input');fi.type='file';fi.accept='image/*';fi.setAttribute('aria-label',lb.textContent);fi.onchange=async()=>{const f=fi.files[0];if(!f)return;try{winPh[i]=await decode(f,700);renderWin();winGo()}catch(e){$('winInfo').textContent='Não consegui abrir essa foto. Tente outra.'}};lb.append(fi);row.append(lb);
+      const mk=(tx,fn)=>{const b=document.createElement('button');b.className='link';b.textContent=tx;b.onclick=fn;row.append(b)};if(winPh[i])mk('tirar a foto',()=>{delete winPh[i];renderWin();winGo()});mk('desmarcar',()=>{S.wk=S.wk.filter(k=>k!==i);save();renderWin();winGo()});box.append(row)}}
+  const nl=own.length?winLines(own).length:0;$('winInfo').textContent=own.length?`${own.length} de ${n*n} marcadas`+(nl?` · ${nl} ${nl===1?'linha completa':'linhas completas'}`:'')+` · vídeo de ${fmt(total())} s`:'A prévia mostra um exemplo. Toque na primeira para começar o seu.'}
+$('wgrid').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const i=+b.dataset.i;S.wk=S.wk||[];if(!S.wk.includes(i)){S.wk.push(i);wSel=i}else if(wSel===i){S.wk=S.wk.filter(k=>k!==i)}else wSel=i;save();renderWin();winGo()};
+$('winBg').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{winBgIm=await decode(f,800);winVer++;$('winBgRm').hidden=false;$('winBgMsg').textContent='A foto vira um borrão de cor atrás do quadro.';winGo()}catch(_){$('winBgMsg').textContent='Não consegui abrir essa foto. Tente outra.'}};
+$('winBgRm').onclick=()=>{winBgIm=null;winVer++;$('winBgRm').hidden=true;winGo()};
+['wt','wf'].forEach(k=>{$(k).value=S[k]||'';$(k).oninput=()=>{S[k]=$(k).value;save();winGo()}});
 /* calendario */
 let cSel=0,cMove=false;
 const calPrev=d=>{const D=calData(),T=cTimes(D),i=d?D.hi.indexOf(d):-1;stopPlay();$('scr').max=total();setT(i>=0?T.th+i*CH+1.2:total());thumbs()};
@@ -805,7 +891,7 @@ $('ny').oninput=()=>{S.ny=$('ny').value.trim();save();draw(ctx,cur,S.tpl);thumbs
 ['int0','int1','int2'].forEach((id,i)=>{$(id).oninput=()=>{S.ints=S.ints||[];S.ints[i]=$(id).value;save();setT(total());thumbs()}});
 $('addStop').onclick=()=>{(S.stops||(S.stops=[])).push({q:''});save();renderStops();const ins=document.querySelectorAll('#stops [data-si]');if(ins.length)ins[ins.length-1].focus()};
 /* playback */
-const total=()=>lenOf(S.tpl)+S.hold+(coverOn()?COVER:0)+(jLoop()?JBACK:0)+(S.tpl==='natal'?NAT:0)+(S.tpl==='calendario'?CNAT:0);
+const total=()=>lenOf(S.tpl)+S.hold+(coverOn()?COVER:0)+(jLoop()?JBACK:0)+(S.tpl==='natal'?NAT:0)+(S.tpl==='calendario'?CNAT:0)+(S.tpl==='vitorias'?1.2:0);
 const sizeCanvas=()=>{const hh=jH();if(cv.height!==hh)cv.height=hh;cv.style.aspectRatio='1080/'+hh};let playing=false,raf=0,cur=0;
 const setT=t=>{sizeCanvas();cur=t;$('scr').value=t;$('tLbl').textContent=fmt(t)+' / '+fmt(total())+' s';draw(ctx,t,S.tpl)};
 const stopPlay=()=>{playing=false;cancelAnimationFrame(raf);$('playBtn').textContent='play';if(audio.src)audio.pause()};
@@ -890,12 +976,12 @@ const audioGraph=()=>{if(actx)return;const AC=window.AudioContext||window.webkit
 
 /* record */
 let blob=null,ext='mp4',downloads=null,recTpl='';
-const vName=()=>recTpl==='calendario'?`clari-calendario-${MON[+S.cm].replace('ç','c')}-${S.cy}`:(recTpl==='natal'?'clari-natal-':recTpl==='mapa'?'clari-viagens-':'clari-retrospectiva-')+S.yr;
+const vName=()=>recTpl==='calendario'?`clari-calendario-${MON[+S.cm].replace('ç','c')}-${S.cy}`:(recTpl==='natal'?'clari-natal-':recTpl==='vitorias'?'clari-vitorias-':recTpl==='mapa'?'clari-viagens-':'clari-retrospectiva-')+S.yr;
 if(window.claude&&claude.use)claude.use('downloads').then(d=>{downloads=d}).catch(()=>{});else downloads={save:async({filename,data})=>{const f=new File([data],filename,{type:data.type});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return{status:'saved'}}catch(e){if(e&&e.name==='AbortError')throw{code:'declined'}}}const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.appendChild(a);a.click();a.remove();return{status:'saved'}}};
 const pickMime=()=>['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||'';
-const lock=on=>{['makeBtn','playBtn','scr','saveBtn'].forEach(id=>$(id).disabled=on);document.querySelectorAll('.wrap input,.chips button,.tpls button,.acts button,.strip button,.cgrid button').forEach(el=>el.disabled=on)};
+const lock=on=>{['makeBtn','playBtn','scr','saveBtn'].forEach(id=>$(id).disabled=on);document.querySelectorAll('.wrap input,.chips button,.tpls button,.acts button,.strip button,.cgrid button,.wgrid button').forEach(el=>el.disabled=on)};
 $('makeBtn').onclick=async()=>{
-  stopPlay();if(S.tpl==='calendario'?!calDays().length:S.tpl==='natal'?!natalPh.length:S.tpl==='mapa'?(S.stops||[]).filter(s=>s.c).length<2:S.tpl==='escolho'?!board.length:!PH().some(a=>a.length)){$('status').textContent=S.tpl==='mapa'?'Escreva pelo menos duas cidades no passo 2.':'Escolha as suas fotos primeiro, no passo 2.';$({calendario:'secCal',natal:'secNatal',mapa:'secMapa',escolho:'secBoard'}[S.tpl]||'photosHead').scrollIntoView({behavior:'smooth'});return}if(!window.MediaRecorder||!cv.captureStream){$('status').textContent='Este navegador não grava vídeo a partir da página. Abra no Safari ou no Chrome atualizado.';return}
+  stopPlay();if(S.tpl==='vitorias'?!winOwn().length:S.tpl==='calendario'?!calDays().length:S.tpl==='natal'?!natalPh.length:S.tpl==='mapa'?(S.stops||[]).filter(s=>s.c).length<2:S.tpl==='escolho'?!board.length:!PH().some(a=>a.length)){$('status').textContent=S.tpl==='vitorias'?'Marque pelo menos uma vitória no passo 2.':S.tpl==='mapa'?'Escreva pelo menos duas cidades no passo 2.':'Escolha as suas fotos primeiro, no passo 2.';$({vitorias:'secWin',calendario:'secCal',natal:'secNatal',mapa:'secMapa',escolho:'secBoard'}[S.tpl]||'photosHead').scrollIntoView({behavior:'smooth'});return}if(!window.MediaRecorder||!cv.captureStream){$('status').textContent='Este navegador não grava vídeo a partir da página. Abra no Safari ou no Chrome atualizado.';return}
   await document.fonts.ready;
   const hasMusic=!!audio.src;if(hasMusic){audioGraph();if(actx&&actx.state==='suspended')await actx.resume()}
   const stream=cv.captureStream(30);if(hasMusic&&dest)dest.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr));
@@ -917,8 +1003,8 @@ $('makeBtn').onclick=async()=>{
   $('saveBtn').style.display=downloads?'flex':'none';
   if(CTA.url){const c=$('cta');c.innerHTML='';const pp=document.createElement('p');pp.style.margin='0 0 12px';pp.textContent=CTA.text;const aa=document.createElement('a');aa.href=CTA.url;aa.className='btn';aa.style.color='var(--btnInk)';aa.style.textDecoration='none';aa.textContent=CTA.btn;c.append(pp,aa);c.style.display='block'}
 };
-$('coverBtn').onclick=async()=>{const nat=S.tpl==='natal',cl2=S.tpl==='calendario';if(cl2&&!calDays().length){$('coverMsg').textContent='Escolha as fotos do mês primeiro, no passo 2.';return}if(nat&&!natalPh.length){$('coverMsg').textContent='Escolha as fotos do Natal primeiro, no passo 2.';return}if(!nat&&!cl2)drawCover(cctx,3);if(!downloads){$('coverMsg').textContent='Abra o fim da prévia e tire um print para guardar.';return}
-  const hh=jH(),oc=document.createElement('canvas');oc.width=W;oc.height=hh;if(cl2)drawCal(oc.getContext('2d'),total(),hh);else if(nat)drawNatal(oc.getContext('2d'),total(),hh);else coverBlit(oc.getContext('2d'),hh);postFX(oc.getContext('2d'),hh);const bl=await new Promise(r=>oc.toBlob(r,'image/png'));try{await downloads.save({filename:cl2?`clari-calendario-${MON[+S.cm].replace('ç','c')}-${S.cy}.png`:`clari-${nat?'cartao-natal':'capa'}-${S.yr}.png`,data:bl});$('coverMsg').textContent=cl2?'Calendário salvo.':nat?'Cartão salvo.':'Capa salva.'}catch(e){$('coverMsg').textContent=e&&e.code==='declined'?'Salvamento cancelado.':'Não foi possível salvar agora. Tente de novo.'}};
+$('coverBtn').onclick=async()=>{const nat=S.tpl==='natal',cl2=S.tpl==='calendario',wn=S.tpl==='vitorias';if(wn&&!winOwn().length){$('coverMsg').textContent='Marque pelo menos uma vitória no passo 2.';return}if(cl2&&!calDays().length){$('coverMsg').textContent='Escolha as fotos do mês primeiro, no passo 2.';return}if(nat&&!natalPh.length){$('coverMsg').textContent='Escolha as fotos do Natal primeiro, no passo 2.';return}if(!nat&&!cl2&&!wn)drawCover(cctx,3);if(!downloads){$('coverMsg').textContent='Abra o fim da prévia e tire um print para guardar.';return}
+  const hh=jH(),oc=document.createElement('canvas');oc.width=W;oc.height=hh;if(wn)drawWin(oc.getContext('2d'),total(),hh);else if(cl2)drawCal(oc.getContext('2d'),total(),hh);else if(nat)drawNatal(oc.getContext('2d'),total(),hh);else coverBlit(oc.getContext('2d'),hh);postFX(oc.getContext('2d'),hh);const bl=await new Promise(r=>oc.toBlob(r,'image/png'));try{await downloads.save({filename:cl2?`clari-calendario-${MON[+S.cm].replace('ç','c')}-${S.cy}.png`:`clari-${wn?'vitorias':nat?'cartao-natal':'capa'}-${S.yr}.png`,data:bl});$('coverMsg').textContent=wn?'Quadro salvo.':cl2?'Calendário salvo.':nat?'Cartão salvo.':'Capa salva.'}catch(e){$('coverMsg').textContent=e&&e.code==='declined'?'Salvamento cancelado.':'Não foi possível salvar agora. Tente de novo.'}};
 $('saveBtn').onclick=async()=>{if(!blob||!downloads)return;try{await downloads.save({filename:`${vName()}.${ext}`,data:blob});$('status').textContent='Vídeo salvo.'}catch(e){const c=e&&e.code;$('status').textContent=c==='declined'?'Salvamento cancelado.':c==='host_unavailable'?'Este app não salva arquivos. Abra a página num navegador ou computador para salvar.':c==='rejected_extension'?'Este formato não pode ser salvo aqui.':'Não foi possível salvar agora. Tente de novo em instantes.'}};
 
 render();
