@@ -11,9 +11,9 @@
 <meta property="og:url" content="https://fabrisia-clari.github.io/retrospectiva/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="Gerador de vídeo de retrospectiva do ano no formato 9:16 com sete modelos: especial de Natal, em que as fotos montam uma árvore com luzes, neve e mensagem de Feliz Natal, grade, álbum, filme, mapa de viagens com aviãozinho, zoom ou tela cheia em cada foto e uma frase por cidade, quadro de intenções para o próximo ano, em que no fim as fotos orbitam o ano, e janela, em que cada foto se abre dentro da seguinte, em qualquer modelo no formato 9:16, 4:5 ou 3:4, posição escolhida por foto, acabamento de filme e loop. A pessoa escolhe as fotos de uma vez, que se organizam pela data, escolhe o modelo, a paleta (minimalista, old money, viva, Riviera ou Natal), o fundo, a tipografia (inclusive caligráfica), a moldura (inclusive arredondada e em arco) e a frase final, divide o ano por bimestres ou por meses, adiciona fotos e grava um vídeo 1080×1920 no próprio navegador, com trilhas originais por paleta ou música própria, e 2, 4 ou 6 fotos por período. Visual editorial creme, espresso e terracota, parecido com um year recap maker.">
+<meta name="claude:search" content="Gerador de vídeo de retrospectiva do ano no formato 9:16 com oito modelos: calendário do mês em linho, com uma polaroid presa em cada dia e destaques em zoom com legenda, especial de Natal, em que as fotos montam uma árvore com luzes, neve e mensagem de Feliz Natal, grade, álbum, filme, mapa de viagens com aviãozinho, zoom ou tela cheia em cada foto e uma frase por cidade, quadro de intenções para o próximo ano, em que no fim as fotos orbitam o ano, e janela, em que cada foto se abre dentro da seguinte, em qualquer modelo no formato 9:16, 4:5 ou 3:4, posição escolhida por foto, acabamento de filme e loop. A pessoa escolhe as fotos de uma vez, que se organizam pela data, escolhe o modelo, a paleta (minimalista, old money, viva, Riviera ou Natal), o fundo, a tipografia (inclusive caligráfica), a moldura (inclusive arredondada e em arco) e a frase final, divide o ano por bimestres ou por meses, adiciona fotos e grava um vídeo 1080×1920 no próprio navegador, com trilhas originais por paleta ou música própria, e 2, 4 ou 6 fotos por período. Visual editorial creme, espresso e terracota, parecido com um year recap maker.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400&family=Jost:wght@300;400;500&family=Pinyon+Script&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
 /* VOICE: editorial, sóbria, a curadoria antes do acúmulo
    IDEA: um caderno de ano montado à mão, seis capítulos que viram uma página
@@ -96,6 +96,12 @@ header.top{display:flex;justify-content:space-between;padding:14px 0;font-size:1
 .stopTop input{flex:1}
 .stopN{font:400 26px 'Cormorant Garamond',serif;color:var(--terra);width:24px}
 .stopF{display:flex;align-items:center;gap:10px;margin-top:4px}.stopF input{flex:1;font-size:16px}.stopF .link{flex:none}
+.cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:14px 0 0}
+.cgrid button{position:relative;aspect-ratio:3/4;min-height:0;height:auto;padding:0;border-radius:9px;border:2px solid transparent;background:transparent center/cover;outline:1px solid var(--rule);outline-offset:-2px;color:var(--mut);font:400 18px "Cormorant Garamond",serif}
+.cgrid button.has{color:#fff;align-items:flex-end;justify-content:flex-start;padding:0 0 1px 5px;text-shadow:0 0 5px rgba(0,0,0,.9),0 1px 2px rgba(0,0,0,.8);outline:0}
+.cgrid button.on{border-color:var(--terra)}
+.cgrid button.hi::after{content:"";position:absolute;top:5px;right:5px;width:11px;height:11px;border-radius:50%;background:var(--terra);border:2px solid #FBF8F2}
+#cday{margin-top:12px}#cday .btn{width:auto;padding:0 18px;margin:0;display:inline-flex}
 .stopPh{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .pth{width:64px;height:64px;min-height:0;padding:0;border-radius:12px;background:var(--rule) center/cover;border:0;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--mut)}
 .pth.add1{border:1px dashed var(--mut);background:transparent}
@@ -174,6 +180,21 @@ details.fine .fset{margin:0 0 22px}
     <div><label><span class="lbl">mensagem</span><input id="nm" type="text" maxlength="60" placeholder="vazio, sem mensagem"></label><div class="chips" id="nmc"></div></div>
     <label><span class="lbl">assinatura</span><input id="ns" type="text" maxlength="40" placeholder="com carinho, sua família"></label>
   </div>
+  </div>
+  <div id="secCal" hidden>
+  <hr>
+  <h2 class="step">2 · As fotos do mês</h2>
+  <p class="note" style="margin:8px 0 0">Escolha de uma vez as fotos do mês. Cada uma vai para o seu dia pela data em que foi tirada.</p>
+  <div class="fset" style="margin:16px 0 0">
+    <div><span class="lbl">mês</span><div class="chips" id="cms"></div></div>
+    <label><span class="lbl">ano</span><input id="cy" type="text" inputmode="numeric" maxlength="4"></label>
+    <div><span class="lbl">cor do linho</span><div class="chips" id="cbgs"></div></div>
+  </div>
+  <label class="btn add big">escolher as fotos do mês<input type="file" accept="image/*" multiple id="calIn" aria-label="Escolher as fotos do mês"></label>
+  <p class="note" id="calMsg">Enquanto não há fotos, a prévia mostra amostras.</p>
+  <div class="cgrid" id="cgrid"></div>
+  <div id="cday"></div>
+  <p class="note" id="calInfo"></p>
   </div>
   <div id="secMapa" hidden>
   <hr>
@@ -283,15 +304,16 @@ const FONTS=[
  {k:'caligrafica',n:'Caligráfica',css:'400 22px "Pinyon Script",cursive',d:s=>`400 ${Math.round(s*1.05)}px "Pinyon Script"`,b:s=>`300 ${s}px Jost`}];
 const FRAMES=[{k:'nenhuma',n:'sem moldura'},{k:'fio',n:'fio'},{k:'polaroid',n:'polaroid'},{k:'suave',n:'arredondada'},{k:'arco',n:'arco'}];
 const TPL=[
- {k:'natal',n:'Natal',desc:'especial: suas fotos montam a árvore',bg:'dark',frame:'polaroid'},
+ {k:'calendario',n:'Calendário',desc:'um mês inteiro, cada foto no seu dia',bg:'light',frame:'polaroid'},
  {k:'grade',n:'Grade',desc:'cada período assenta no seu quadro',bg:'dark',frame:'nenhuma'},
  {k:'album',n:'Álbum',desc:'fotos que caem no papel e viram colagem',bg:'light',frame:'polaroid'},
  {k:'filme',n:'Filme',desc:'tela cheia, e no fim as fotos orbitam o ano',bg:'dark',frame:'nenhuma'},
  {k:'janela',n:'Janela',desc:'cada foto se abre dentro da seguinte',bg:'dark',frame:'nenhuma'},
  {k:'mapa',n:'Mapa',desc:'suas viagens num aviãozinho pelo mapa',bg:'light',frame:'polaroid'},
- {k:'escolho',n:'Quadro',desc:'o ano que eu escolho: fotos, palavra e intenções',bg:'light',frame:'polaroid'}];
+ {k:'escolho',n:'Quadro',desc:'o ano que eu escolho: fotos, palavra e intenções',bg:'light',frame:'polaroid'},
+ {k:'natal',n:'Natal',desc:'especial: suas fotos montam a árvore',bg:'dark',frame:'polaroid'}];
 const PHRASES=['Multifacetada não é dividida. É inteira.','Pra sempre grata por tudo que pude viver esse ano.','Um ano escolhido com critério.','Recusei o excesso. Guardei o essencial.','Cada foto, uma versão de mim.','Foi vivido, não apenas cumprido.','O que ficou, ficou inteiro.'];
-const S={mfoto:'zoom',mpace:'normal',mf:'',nt:'Feliz Natal',nm:'A mesa cheia, o coração inteiro.',ns:'',pp:'clari',ptrk:'clari',handle:'',tl:'',tr:'clari studio',yr:String(new Date().getFullYear()),tpl:'grade',div:'bim',stops:[],word:'',ny:'',ints:['menos, melhor','corpo forte, mente calma','escrever toda semana'],ratio:'916',jsz:'m',jloop:'nao',fin:'limpo',jl:null,jr:null,cover:'sim',ct:'Retrospectiva',capaB:null,capaM:null,lim:'4',trk:'clari',pal:'clari',bg:'espresso',font:'editorial',frame:'nenhuma',cl:PHRASES[0],len:9,hold:1.5,mst:0,labelsB:DIV.bim.items.map(p=>p.label),labelsM:DIV.mes.items.map(p=>p.label)};
+const S={cm:new Date().getMonth(),cy:String(new Date().getFullYear()),cbg:'bege',mfoto:'zoom',mpace:'normal',mf:'',nt:'Feliz Natal',nm:'A mesa cheia, o coração inteiro.',ns:'',pp:'clari',ptrk:'clari',handle:'',tl:'',tr:'clari studio',yr:String(new Date().getFullYear()),tpl:'grade',div:'bim',stops:[],word:'',ny:'',ints:['menos, melhor','corpo forte, mente calma','escrever toda semana'],ratio:'916',jsz:'m',jloop:'nao',fin:'limpo',jl:null,jr:null,cover:'sim',ct:'Retrospectiva',capaB:null,capaM:null,lim:'4',trk:'clari',pal:'clari',bg:'espresso',font:'editorial',frame:'nenhuma',cl:PHRASES[0],len:9,hold:1.5,mst:0,labelsB:DIV.bim.items.map(p=>p.label),labelsM:DIV.mes.items.map(p=>p.label)};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');if(o.labels&&!o.labelsB)o.labelsB=o.labels;delete o.labels;Object.assign(S,o)}catch(e){}
 if(!DIV[S.div])S.div='bim';if(!PALS[S.pal])S.pal='clari';if(!['2','4','6'].includes(String(S.lim)))S.lim='4';S.lim=String(S.lim);if(S.trk==='own')S.trk=trkOf(S.pal);
 const LIM=()=>+S.lim;
@@ -406,7 +428,7 @@ const PACE={rapido:.8,normal:1.15,calmo:1.6};
 function mPlan(){const st=routeStops(),P=st.map(s=>merc(s.lat,s.lon)),n=st.length,pp=PACE[S.mpace]||1.15;let t=.9;
   const seg=st.map((s,i)=>{const k=Math.min(3,(s.ph||[]).length),a=t,ds=(k?(S.mfoto==='trio'?.6+k*.25+pp*1.1:k*pp+.5):1.3)+(s.f?.5:0),df=i<n-1?Math.min(1.35,.8+Math.hypot(P[i+1].x-P[i].x,P[i+1].y-P[i].y)/2500):0;t+=ds+df;return{a,ds,df}});
   return{st,P,n,pp,seg,L:t+1.5}}
-const mLen=()=>mPlan().L,lenOf=tk=>tk==='mapa'?mLen():S.len;
+const mLen=()=>mPlan().L,lenOf=tk=>tk==='mapa'?mLen():tk==='calendario'?cLen():S.len;
 const wrap2=(x,tx,mw)=>{if(x.measureText(tx).width<=mw)return[tx];const w=tx.split(' ');let best=1,bd=1e9;for(let i=1;i<w.length;i++){const m=Math.max(x.measureText(w.slice(0,i).join(' ')).width,x.measureText(w.slice(i).join(' ')).width);if(m<bd){bd=m;best=i}}return w.length<2?[tx]:[w.slice(0,best).join(' '),w.slice(best).join(' ')]};
 const rgba=(h,a)=>{const v=parseInt(h.slice(1),16);return`rgba(${v>>16},${(v>>8)&255},${v&255},${a})`};
 function drawMapa(x,t,hh){
@@ -557,7 +579,62 @@ function drawNatal(x,t,hh){
   const v=cl((t-tF-.95)/.6);if(v>0){x.globalAlpha=v;x.textAlign='center';let y=1505*KY+Y.dy+(script?122:82)*Math.max(KY,.8);if(S.nm){x.fillStyle=B.ink;x.font=script?F.b(38):F.d(44);x.fillText(S.nm,W/2,y,W-140);y+=62*Math.max(KY,.85)}if(S.ns){x.fillStyle=B.acc;x.font=F.b(32);x.fillText(S.ns,W/2,y,W-140)}x.globalAlpha=1}
   x.restore();
 }
+/* Calendario: one month on linen, each photo hangs from its day, then the highlights step forward */
+const LINEN=[{k:'bege',bg:'#E2D6C1',ink:'#3A2C22',mut:'#5C4636',acc:'#8A4A32'},{k:'cru',bg:'#F3ECE0',ink:'#2A1A0E',mut:'#6B5747',acc:'#A85A38'},{k:'terracota',bg:'#B9653F',ink:'#FFF6EA',mut:'#FBE3D2',acc:'#FFE9CF'},{k:'oliva',bg:'#66704F',ink:'#FAF3EA',mut:'#E3E4D2',acc:'#F0DDB0'},{k:'marinho',bg:'#26364C',ink:'#F7F1E3',mut:'#C3CCD8',acc:'#F2DFA0'},{k:'espresso',bg:'#332216',ink:'#F3E8DA',mut:'#CBB8A5',acc:'#D59A6A'}];
+const calB=()=>LINEN.find(b=>b.k===S.cbg)||LINEN[0];
+const calY=()=>parseInt(S.cy,10)||2026,calN=()=>new Date(calY(),+S.cm+1,0).getDate(),calOff=()=>new Date(calY(),+S.cm,1).getDay();
+const CROT=[-5,4,-3,6,-4,3,-6,5,-2,4,-5,2,-4].map(d=>d*Math.PI/180);
+const cal={};let calHi=null,calVer=0,calC={};
+const calDirty=()=>{calVer++;calC={}};
+const calDays=()=>Object.keys(cal).map(Number).filter(d=>d<=calN()&&cal[d]).sort((a,b)=>a-b);
+const calSample=()=>{const o={};for(let d=1;d<=calN();d++)if(rnd(d*3.7)>.22)o[d]={im:calS[d]||(calS[d]={sample:PALS.clari.samples[(d*3)%8],w:4,h:5})};return o};const calS={};
+const calAuto=ds=>{const k=Math.min(5,ds.length);return ds.length<=5?ds.slice():Array.from({length:k},(_,i)=>ds[Math.round((i+.5)*(ds.length-1)/k)])};
+function calData(){const own=calDays();if(!own.length){const m=calSample(),ds=Object.keys(m).map(Number);return{m,ds,hi:calAuto(ds).slice(0,3),sample:true}}
+  return{m:cal,ds:own,hi:(calHi?own.filter(d=>calHi.has(d)):calAuto(own))}}
+const CH=2.1,CNAT=1.3;
+function cTimes(D){D=D||calData();const t0=1.15,dd=Math.min(.24,3.8/Math.max(1,D.ds.length)),t1=t0+dd*(D.ds.length-1)+.5,th=t1+.45;return{t0,dd,t1,th,L:th+D.hi.length*CH}}
+const cLen=()=>cTimes().L;
+function calLinen(hh,B){const k='l'+hh+B.k;if(calC[k])return calC[k];const c=document.createElement('canvas');c.width=W;c.height=hh;const g=c.getContext('2d'),dk=lum(B.bg)<.5;g.fillStyle=B.bg;g.fillRect(0,0,W,hh);
+  /* soft slubs, wide enough to survive Instagram's compression */
+  let q=1;const th=(n,v)=>{for(let i=0;i<n;i++){q++;const l=90+rnd(q)*420,w=1+rnd(q+.2)*1.8,px=rnd(q+.4)*(v?W:W+300)-(v?0:300),py=rnd(q+.6)*(v?hh+300:hh)-(v?300:0),lite=rnd(q+.8)>.5;g.fillStyle=lite?'#FFFFFF':'#2A1A0E';g.globalAlpha=(dk?.022:.024)+rnd(q+.9)*(dk?.02:.026);v?g.fillRect(px,py,w,l):g.fillRect(px,py,l,w)}};th(Math.round(hh*1.9),0);th(Math.round(hh*1.9),1);
+  g.globalAlpha=1;const r=g.createRadialGradient(540,hh*.45,hh*.25,540,hh*.5,hh*.72);r.addColorStop(0,'rgba(42,26,14,0)');r.addColorStop(1,'rgba(42,26,14,.12)');g.fillStyle=r;g.fillRect(0,0,W,hh);return calC[k]=c}
+function calGeo(hh){const tall=hh>1700,rows=Math.ceil((calOff()+calN())/7),y0=tall?452:322,av=hh-y0-(tall?228:78),P=Math.min(tall?248:206,av/rows),nh=tall?56:46,f=Math.min(1.05,(P-10-nh)/168),cw=(W-92-60)/7;
+  const at=d=>{const i=calOff()+d-1,c=i%7,r=Math.floor(i/7),cx=46+c*(cw+10)+cw/2,y=y0+r*P;return{cx,y,w:128*f,h:168*f,cy:y+nh+84*f,r:CROT[(d-1)%13]}};return{tall,at,nh}}
+/* step the photo down by halves so tiny polaroids stay crisp */
+function calMid(im,w){let c=im.c,cw=im.w,ch=im.h;while(Math.min(cw,ch)>w*2.2){const n=document.createElement('canvas');n.width=Math.round(cw/2);n.height=Math.round(ch/2);const g=n.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(c,0,0,n.width,n.height);c=n;cw=n.width;ch=n.height}return{c,w:cw,h:ch}}
+function calSpr(im,w,h){const k=Math.round(w)+'x'+Math.round(h);if(im.sp&&im.sp.k===k)return im.sp.c;const c=document.createElement('canvas'),m=26;c.width=Math.ceil(w)+2*m;c.height=Math.ceil(h)+2*m;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.shadowColor='rgba(40,24,12,.36)';g.shadowBlur=14;g.shadowOffsetY=6;g.fillStyle='#FBF7EF';g.fillRect(m,m,w,h);g.shadowColor='transparent';const pd=w*.055;cover(g,im.sample?im:calMid(im,w),{x:m+pd,y:m+pd,w:w-2*pd,h:h-pd-w*.17});im.sp={k,c};return c}
+const calPut=(x,im,o,s,a)=>{const c=calSpr(im,o.w,o.h);x.save();x.globalAlpha=a==null?1:a;x.translate(o.cx,o.cy+(o.dy||0));x.rotate(o.r*(s>1?1+(s-1)*3:1));x.scale(s,s);x.drawImage(c,-c.width/2,-c.height/2);x.restore()};
+function drawCal(x,t,hh){
+  hh=hh||H;KY=hh/H;const B=calB(),D=calData(),T=cTimes(D),G=calGeo(hh),ed=S.font==='editorial',F=FONTS.find(f=>f.k===S.font)||FONTS[0],cl=v=>Math.max(0,Math.min(1,v)),mono=z=>ed?`400 ${z}px "Special Elite"`:F.b(Math.round(z*1.15)),N=calN(),mName=MON[+S.cm],big=mName[0].toUpperCase()+mName.slice(1);
+  const sp=(tx,cx,y,ls)=>{if('letterSpacing' in x)x.letterSpacing=ls+'px';x.fillText(tx,cx+ls/2,y);if('letterSpacing' in x)x.letterSpacing='0px'};
+  const base=(c,q)=>{const X=x;x=c;x.save();x.textBaseline='alphabetic';x.drawImage(calLinen(hh,B),0,0);
+    const la=(a,b)=>cl((q-a)/(b||.4)),ty=G.tall?[176,310,358,424,442]:[82,192,224,270,288];x.textAlign='center';
+    let a=la(0);x.globalAlpha=a;x.fillStyle=B.acc;x.font=mono(26);sp(S.cy,W/2,ty[0],10);
+    a=la(.12,.55);x.globalAlpha=a;x.fillStyle=B.ink;x.font=ed?`italic 500 ${G.tall?150:112}px "Cormorant Garamond"`:F.d(G.tall?150:112);x.fillText(big,W/2,ty[1]+(1-ease(a))*26,W-140);
+    a=ease(la(.35));x.globalAlpha=1;x.fillStyle=B.acc;x.fillRect(W/2-60*a,ty[2],120*a,1.5);
+    a=la(.45);x.globalAlpha=a;x.fillStyle=B.mut;x.font=mono(22);['DOM','SEG','TER','QUA','QUI','SEX','SÁB'].forEach((w,i)=>{const cw=(W-152)/7;sp(w,46+i*(cw+10)+cw/2,ty[3],3)});
+    a=ease(la(.45,.6));x.globalAlpha=.38;x.fillStyle=B.ink;x.fillRect(46,ty[4],(W-92)*a,1.5);
+    for(let d=1;d<=N;d++){const g=G.at(d),a2=la(.5+d*.012,.3),has=!!D.m[d];if(a2<=0)continue;x.globalAlpha=a2;x.fillStyle=has?B.acc:B.ink;x.font=ed?`500 ${G.tall?42:36}px "Cormorant Garamond"`:F.b(G.tall?32:28);x.textAlign='center';x.fillText(d,g.cx,g.y+(G.tall?34:30));if(!has){x.globalAlpha=a2*.4;x.beginPath();x.arc(g.cx,g.y+G.nh+6,3.2,0,7);x.fill()}}
+    x.globalAlpha=la(.6);x.fillStyle=B.mut;x.font=mono(22);if(S.tl){x.textAlign='center';sp(S.tl,W/2,G.tall?1774:hh-30,4)}x.restore();x=X};
+  const thread=d=>{const g=G.at(d);x.fillStyle=B.acc;x.globalAlpha=1;x.fillRect(g.cx-.75,g.y+(G.tall?42:36),1.5,16)};
+  x.save();
+  const settled=t>=T.t1+.1;
+  if(!settled){base(x,t);const late=[];D.ds.forEach((d,i)=>{const u=cl((t-T.t0-i*T.dd)/.5);if(u<=0)return;if(u>=1){thread(d);calPut(x,D.m[d].im,G.at(d),1)}else late.push([d,u])});
+    late.forEach(([d,u])=>{const e=ease(u),o=G.at(d);if(u>.7)thread(d);calPut(x,D.m[d].im,{...o,dy:-(1-e)*230},1+.7*(1-e),cl(u*3))})}
+  else{const fk='f'+hh;let f=calC[fk];const sig=calVer+S.cbg+S.cm+S.cy+S.font+S.tl+'|'+D.ds.length+D.sample;if(!f||f.sig!==sig){const c=document.createElement('canvas');c.width=W;c.height=hh;const X=x;x=c.getContext('2d');base(x,9);D.ds.forEach(thread);D.ds.forEach(d=>calPut(x,D.m[d].im,G.at(d),1));x=X;
+      const b=document.createElement('canvas');b.width=90;b.height=Math.round(hh/12);let h2=document.createElement('canvas');h2.width=360;h2.height=Math.round(hh/3);h2.getContext('2d').drawImage(c,0,0,360,h2.height);b.getContext('2d').drawImage(h2,0,0,90,b.height);const b2=document.createElement('canvas');b2.width=360;b2.height=h2.height;const g2=b2.getContext('2d');g2.imageSmoothingQuality='high';let k2=0;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){g2.globalAlpha=1/(++k2);g2.drawImage(b,dx*2.4,dy*2.4,360,b2.height);if(k2===1)g2.drawImage(b,0,0,360,b2.height)}f=calC[fk]={sig,c,b:b2}}
+    x.drawImage(f.c,0,0);
+    const n=D.hi.length,j=Math.floor((t-T.th)/CH);
+    if(n&&t>=T.th&&t<T.th+n*CH){const q=t-T.th-j*CH,rise=ease3(cl(q/.55)),back=ease3(cl((q-CH+.5)/.5)),e=rise*(1-back),d=D.hi[j],o=G.at(d),im=D.m[d].im,
+        veil=Math.min(j===0?1:Math.max(.55,rise),1)*(j===0?rise:1)*(j===n-1?1-back:Math.max(.55,1-back));
+      x.imageSmoothingQuality='high';x.globalAlpha=Math.min(1,veil*1.02);x.drawImage(f.b,0,0,W,hh);x.globalAlpha=veil*.5;x.fillStyle='#1E1208';x.fillRect(0,0,W,hh);x.globalAlpha=1;
+      const ar=Math.min(1.3,Math.max(.72,im.h/im.w)),mh=hh*(G.tall?.56:.62),w1=Math.min(820,mh/(ar+.225)),h1=w1*(ar+.225)*.98,cap=(D.m[d].tx||'').trim(),cy1=hh*(cap?.44:.475),w=o.w+(w1-o.w)*e,h=o.h+(h1-o.h)*e,cx=o.cx+(540-o.cx)*e,cy=o.cy+(cy1-o.cy)*e;
+      photo(x,im,{x:cx-w/2,y:cy-h/2,w,h,r:o.r*(1-e)+(j%2?.022:-.022)*e},{frame:'polaroid',shadow:true,label:e>.25?`${d}${d===1?'º':''} de ${mName}`:'',ls:.082,B,F:ed?FONTS[0]:F,kz:1+.09*cl((q-.3)/1.6)});
+      if(cap){const a=cl((q-.55)/.35)*(1-cl((q-CH+.6)/.25));x.globalAlpha=a;x.fillStyle='#FAF3EA';x.textAlign='center';x.textBaseline='alphabetic';x.font=F.d(Math.round(58*Math.max(KY,.8)));const y=cy1+h1/2+96*Math.max(KY,.8);wrap2(x,cap,W-180).forEach((l,i)=>x.fillText(l,W/2,y+i*66*Math.max(KY,.8),W-120))}}}
+  x.restore();
+}
 function drawScene(x,t,tk,hh){
+  if(tk==='calendario')return drawCal(x,t,hh);
   if(tk==='natal')return drawNatal(x,t,hh);
   if(tk==='janela')return drawJanela(x,t,hh);
   if(tk==='escolho')return drawEscolho(x,t,hh);
@@ -595,7 +672,7 @@ function drawScene(x,t,tk,hh){
   x.restore();
 }
 /* end cover */
-const COVER=2.6,coverOn=()=>S.cover!=='nao'&&!jLoop()&&S.tpl!=='escolho'&&S.tpl!=='mapa'&&S.tpl!=='natal';
+const COVER=2.6,coverOn=()=>S.cover!=='nao'&&!jLoop()&&S.tpl!=='escolho'&&S.tpl!=='mapa'&&S.tpl!=='natal'&&S.tpl!=='calendario';
 const capaKey=()=>S.div==='mes'?'capaM':'capaB';
 function capaSel(){const all=per().map((_,p)=>p),av=all.filter(p=>PH()[p].length),pool=av.length?av:all;
   let c=(S[capaKey()]||[]).filter(p=>pool.includes(p));
@@ -636,11 +713,11 @@ const cv=$('cv'),ctx=cv.getContext('2d');
 /* template cards */
 $('tpls').innerHTML=TPL.map(t=>`<button data-t="${t.k}" aria-pressed="${t.k===S.tpl}"><canvas width="270" height="480"></canvas><b>${t.n}</b><small>${t.desc}</small></button>`).join('');
 let thPend=false;
-const thumbs=()=>{if(thPend)return;thPend=true;requestAnimationFrame(()=>{thPend=false;document.querySelectorAll('#tpls button').forEach(b=>{const x=b.querySelector('canvas').getContext('2d'),tk=b.dataset.t,keep=[S.bg,S.frame,S.pal];if(tk!==S.tpl){const t=TPL.find(o=>o.k===tk);S.pal=tk==='natal'?'natal':S.tpl==='natal'?S.pp:S.pal;S.bg=roleBg(t.bg);S.frame=t.frame}x.setTransform(.25,0,0,.25,0,0);draw(x,lenOf(tk)+(tk==='natal'?1:Math.min(S.hold,.7)),tk);[S.bg,S.frame,S.pal]=keep})})};
+const thumbs=()=>{if(thPend)return;thPend=true;requestAnimationFrame(()=>{thPend=false;document.querySelectorAll('#tpls button').forEach(b=>{const x=b.querySelector('canvas').getContext('2d'),tk=b.dataset.t,keep=[S.bg,S.frame,S.pal];if(tk!==S.tpl){const t=TPL.find(o=>o.k===tk);S.pal=tk==='natal'?'natal':S.tpl==='natal'?S.pp:S.pal;S.bg=roleBg(t.bg);S.frame=t.frame}x.setTransform(.25,0,0,.25,0,0);draw(x,lenOf(tk)+(tk==='calendario'?.2:tk==='natal'?1:Math.min(S.hold,.7)),tk);[S.bg,S.frame,S.pal]=keep})})};
 const chips=(id,list,key,inner,after)=>{const el=$(id);el.innerHTML=list.map(o=>`<button data-k="${o.k}" aria-pressed="${o.k===S[key]}">${inner(o)}</button>`).join('');
   el.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S[key]=b.dataset.k;sync();save();if(after)after();else{draw(ctx,cur,S.tpl);thumbs()}}};
 const ratUI=()=>{$('rats').querySelectorAll('button').forEach(b=>{b.disabled=false;b.setAttribute('aria-pressed',S.ratio===b.dataset.k)});$('ratNote').textContent=''};
-const sync=()=>{[['bgs','bg'],['nbgs','bg'],['fonts','font'],['frames','frame'],['divs','div'],['pals','pal'],['lims','lim'],['trks','trk'],['covs','cover'],['rats','ratio'],['jszs','jsz'],['jloops','jloop'],['fins','fin'],['mfotos','mfoto'],['mpaces','mpace']].forEach(([id,k])=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S[k])));document.querySelectorAll('#tpls button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.tpl));if($('rats').children.length)ratUI()};
+const sync=()=>{[['cbgs','cbg'],['bgs','bg'],['nbgs','bg'],['fonts','font'],['frames','frame'],['divs','div'],['pals','pal'],['lims','lim'],['trks','trk'],['covs','cover'],['rats','ratio'],['jszs','jsz'],['jloops','jloop'],['fins','fin'],['mfotos','mfoto'],['mpaces','mpace']].forEach(([id,k])=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S[k])));document.querySelectorAll('#tpls button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.tpl));if($('rats').children.length)ratUI()};
 const bgChips=()=>['bgs','nbgs'].forEach(id=>chips(id,BGL(),'bg',b=>`<span class="dot" style="background:${b.bg}"></span>${b.k}`));bgChips();
 chips('pals',PALK.map(k=>({k,...PALS[k]})),'pal',o=>`<span style="display:flex;gap:3px">${o.samples.slice(0,3).map(c=>`<span class="dot" style="background:${c}"></span>`).join('')}</span>${o.n}`,()=>{S.bg=roleBg(TPL.find(o=>o.k===S.tpl).bg);if(TRACKS[S.trk]&&S.tpl!=='natal'){S.trk=trkOf(S.pal);applyTrack()}bgChips();sync();save();render()});
 chips('fonts',FONTS,'font',f=>`<span style="font:${f.css}">${f.n}</span>`);
@@ -654,6 +731,7 @@ $('mf').value=S.mf||'';$('mf').oninput=()=>{S.mf=$('mf').value.trim();save();sto
 chips('jszs',[{k:'p',n:'pequena'},{k:'m',n:'média'},{k:'g',n:'grande'}],'jsz',o=>o.n,()=>{stopPlay();setT(Math.min(cur,S.len));thumbs()});
 chips('jloops',[{k:'nao',n:'termina na última foto'},{k:'sim',n:'volta à primeira, em loop'}],'jloop',o=>o.n,()=>{stopPlay();renderCapas();$('scr').max=total();setT(total())});
 {const [l,r]=jTexts();$('jl').value=l;$('jr').value=r;$('jl').oninput=()=>{S.jl=$('jl').value;save();draw(ctx,cur,S.tpl);thumbs()};$('jr').oninput=()=>{S.jr=$('jr').value;save();draw(ctx,cur,S.tpl);thumbs()}}
+chips('cbgs',LINEN,'cbg',b=>`<span class="dot" style="background:${b.bg}"></span>${b.k}`,()=>{calPrev()});
 chips('covs',[{k:'sim',n:'com capa'},{k:'nao',n:'sem capa'}],'cover',o=>o.n,()=>{stopPlay();render();setT(total())});
 chips('lims',[{k:'2',n:'2 fotos'},{k:'4',n:'até 4 fotos'},{k:'6',n:'até 6 fotos'}],'lim',o=>o.n,()=>{stopPlay();const m=LIM();Object.values(store).forEach(st=>st.ph.forEach((a,i)=>{const ex=st.ex[i];st.sel[i]=-1;if(a.length>m){st.ex[i]=a.slice(m-1,-1).concat(ex);st.ph[i]=a.slice(0,m-1).concat(a[a.length-1])}else if(a.length&&a.length<m&&ex.length){const bk=ex.splice(0,m-a.length);st.ph[i]=a.slice(0,-1).concat(bk,a[a.length-1])}}));render()});
 $('tpls').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const t=TPL.find(x=>x.k===b.dataset.t),was=S.tpl;stopPlay();
@@ -668,8 +746,8 @@ clp.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;cons
 
 /* mode: retrospectiva vs quadro */
 let coverMode=false;
-function renderMode(){const qb=S.tpl==='escolho',qm=S.tpl==='mapa',qn=S.tpl==='natal',q=qb||qm||qn;$('secNatal').hidden=!qn;$('nbgWrap').hidden=!qn;$('len').closest('label').hidden=qm;$('coverBtn').textContent=qn?'salvar o cartão como imagem':'salvar a capa como imagem';if(qn||coverMode){$('coverMsg').textContent=qn?'O quadro final vira um cartão para mandar no WhatsApp ou postar nos Stories.':'Use a capa como capa do Reel ou poste sozinha nos Stories.'}coverMode=qn;$('secBoard').hidden=!qb;$('secMapa').hidden=!qm;$('secPeriods').hidden=q;$('secFrase').hidden=q;$('secCapa').hidden=q;$('coverBtn').hidden=q&&!qn;$('coverMsg').hidden=q&&!qn;
-  const q3=q&&!qn;$('stepTrilha').textContent=(q3?'3':'4')+' · Trilha';$('stepGerar').textContent=(q3?'4':'5')+' · Gerar o vídeo';renderBoard();renderNatal();if(qm){loadMap();renderStops()}}
+function renderMode(){const qb=S.tpl==='escolho',qm=S.tpl==='mapa',qn=S.tpl==='natal',qc=S.tpl==='calendario',q=qb||qm||qn||qc;$('secCal').hidden=!qc;$('pals').hidden=qc;['bgs','frames'].forEach(k=>$(k).parentNode.hidden=qc);$('secNatal').hidden=!qn;$('nbgWrap').hidden=!qn;$('len').closest('label').hidden=qm||qc;$('coverBtn').textContent=qc?'salvar o calendário como imagem':qn?'salvar o cartão como imagem':'salvar a capa como imagem';if(qn||qc||coverMode){$('coverMsg').textContent=qc?'O mês completo, parado, para postar nos Stories ou no feed.':qn?'O quadro final vira um cartão para mandar no WhatsApp ou postar nos Stories.':'Use a capa como capa do Reel ou poste sozinha nos Stories.'}coverMode=qn||qc;$('secBoard').hidden=!qb;$('secMapa').hidden=!qm;$('secPeriods').hidden=q;$('secFrase').hidden=q;$('secCapa').hidden=q;$('coverBtn').hidden=q&&!qn&&!qc;$('coverMsg').hidden=q&&!qn&&!qc;
+  const q3=q&&!qn;$('stepTrilha').textContent=(q3?'3':'4')+' · Trilha';$('stepGerar').textContent=(q3?'4':'5')+' · Gerar o vídeo';renderBoard();renderNatal();if(qc)renderCal();if(qm){loadMap();renderStops()}}
 function renderBoard(){$('boardStrip').innerHTML=board.map((b,i)=>`<button data-i="${i}" style="background-image:url(${b.thumb})" aria-label="Tirar a foto ${i+1} do quadro"></button>`).join('');
   $('boardStrip').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;board.splice(+b.dataset.i,1);renderBoard();thumbs();setT(Math.min(cur,total()))}}
 $('boardIn').onchange=async e=>{const fs=[...e.target.files].slice(0,Math.max(0,9-board.length));e.target.value='';let i=0;for(const f of fs){i++;$('boardMsg').textContent=`adicionando ${i} de ${fs.length}…`;try{board.push(await decode(f))}catch(_){}}
@@ -685,6 +763,40 @@ function renderNatal(){const el=$('natalStrip'),n=natalPh.length;if(nSel>=n)nSel
   el.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const i=+b.dataset.i;nSel=nSel===i?-1:i;renderNatal()}}
 $('natalIn').onchange=async e=>{const all=[...e.target.files],fs=all.slice(0,Math.max(0,10-natalPh.length));e.target.value='';let i=0;for(const f of fs){i++;$('natalMsg').textContent=`adicionando ${i} de ${fs.length}…`;try{natalPh.push(await decode(f))}catch(_){}}
   nSel=-1;renderNatal();if(all.length>fs.length)$('natalMsg').textContent=`Usei ${fs.length} de ${all.length} fotos: a árvore leva até 10.`;thumbs();stopPlay();setT(total())};
+/* calendario */
+let cSel=0,cMove=false;
+const calPrev=d=>{const D=calData(),T=cTimes(D),i=d?D.hi.indexOf(d):-1;stopPlay();$('scr').max=total();setT(i>=0?T.th+i*CH+1.2:total());thumbs()};
+const calGone=()=>{calDirty();save();renderCal()};
+function renderCal(){$('cy').value=S.cy;$('cms').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===+S.cm));
+  const N=calN(),D=calData(),own=!D.sample,hi=own?D.hi:[];if(cSel>N)cSel=0;let h='';for(let i=0;i<calOff();i++)h+='<span></span>';
+  for(let d=1;d<=N;d++){const o=cal[d];h+=`<button data-d="${d}" class="${o?'has':''} ${d===cSel?'on':''} ${hi.includes(d)?'hi':''}" ${o?`style="background-image:url(${o.im.thumb})"`:''} aria-label="Dia ${d}${o?', com foto':', vazio'}${hi.includes(d)?', em destaque':''}">${d}</button>`}
+  $('cgrid').innerHTML=h;const box=$('cday');box.innerHTML='';
+  if(cSel){const o=cal[cSel],row=document.createElement('div');row.className='acts';row.style.alignItems='center';const mk=(tx,fn)=>{const b=document.createElement('button');b.className='link';b.textContent=tx;b.onclick=fn;row.append(b)};
+    const lb=document.createElement('label');lb.className='btn add';lb.textContent=(o?'trocar a foto do dia ':'colocar foto no dia ')+cSel;const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.setAttribute('aria-label',lb.textContent);inp.onchange=async()=>{const f=inp.files[0],d=cSel;if(!f)return;try{const im=await decode(f,1100);cal[d]={im,fs:[f],i:0,tx:o?o.tx:''};calGone();calPrev(d)}catch(e){$('calMsg').textContent='Não consegui abrir essa foto. Tente outra.'}};lb.append(inp);row.append(lb);
+    if(o){if(o.fs.length>1)mk(`outra deste dia (${o.i+1} de ${o.fs.length})`,async()=>{const d=cSel,k=(o.i+1)%o.fs.length;try{const im=await decode(o.fs[k],1100);o.im=im;o.i=k;calGone();calPrev(d)}catch(e){$('calMsg').textContent='Não consegui abrir a outra foto.'}});
+      mk(hi.includes(cSel)?'tirar do destaque':'pôr em destaque',()=>{const st=new Set(D.hi);if(st.has(cSel))st.delete(cSel);else{if(st.size>=7){$('calMsg').textContent='O vídeo leva até 7 destaques. Tire um antes.';return}st.add(cSel)}calHi=st;calGone();calPrev(cSel)});
+      mk(cMove?'cancelar a mudança':'mudar de dia',()=>{cMove=!cMove;$('calMsg').textContent=cMove?`Toque no dia para onde vai a foto do dia ${cSel}. Se já houver foto lá, as duas trocam de lugar.`:'';renderCal()});
+      mk('tirar a foto',()=>{const d=cSel;delete cal[d];if(calHi)calHi.delete(d);calGone();calPrev()})}
+    box.append(row);
+    if(o&&hi.includes(cSel)){const l=document.createElement('label');l.innerHTML='<span class="lbl">legenda do destaque</span>';const i=document.createElement('input');i.type='text';i.maxLength=60;i.placeholder='uma frase para este dia (opcional)';i.value=o.tx||'';i.oninput=()=>{o.tx=i.value;calPrev(cSel)};l.append(i);box.append(l)}}
+  $('calInfo').textContent=own?`${D.ds.length} de ${N} dias com foto · ${hi.length} ${hi.length===1?'destaque':'destaques'} (bolinha terracota) · vídeo de ${fmt(total())} s. Toque num dia para trocar, mudar ou destacar.`:'Toque num dia para colocar uma foto só nele.'}
+$('cgrid').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=+b.dataset.d;
+  if(cMove&&cSel&&d!==cSel){const a=cal[cSel],c=cal[d];if(calHi){const x=calHi.has(cSel),y=calHi.has(d);x?calHi.add(d):calHi.delete(d);y?calHi.add(cSel):calHi.delete(cSel)}cal[d]=a;if(c)cal[cSel]=c;else delete cal[cSel];cMove=false;$('calMsg').textContent='';cSel=d;calGone();calPrev(d);return}
+  cMove=false;cSel=cSel===d?0:d;renderCal();if(cSel&&cal[cSel])calPrev(cSel)};
+$('calIn').onchange=async e=>{const files=[...e.target.files];e.target.value='';if(!files.length)return;const msg=$('calMsg');msg.textContent='lendo as datas das fotos…';
+  const its=[];for(const f of files){let d=await photoDate(f);if(!d&&f.lastModified&&Date.now()-f.lastModified>6e5)d=new Date(f.lastModified);its.push({f,d})}
+  const dated=its.filter(i=>i.d),key=d=>d.getFullYear()*12+d.getMonth();let moved='';
+  if(dated.length&&!calDays().length&&!dated.some(i=>key(i.d)===calY()*12+ +S.cm)){const c={};dated.forEach(i=>c[key(i.d)]=(c[key(i.d)]||0)+1);const k=+Object.keys(c).sort((a,b)=>c[b]-c[a])[0];S.cm=k%12;S.cy=String(Math.floor(k/12));moved=`As fotos são de ${MON[S.cm]}, então mudei o mês. `}
+  const cur0=calY()*12+ +S.cm,by={},nod=[];let out=0,extra=0;its.forEach(i=>{if(!i.d)nod.push(i);else if(key(i.d)===cur0)(by[i.d.getDate()]=by[i.d.getDate()]||[]).push(i.f);else out++});
+  const N=calN();let fail=0,left=0;for(let d=1;d<=N&&nod.length;d++)if(!cal[d]&&!by[d])by[d]=[nod.shift().f];left=nod.length;const nd=its.filter(i=>!i.d).length-left;
+  const ds=Object.keys(by).map(Number).sort((a,b)=>a-b);let k=0,put=0;
+  for(const d of ds){k++;msg.textContent=`organizando o dia ${d}, ${k} de ${ds.length}…`;if(cal[d]){cal[d].fs=cal[d].fs.concat(by[d]).slice(0,12);extra+=by[d].length;continue}
+    let im=null,i=0;for(;i<by[d].length;i++){try{im=await decode(by[d][i],1100);break}catch(_){fail++}}if(im){cal[d]={im,fs:by[d].slice(i,i+12),i:0,tx:''};put++;extra+=by[d].length-i-1}}
+  cSel=0;calGone();calPrev();
+  msg.textContent=moved+`${put} ${put===1?'dia preenchido':'dias preenchidos'}.`+(extra?` ${extra} ${extra===1?'foto repetida':'fotos repetidas'} no mesmo dia: toque no dia para escolher outra.`:'')+(nd?` ${nd} sem data ${nd===1?'foi para um dia vazio':'foram para dias vazios'}, confira.`:'')+(out?` ${out} ${out===1?'é':'são'} de outro mês e ${out===1?'ficou':'ficaram'} de fora.`:'')+(left?` ${left} sem data ${left===1?'ficou':'ficaram'} de fora, sem dia vazio.`:'')+(fail?` ${fail} não ${fail===1?'abriu':'abriram'}.`:'')};
+$('cms').innerHTML=MON.map((m,i)=>`<button data-k="${i}">${m.slice(0,3)}</button>`).join('');
+$('cms').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S.cm=+b.dataset.k;calGone();calPrev()};
+$('cy').oninput=()=>{if(/^\d{4}$/.test($('cy').value)){S.cy=$('cy').value;calGone();calPrev()}};
 const natChips=()=>{[['ntc','nt',NT],['nmc','nm',NM]].forEach(([id,k,l])=>{$(id).innerHTML=l.map((p,i)=>`<button data-i="${i}" aria-pressed="${S[k]===p}">${p}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S[k]=l[+b.dataset.i];$(k).value=S[k];save();natChips();stopPlay();setT(total());thumbs()}})};
 ['nt','nm','ns'].forEach(k=>{$(k).value=S[k]||'';$(k).oninput=()=>{S[k]=$(k).value;save();natChips();stopPlay();setT(total());thumbs()}});natChips();
 $('word').value=S.word||'';$('ny').value=nextYear();['int0','int1','int2'].forEach((id,i)=>{$(id).value=(S.ints||[])[i]||''});
@@ -693,7 +805,7 @@ $('ny').oninput=()=>{S.ny=$('ny').value.trim();save();draw(ctx,cur,S.tpl);thumbs
 ['int0','int1','int2'].forEach((id,i)=>{$(id).oninput=()=>{S.ints=S.ints||[];S.ints[i]=$(id).value;save();setT(total());thumbs()}});
 $('addStop').onclick=()=>{(S.stops||(S.stops=[])).push({q:''});save();renderStops();const ins=document.querySelectorAll('#stops [data-si]');if(ins.length)ins[ins.length-1].focus()};
 /* playback */
-const total=()=>lenOf(S.tpl)+S.hold+(coverOn()?COVER:0)+(jLoop()?JBACK:0)+(S.tpl==='natal'?NAT:0);
+const total=()=>lenOf(S.tpl)+S.hold+(coverOn()?COVER:0)+(jLoop()?JBACK:0)+(S.tpl==='natal'?NAT:0)+(S.tpl==='calendario'?CNAT:0);
 const sizeCanvas=()=>{const hh=jH();if(cv.height!==hh)cv.height=hh;cv.style.aspectRatio='1080/'+hh};let playing=false,raf=0,cur=0;
 const setT=t=>{sizeCanvas();cur=t;$('scr').value=t;$('tLbl').textContent=fmt(t)+' / '+fmt(total())+' s';draw(ctx,t,S.tpl)};
 const stopPlay=()=>{playing=false;cancelAnimationFrame(raf);$('playBtn').textContent='play';if(audio.src)audio.pause()};
@@ -721,9 +833,9 @@ function renderPers(){
     if(a==='rm'){arr.splice(j,1);sel[p]=-1}else if(a==='stay'){arr.push(arr.splice(j,1)[0]);sel[p]=arr.length-1}else{const k=j+(+a);if(k<0||k>=arr.length)return;[arr[j],arr[k]]=[arr[k],arr[j]];sel[p]=k}
     render()});
 }
-async function decode(f){
+async function decode(f,capMax){
   let bmp;try{bmp=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){bmp=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=URL.createObjectURL(f)})}
-  const iw=bmp.width,ih=bmp.height,cap=nP()*LIM()>30?1300:1700,s=Math.min(1,cap/Math.max(iw,ih)),c=document.createElement('canvas');c.width=Math.round(iw*s);c.height=Math.round(ih*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  const iw=bmp.width,ih=bmp.height,cap=capMax||(nP()*LIM()>30?1300:1700),s=Math.min(1,cap/Math.max(iw,ih)),c=document.createElement('canvas');c.width=Math.round(iw*s);c.height=Math.round(ih*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
   const t=document.createElement('canvas'),ts=160/Math.min(c.width,c.height);t.width=Math.round(c.width*ts);t.height=Math.round(c.height*ts);t.getContext('2d').drawImage(c,0,0,t.width,t.height);
   if(bmp.close)bmp.close();return{c,w:c.width,h:c.height,thumb:t.toDataURL('image/jpeg',.7)};
 }
@@ -778,12 +890,12 @@ const audioGraph=()=>{if(actx)return;const AC=window.AudioContext||window.webkit
 
 /* record */
 let blob=null,ext='mp4',downloads=null,recTpl='';
-const vName=()=>(recTpl==='natal'?'clari-natal-':recTpl==='mapa'?'clari-viagens-':'clari-retrospectiva-')+S.yr;
+const vName=()=>recTpl==='calendario'?`clari-calendario-${MON[+S.cm].replace('ç','c')}-${S.cy}`:(recTpl==='natal'?'clari-natal-':recTpl==='mapa'?'clari-viagens-':'clari-retrospectiva-')+S.yr;
 if(window.claude&&claude.use)claude.use('downloads').then(d=>{downloads=d}).catch(()=>{});else downloads={save:async({filename,data})=>{const f=new File([data],filename,{type:data.type});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return{status:'saved'}}catch(e){if(e&&e.name==='AbortError')throw{code:'declined'}}}const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.appendChild(a);a.click();a.remove();return{status:'saved'}}};
 const pickMime=()=>['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||'';
-const lock=on=>{['makeBtn','playBtn','scr','saveBtn'].forEach(id=>$(id).disabled=on);document.querySelectorAll('.wrap input,.chips button,.tpls button,.acts button,.strip button').forEach(el=>el.disabled=on)};
+const lock=on=>{['makeBtn','playBtn','scr','saveBtn'].forEach(id=>$(id).disabled=on);document.querySelectorAll('.wrap input,.chips button,.tpls button,.acts button,.strip button,.cgrid button').forEach(el=>el.disabled=on)};
 $('makeBtn').onclick=async()=>{
-  stopPlay();if(S.tpl==='natal'?!natalPh.length:S.tpl==='mapa'?(S.stops||[]).filter(s=>s.c).length<2:S.tpl==='escolho'?!board.length:!PH().some(a=>a.length)){$('status').textContent=S.tpl==='mapa'?'Escreva pelo menos duas cidades no passo 2.':'Escolha as suas fotos primeiro, no passo 2.';$({natal:'secNatal',mapa:'secMapa',escolho:'secBoard'}[S.tpl]||'photosHead').scrollIntoView({behavior:'smooth'});return}if(!window.MediaRecorder||!cv.captureStream){$('status').textContent='Este navegador não grava vídeo a partir da página. Abra no Safari ou no Chrome atualizado.';return}
+  stopPlay();if(S.tpl==='calendario'?!calDays().length:S.tpl==='natal'?!natalPh.length:S.tpl==='mapa'?(S.stops||[]).filter(s=>s.c).length<2:S.tpl==='escolho'?!board.length:!PH().some(a=>a.length)){$('status').textContent=S.tpl==='mapa'?'Escreva pelo menos duas cidades no passo 2.':'Escolha as suas fotos primeiro, no passo 2.';$({calendario:'secCal',natal:'secNatal',mapa:'secMapa',escolho:'secBoard'}[S.tpl]||'photosHead').scrollIntoView({behavior:'smooth'});return}if(!window.MediaRecorder||!cv.captureStream){$('status').textContent='Este navegador não grava vídeo a partir da página. Abra no Safari ou no Chrome atualizado.';return}
   await document.fonts.ready;
   const hasMusic=!!audio.src;if(hasMusic){audioGraph();if(actx&&actx.state==='suspended')await actx.resume()}
   const stream=cv.captureStream(30);if(hasMusic&&dest)dest.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr));
@@ -805,12 +917,12 @@ $('makeBtn').onclick=async()=>{
   $('saveBtn').style.display=downloads?'flex':'none';
   if(CTA.url){const c=$('cta');c.innerHTML='';const pp=document.createElement('p');pp.style.margin='0 0 12px';pp.textContent=CTA.text;const aa=document.createElement('a');aa.href=CTA.url;aa.className='btn';aa.style.color='var(--btnInk)';aa.style.textDecoration='none';aa.textContent=CTA.btn;c.append(pp,aa);c.style.display='block'}
 };
-$('coverBtn').onclick=async()=>{const nat=S.tpl==='natal';if(nat&&!natalPh.length){$('coverMsg').textContent='Escolha as fotos do Natal primeiro, no passo 2.';return}if(!nat)drawCover(cctx,3);if(!downloads){$('coverMsg').textContent='Abra o fim da prévia e tire um print para guardar.';return}
-  const hh=jH(),oc=document.createElement('canvas');oc.width=W;oc.height=hh;if(nat)drawNatal(oc.getContext('2d'),total(),hh);else coverBlit(oc.getContext('2d'),hh);postFX(oc.getContext('2d'),hh);const bl=await new Promise(r=>oc.toBlob(r,'image/png'));try{await downloads.save({filename:`clari-${nat?'cartao-natal':'capa'}-${S.yr}.png`,data:bl});$('coverMsg').textContent=nat?'Cartão salvo.':'Capa salva.'}catch(e){$('coverMsg').textContent=e&&e.code==='declined'?'Salvamento cancelado.':'Não foi possível salvar agora. Tente de novo.'}};
+$('coverBtn').onclick=async()=>{const nat=S.tpl==='natal',cl2=S.tpl==='calendario';if(cl2&&!calDays().length){$('coverMsg').textContent='Escolha as fotos do mês primeiro, no passo 2.';return}if(nat&&!natalPh.length){$('coverMsg').textContent='Escolha as fotos do Natal primeiro, no passo 2.';return}if(!nat&&!cl2)drawCover(cctx,3);if(!downloads){$('coverMsg').textContent='Abra o fim da prévia e tire um print para guardar.';return}
+  const hh=jH(),oc=document.createElement('canvas');oc.width=W;oc.height=hh;if(cl2)drawCal(oc.getContext('2d'),total(),hh);else if(nat)drawNatal(oc.getContext('2d'),total(),hh);else coverBlit(oc.getContext('2d'),hh);postFX(oc.getContext('2d'),hh);const bl=await new Promise(r=>oc.toBlob(r,'image/png'));try{await downloads.save({filename:cl2?`clari-calendario-${MON[+S.cm].replace('ç','c')}-${S.cy}.png`:`clari-${nat?'cartao-natal':'capa'}-${S.yr}.png`,data:bl});$('coverMsg').textContent=cl2?'Calendário salvo.':nat?'Cartão salvo.':'Capa salva.'}catch(e){$('coverMsg').textContent=e&&e.code==='declined'?'Salvamento cancelado.':'Não foi possível salvar agora. Tente de novo.'}};
 $('saveBtn').onclick=async()=>{if(!blob||!downloads)return;try{await downloads.save({filename:`${vName()}.${ext}`,data:blob});$('status').textContent='Vídeo salvo.'}catch(e){const c=e&&e.code;$('status').textContent=c==='declined'?'Salvamento cancelado.':c==='host_unavailable'?'Este app não salva arquivos. Abra a página num navegador ou computador para salvar.':c==='rejected_extension'?'Este formato não pode ser salvo aqui.':'Não foi possível salvar agora. Tente de novo em instantes.'}};
 
 render();
-if(document.fonts){Promise.all(['italic 400 40px "Cormorant Garamond"','300 40px Jost','400 40px Jost','400 40px "IBM Plex Mono"','400 40px "Pinyon Script"'].map(f=>document.fonts.load(f).catch(()=>{}))).then(()=>{draw(ctx,cur,S.tpl);thumbs()})}
+if(document.fonts){Promise.all(['italic 400 40px "Cormorant Garamond"','300 40px Jost','400 40px Jost','400 40px "IBM Plex Mono"','400 40px "Pinyon Script"','500 40px "Cormorant Garamond"','italic 500 40px "Cormorant Garamond"','400 40px "Special Elite"'].map(f=>document.fonts.load(f).catch(()=>{}))).then(()=>{calDirty();draw(ctx,cur,S.tpl);thumbs()})}
 }
 </script>
 </body>
