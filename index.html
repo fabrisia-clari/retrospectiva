@@ -193,6 +193,8 @@ details.fine .fset{margin:0 0 22px}
   <h2 class="step">2 · As suas vitórias</h2>
   <p class="note" style="margin:8px 0 0">Toque no que você viveu este ano. A frase não é a sua? Toque nela e escreva outra embaixo.</p>
   <div class="fset" style="margin:16px 0 0"><div><span class="lbl">tamanho do quadro</span><div class="chips" id="wns"></div></div></div>
+  <label class="btn add big">escolher de 5 a 15 fotos<input type="file" accept="image/*" multiple id="winIn" aria-label="Escolher de 5 a 15 fotos para o quadro"></label>
+  <p class="note" id="winMsg">Cada foto ocupa um quadradinho e aparece grande antes de entrar no lugar. As fotos são opcionais.</p>
   <div class="wgrid" id="wgrid"></div>
   <div id="wcell"></div>
   <p class="note" id="winInfo"></p>
@@ -608,7 +610,7 @@ const winN=()=>S.wn==='5'?5:4,winTx=i=>S.ws&&S.ws[i]!=null?S.ws[i]:WINS[i];
 const winOwn=()=>(S.wk||[]).filter(i=>i<winN()**2).sort((a,b)=>a-b);
 const winMarks=()=>{const o=winOwn();if(o.length)return o;const n=winN(),r=[];for(let i=0;i<n;i++)r.push(i*n+i);for(let i=0;i<n-1;i++)r.push((n-1)*n+i);r.push(n===4?6:7);return r.sort((a,b)=>a-b)};
 const winLines=m=>{const n=winN(),k=new Set(m),L=[];for(let r=0;r<n;r++){L.push(Array.from({length:n},(_,i)=>r*n+i));L.push(Array.from({length:n},(_,i)=>i*n+r))}L.push(Array.from({length:n},(_,i)=>i*n+i));L.push(Array.from({length:n},(_,i)=>i*n+n-1-i));return L.filter(l=>l.every(i=>k.has(i)))};
-function wTimes(){const m=winMarks(),n=winN()**2,ln=winLines(m).length,t0=.9,dc=n===16?.055:.036,tm=t0+n*dc+.55,dm=Math.min(.55,6.5/Math.max(1,m.length)),tl=tm+m.length*dm+.35;return{t0,dc,tm,dm,tl,L:tl+Math.min(3,ln)*.45+.5}}
+function wTimes(){const m=winMarks(),n=winN()**2,ln=winLines(m).length,t0=.9,dc=n===16?.055:.036,tm=t0+n*dc+.55,np=m.filter(i=>winPh[i]).length,dt=Math.min(.55,6.5/Math.max(1,m.length)),pf=np>10?.9:1.05,st={};let c=tm;m.forEach(i=>{st[i]=c;c+=winPh[i]?pf:dt});const tl=c+.35;return{t0,dc,tm,st,pf,tl,L:tl+Math.min(3,ln)*.45+.5}}
 const wLen=()=>wTimes().L;
 function winBack(hh,B){const k=[hh,B.bg,winVer].join('|');if(winC.k===k)return winC.c;let c=document.createElement('canvas');c.width=300;c.height=Math.round(300*hh/W);let g=c.getContext('2d');const w=c.width,h=c.height;
   if(winBgIm)cover(g,winBgIm,{x:0,y:0,w,h});
@@ -628,22 +630,27 @@ function drawWin(x,t,hh){
   x.save();x.globalAlpha=1;x.beginPath();x.rect(0,0,W*ease(a2)*1.02,hh);x.clip();const ts=tall?196:148;x.font=script?`400 ${ts}px "Pinyon Script"`:F.d(Math.round(ts*.8));x.fillText(S.wt||'',W/2,yB,W-120);x.restore();
   // grid
   const gp=n===4?16:12,y0=tall?556:300,cw=(W-140-(n-1)*gp)/n,ch=Math.min(cw,(hh-y0-(tall?330:160)-(n-1)*gp)/n),box=i=>({x:70+(i%n)*(cw+gp),y:y0+Math.floor(i/n)*(ch+gp),w:cw,h:ch}),rr=Math.min(cw,ch)*.17;
-  const lines=winLines(M).slice(0,3),lit=new Map();lines.forEach((l,k)=>l.forEach((i,j)=>{const v=cl((t-T.tl-k*.45-j*.07)/.3);if(v>(lit.get(i)||0))lit.set(i,v)}));
-  const cell=i=>{const u=cl((t-T.t0-(Math.floor(i/n)*1.6+i%n)*T.dc*n/(1.6*(n-1)+n)*2.2)/.42);if(u<=0)return;const e=ease(u),mi=M.indexOf(i),v=mi<0?0:cl((t-T.tm-mi*T.dm)/.5),pop=v>0&&v<1?Math.sin(Math.PI*v)*.1:0,sc=(.8+.2*e)*(1+pop),b=box(i),im=winPh[i];
+  const lines=winLines(M),lst=Math.min(.45,1.35/Math.max(1,lines.length)),lit=new Map();lines.forEach((l,k)=>l.forEach((i,j)=>{const v=cl((t-T.tl-k*lst-j*.07)/.3);if(v>(lit.get(i)||0))lit.set(i,v)}));
+  const vOf=i=>M.includes(i)?winPh[i]?cl((t-T.st[i]-T.pf)/.35):cl((t-T.st[i])/.5):0;
+  const cell=i=>{const u=cl((t-T.t0-(Math.floor(i/n)*1.6+i%n)*T.dc*n/(1.6*(n-1)+n)*2.2)/.42);if(u<=0)return;const e=ease(u),v=vOf(i),pop=v>0&&v<1?Math.sin(Math.PI*v)*(winPh[i]?.05:.1):0,sc=(.8+.2*e)*(1+pop),b=box(i),im=winPh[i];
     x.save();x.globalAlpha=u;x.translate(b.x+b.w/2,b.y+b.h/2+(1-e)*50);x.scale(sc,sc);const p=(m=0)=>{x.beginPath();x.roundRect(-b.w/2-m,-b.h/2-m,b.w+2*m,b.h+2*m,rr+m)};
     x.shadowColor='rgba(20,10,4,.22)';x.shadowBlur=18;x.shadowOffsetY=6;p();x.fillStyle=v>0?'#FFF3D9':'rgba(255,252,246,.86)';x.fill();x.shadowColor='transparent';
     const tx=(winTx(i)||'').trim();let fs=n===4?31:24;const fam=z=>S.font==='maquina'?F.b(z):`400 ${z}px Jost`;x.font=fam(fs);let ls=wrapN(x,tx,b.w-28);const maxL=v>0?3:4;while((ls.length>maxL||ls.some(l=>x.measureText(l).width>b.w-20))&&fs>16){fs-=1.5;x.font=fam(fs);ls=wrapN(x,tx,b.w-28)}
     const lh=fs*1.17,text=(cy,c,a)=>{x.globalAlpha=u*a;x.fillStyle=c;x.textAlign='center';x.font=fam(fs);ls.forEach((l,k)=>x.fillText(l,0,cy+(k-(ls.length-1)/2)*lh+fs*.34))};
     if(v<=0)text(0,'#4A382A',1);
-    else if(im){const w2=ease(v);x.save();p();x.clip();cover(x,im,{x:-b.w/2,y:-b.h/2,w:b.w,h:Math.max(b.h,Math.min(b.h*1.3,b.w*im.h/im.w))},1.22-.2*w2);x.globalAlpha=u*(1-w2);x.fillStyle='#FFF3D9';x.fillRect(-b.w/2,-b.h/2,b.w,b.h);x.globalAlpha=u*w2;const g=x.createLinearGradient(0,-b.h*.12,0,b.h/2);g.addColorStop(0,'rgba(20,10,4,0)');g.addColorStop(.55,'rgba(20,10,4,.62)');g.addColorStop(1,'rgba(20,10,4,.82)');x.fillStyle=g;x.fillRect(-b.w/2,-b.h/2,b.w,b.h);x.restore();
-      text(b.h/2-14-ls.length*lh/2,'#FFF9EF',w2);x.globalAlpha=u;const r=b.w*.105*w2;x.fillStyle='#FFF3D9';x.beginPath();x.arc(b.w/2-b.w*.16,-b.h/2+b.w*.16,b.w*.125*w2,0,7);x.fill();spark(x,b.w/2-b.w*.16,-b.h/2+b.w*.16,r*.82,star,(1-w2)*-1)}
+    else if(im){const w2=ease(v);x.save();p();x.clip();cover(x,im,{x:-b.w/2,y:-b.h/2,w:b.w,h:Math.max(b.h,Math.min(b.h*1.3,b.w*im.h/im.w))},1.02);x.globalAlpha=u;const g=x.createLinearGradient(0,-b.h*.12,0,b.h/2);g.addColorStop(0,'rgba(20,10,4,0)');g.addColorStop(.55,'rgba(20,10,4,.62)');g.addColorStop(1,'rgba(20,10,4,.82)');x.fillStyle=g;x.fillRect(-b.w/2,-b.h/2,b.w,b.h);x.restore();
+      text(b.h/2-14-ls.length*lh/2,'#FFF9EF',1);x.globalAlpha=u;const r=b.w*.105*w2;x.fillStyle='#FFF3D9';x.beginPath();x.arc(b.w/2-b.w*.16,-b.h/2+b.w*.16,b.w*.125*w2,0,7);x.fill();spark(x,b.w/2-b.w*.16,-b.h/2+b.w*.16,r*.82,star,(1-w2)*-1)}
     else{const w2=ease(v);text(b.h*.2*w2,'#3A2818',1);x.globalAlpha=u;spark(x,0,-b.h*.235,b.w*.155*w2,star,(1-w2)*-1.2)}
     if(v>0&&v<1){x.globalAlpha=(1-v)*.8;x.strokeStyle='#FFF3D9';x.lineWidth=5;p(v*24);x.stroke()}
     const g=lit.get(i);if(g){x.globalAlpha=g;x.strokeStyle=star;x.lineWidth=6;p(-3);x.stroke();x.globalAlpha=g*(.35+.2*Math.sin(t*5));x.strokeStyle='#FFE9B8';x.lineWidth=5;p(4);x.stroke()}
     x.restore();return v>0&&v<1};
-  const top=[];for(let i=0;i<n*n;i++){const mi=M.indexOf(i),v=mi<0?0:(t-T.tm-mi*T.dm)/.5;if(v>0&&v<1)top.push(i);else cell(i)}top.forEach(cell);
+  const top=[];for(let i=0;i<n*n;i++){const v=vOf(i);if(v>0&&v<1)top.push(i);else cell(i)}top.forEach(cell);
+  // each photo steps forward, holds, then flies into its square
+  M.forEach(i=>{const im=winPh[i],q=t-T.st[i];if(!im||q<=0||q>=T.pf)return;const a=ease(cl(q/.24)),f=ease3(cl((q-T.pf+.42)/.42)),b=box(i),ar=Math.min(1.25,Math.max(.8,im.h/im.w)),mw=tall?720:560,bw=mw,bh=mw*ar,cy=y0+(n*ch+(n-1)*gp)/2,s0=(.55+.45*a)*(1+.03*cl(q/T.pf)),w=(bw*s0)+(b.w-bw*s0)*f,h=(bh*s0)+(b.h-bh*s0)*f,cx=540+(b.x+b.w/2-540)*f,yy=cy+(b.y+b.h/2-cy)*f,r=46+(rr-46)*f;
+    x.save();x.globalAlpha=Math.min(1,a*1.4)*.42*(1-f);x.fillStyle='#1E1208';x.fillRect(0,0,W,hh);x.globalAlpha=Math.min(1,a*1.5);x.translate(cx,yy);x.rotate((i%2?.02:-.02)*(1-f));x.shadowColor='rgba(20,10,4,.42)';x.shadowBlur=44;x.shadowOffsetY=16;x.beginPath();x.roundRect(-w/2,-h/2,w,h,r);x.fillStyle='#FFF3D9';x.fill();x.shadowColor='transparent';x.clip();cover(x,im,{x:-w/2,y:-h/2,w,h:Math.max(h,Math.min(h*1.3,w*im.h/im.w))},1.02);
+    const tx=(winTx(i)||'').trim();if(tx){const g=x.createLinearGradient(0,h*.08,0,h/2);g.addColorStop(0,'rgba(20,10,4,0)');g.addColorStop(1,'rgba(20,10,4,.8)');x.fillStyle=g;x.fillRect(-w/2,0,w,h/2);x.globalAlpha*=1-cl(f*1.6);x.fillStyle='#FFF9EF';x.textAlign='center';const z=Math.max(18,Math.round((script?66:54)*w/720));x.font=F.d(z);const l=wrapN(x,tx,w*.84);l.forEach((k,j)=>x.fillText(k,0,h/2-w*.07-(l.length-1-j)*z*1.08))}x.restore()});
   // counter that climbs with the marks, and the closing line
-  const yE=y0+n*ch+(n-1)*gp,done=M.filter((_,k)=>t>=T.tm+k*T.dm+.2).length,ac=cl((t-T.tm+.3)/.4);x.textAlign='center';x.fillStyle=ink;x.globalAlpha=ac;x.font=F.b(tall?38:30);const nl=winLines(M).length,al=cl((t-T.tl)/.5);
+  const yE=y0+n*ch+(n-1)*gp,done=M.filter(i=>vOf(i)>.3).length,ac=cl((t-T.tm+.3)/.4);x.textAlign='center';x.fillStyle=ink;x.globalAlpha=ac;x.font=F.b(tall?38:30);const nl=winLines(M).length,al=cl((t-T.tl)/.5);
   x.fillText(`${done} de ${n*n}`+(nl&&al>0?` · ${nl} ${nl===1?'linha completa':'linhas completas'}`:''),W/2,yE+(tall?74:50));
   if(S.wf){x.globalAlpha=cl((t-T.tl-.3)/.6);x.font=F.d(tall?62:46);x.fillText(S.wf,W/2,yE+(tall?162:108),W-120)}
   x.globalAlpha=a1;x.font=F.b(28);x.fillStyle=ink;if(tall){x.textAlign='left';x.fillText(S.tl||'',80,130);x.textAlign='right';x.fillText(S.tr||'',W-80,130)}
@@ -836,16 +843,24 @@ function renderNatal(){const el=$('natalStrip'),n=natalPh.length;if(nSel>=n)nSel
 $('natalIn').onchange=async e=>{const all=[...e.target.files],fs=all.slice(0,Math.max(0,10-natalPh.length));e.target.value='';let i=0;for(const f of fs){i++;$('natalMsg').textContent=`adicionando ${i} de ${fs.length}…`;try{natalPh.push(await decode(f))}catch(_){}}
   nSel=-1;renderNatal();if(all.length>fs.length)$('natalMsg').textContent=`Usei ${fs.length} de ${all.length} fotos: a árvore leva até 10.`;thumbs();stopPlay();setT(total())};
 /* vitorias */
-let wSel=-1;
+let wSel=-1,wMove=false;const WMAX=15,winPn=()=>Object.keys(winPh).filter(i=>+i<winN()**2&&(S.wk||[]).includes(+i)).length;
+$('winIn').onchange=async e=>{const all=[...e.target.files];e.target.value='';if(!all.length)return;const N=winN()**2,msg=$('winMsg');S.wk=S.wk||[];
+  for(const k of Object.keys(winPh))if(!S.wk.includes(+k))delete winPh[k];
+  const room=WMAX-winPn(),fs=all.slice(0,Math.max(0,room));
+  /* marked squares without a photo come first, then the rest spread over the board */
+  const free=winOwn().filter(i=>!winPh[i]),n=winN(),rest=Array.from({length:N},(_,i)=>i).filter(i=>!S.wk.includes(i)).sort((a,b)=>((a*7)%N)-((b*7)%N)),slots=free.concat(rest);let k=0,put=0,bad=0;
+  for(const f of fs){k++;msg.textContent=`adicionando ${k} de ${fs.length}…`;if(!slots.length)break;try{const im=await decode(f,900),i=slots.shift();winPh[i]=im;if(!S.wk.includes(i))S.wk.push(i);put++}catch(_){bad++}}
+  save();wSel=-1;wMove=false;renderWin();winGo();const tot=winPn();
+  msg.textContent=(put?`${tot} ${tot===1?'foto':'fotos'} no quadro. Agora toque em cada uma e escreva o que ela conta.`:'')+(tot<5?` Com ${5-tot} a mais o quadro fica mais cheio de vida.`:'')+(all.length>fs.length?` ${all.length-fs.length} ficaram de fora: o quadro leva até 15.`:'')+(bad?` ${bad} não ${bad===1?'abriu':'abriram'}.`:'')};
 const winGo=i=>{stopPlay();$('scr').max=total();setT(total());thumbs()};
 function renderWin(){const n=winN(),own=winOwn();if(wSel>=n*n)wSel=-1;const el=$('wgrid');el.style.setProperty('--n',n);el.className='wgrid'+(n===5?' g5':'');el.innerHTML='';
   for(let i=0;i<n*n;i++){const b=document.createElement('button'),k=own.includes(i),im=winPh[i];b.dataset.i=i;b.className=(k?'has ':'')+(im&&k?'pic ':'')+(i===wSel?'on':'');b.setAttribute('aria-pressed',k);if(im&&k)b.style.backgroundImage=`linear-gradient(rgba(20,10,4,.3),rgba(20,10,4,.5)),url(${im.thumb})`;b.textContent=winTx(i)||'escrever';el.append(b)}
   const box=$('wcell');box.innerHTML='';
   if(wSel>=0){const i=wSel,l=document.createElement('label');l.innerHTML='<span class="lbl">frase deste quadradinho</span>';const inp=document.createElement('input');inp.type='text';inp.maxLength=44;inp.value=winTx(i)||'';inp.placeholder='o que você viveu';inp.oninput=()=>{S.ws=S.ws||[];for(let k=S.ws.length;k<i;k++)S.ws[k]=null;S.ws[i]=inp.value;save();const c=$('wgrid').children[i];c.textContent=inp.value||'escrever';winGo()};l.append(inp);box.append(l);
-    if(own.includes(i)){const row=document.createElement('div');row.className='acts';row.style.cssText='align-items:center;margin-top:12px';const lb=document.createElement('label');lb.className='btn add';lb.textContent=winPh[i]?'trocar a foto':'colocar uma foto aqui';const fi=document.createElement('input');fi.type='file';fi.accept='image/*';fi.setAttribute('aria-label',lb.textContent);fi.onchange=async()=>{const f=fi.files[0];if(!f)return;try{winPh[i]=await decode(f,700);renderWin();winGo()}catch(e){$('winInfo').textContent='Não consegui abrir essa foto. Tente outra.'}};lb.append(fi);row.append(lb);
-      const mk=(tx,fn)=>{const b=document.createElement('button');b.className='link';b.textContent=tx;b.onclick=fn;row.append(b)};if(winPh[i])mk('tirar a foto',()=>{delete winPh[i];renderWin();winGo()});mk('desmarcar',()=>{S.wk=S.wk.filter(k=>k!==i);save();renderWin();winGo()});box.append(row)}}
-  const nl=own.length?winLines(own).length:0;$('winInfo').textContent=own.length?`${own.length} de ${n*n} marcadas`+(nl?` · ${nl} ${nl===1?'linha completa':'linhas completas'}`:'')+` · vídeo de ${fmt(total())} s`:'A prévia mostra um exemplo. Toque na primeira para começar o seu.'}
-$('wgrid').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const i=+b.dataset.i;S.wk=S.wk||[];if(!S.wk.includes(i)){S.wk.push(i);wSel=i}else if(wSel===i){S.wk=S.wk.filter(k=>k!==i)}else wSel=i;save();renderWin();winGo()};
+    if(own.includes(i)){const row=document.createElement('div');row.className='acts';row.style.cssText='align-items:center;margin-top:12px';const lb=document.createElement('label');lb.className='btn add';lb.textContent=winPh[i]?'trocar a foto':'colocar uma foto aqui';const fi=document.createElement('input');fi.type='file';fi.accept='image/*';fi.setAttribute('aria-label',lb.textContent);fi.onchange=async()=>{const f=fi.files[0];if(!f)return;try{if(!winPh[i]&&winPn()>=WMAX){$('winMsg').textContent='O quadro já tem 15 fotos. Tire uma antes.';return}winPh[i]=await decode(f,900);renderWin();winGo()}catch(e){$('winInfo').textContent='Não consegui abrir essa foto. Tente outra.'}};lb.append(fi);row.append(lb);
+      const mk=(tx,fn)=>{const b=document.createElement('button');b.className='link';b.textContent=tx;b.onclick=fn;row.append(b)};if(winPh[i])mk(wMove?'cancelar':'mudar a foto de lugar',()=>{wMove=!wMove;$('winMsg').textContent=wMove?'Toque no quadradinho para onde vai esta foto. Se já houver foto lá, as duas trocam.':'';renderWin()});if(winPh[i])mk('tirar a foto',()=>{delete winPh[i];renderWin();winGo()});mk('desmarcar',()=>{S.wk=S.wk.filter(k=>k!==i);save();renderWin();winGo()});box.append(row)}}
+  const nl=own.length?winLines(own).length:0;$('winInfo').textContent=own.length?`${own.length} de ${n*n} marcadas`+(nl?` · ${nl} ${nl===1?'linha completa':'linhas completas'}`:'')+(winPn()?` · ${winPn()} ${winPn()===1?'foto':'fotos'}`:'')+` · vídeo de ${fmt(total())} s`:'A prévia mostra um exemplo. Toque na primeira para começar o seu.'}
+$('wgrid').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const i=+b.dataset.i;S.wk=S.wk||[];if(wMove&&wSel>=0&&i!==wSel){const a=winPh[wSel],c=S.wk.includes(i)?winPh[i]:null;winPh[i]=a;if(c)winPh[wSel]=c;else delete winPh[wSel];if(!S.wk.includes(i))S.wk.push(i);wMove=false;wSel=i;$('winMsg').textContent='';save();renderWin();winGo();return}wMove=false;if(!S.wk.includes(i)){S.wk.push(i);wSel=i}else if(wSel===i){S.wk=S.wk.filter(k=>k!==i)}else wSel=i;save();renderWin();winGo()};
 $('winBg').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{winBgIm=await decode(f,800);winVer++;$('winBgRm').hidden=false;$('winBgMsg').textContent='A foto vira um borrão de cor atrás do quadro.';winGo()}catch(_){$('winBgMsg').textContent='Não consegui abrir essa foto. Tente outra.'}};
 $('winBgRm').onclick=()=>{winBgIm=null;winVer++;$('winBgRm').hidden=true;winGo()};
 ['wt','wf'].forEach(k=>{$(k).value=S[k]||'';$(k).oninput=()=>{S[k]=$(k).value;save();winGo()}});
